@@ -1,0 +1,27 @@
+# TownHall promotional website — extensionless URLs
+# Serves /features from features.html, and 301-redirects any
+# direct .html request to the extensionless URL.
+# Requires Apache mod_rewrite and AllowOverride FileInfo (or All).
+
+DirectoryIndex index.html
+Options -MultiViews
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# /index.html (and any */index.html) -> its directory
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} ^[A-Z]+\s(.*/)?index\.html(?:\?|\s) [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# /page.html -> /page  (query string is preserved automatically)
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} ^[A-Z]+\s([^?\s]+)\.html(?:\?|\s) [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# /page -> page.html when that file exists
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>

@@ -109,6 +109,14 @@ JSON-LD `url`/`image` use absolute URLs on the primary domain
 all 13 promo pages on https://townhall.software with lastmod, changefreq
 and priority; the embedded demo packages are not listed. `robots.txt`
 allows all crawlers and points to https://townhall.software/sitemap.xml.
+URLs are extensionless (2026-12-17): `.htaccess` (Apache mod_rewrite)
+serves `/features` from `features.html` and 301-redirects direct
+`.html` requests to the extensionless URL; all internal links,
+canonical/`og:url`/JSON-LD URLs and the sitemap use the extensionless
+form (home is `/`). The embedded demo packages keep their own internal
+`.html` links, which the same rules redirect/serve under Apache.
+Extensionless links need the site served over HTTP(S) by Apache —
+opening the files directly from disk (`file://`) will not resolve them.
 
 ## Features FAQ accordion (2026-12-16)
 The Features page ends with an accordion FAQ (8 questions, jQuery slide
