@@ -165,3 +165,21 @@ visitor's email app (front-end only; nothing is sent or stored by the
 website, and the installation form's secured username/password are
 never included). Each form has an accessible math security check
 (captcha) that must be answered correctly before the email is prepared.
+
+## 2026-12-17 automatic PHP form email
+All 18 forms (footer newsletter on all 13 pages, contact, $99
+installation request, partner, support ticket, and ticket) now submit
+to `form-handler.php`, which automatically emails the submission to
+**brian@townhall.software** using PHP `mail()` with a relevant subject
+and the form contents, then emails the submitter a confirmation saying
+the request was received and TownHall will get back within 24-48 hours.
+On success the page shows: "Thank you for submitting your request.
+Please allow 24-48 hours to receive contact back". The math captcha is
+issued by `form-captcha.php` and validated server-side (one-time,
+expiring session token; honeypot, same-origin check, rate limit, and
+header-injection protection in the handler). The installation form's
+secured username/password fields have no `name` attributes and are
+never submitted, emailed, or stored. **Requires a PHP host with a
+working mail server/sendmail for townhall.software** (SPF/DKIM/DMARC
+recommended so mail is not flagged as spam); on a static-only host the
+forms cannot send.

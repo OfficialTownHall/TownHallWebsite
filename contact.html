@@ -104,12 +104,12 @@ footer nav ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}footer na
 </script>
 
 <section><div class="wrap grid2"><div><div class="eyebrow" style="color:var(--blue)">Contact Us</div><h1 style="font-size:46px">We would love to hear from you.</h1><p class="sub">Questions about TownHall, installation, support or partnerships? Call us, email the team, or send a message using the form.</p><div style="display:grid;gap:14px;margin:26px 0"><a class="card" href="tel:+15615382403"><span class="pad" style="display:flex;gap:16px;align-items:center"><span class="icon">☎</span><span><b style="display:block;color:var(--ink)">Call TownHall</b><span class="sub">(561) 538-2403</span></span></span></a><a class="card" href="mailto:support@webhosting.coop"><span class="pad" style="display:flex;gap:16px;align-items:center"><span class="icon">✉</span><span><b style="display:block;color:var(--ink)">Email TownHall</b><span class="sub">support@webhosting.coop</span></span></span></a><a class="card" href="ticket"><span class="pad" style="display:flex;gap:16px;align-items:center"><span class="icon">🎫</span><span><b style="display:block;color:var(--ink)">Need technical help?</b><span class="sub">Submit a support ticket →</span></span></span></a></div><img class="round" src="assets/gen-audience-meeting.jpg" alt="TownHall members meeting together" loading="eager" fetchpriority="high" decoding="async"></div>
-<form id="contactForm" class="card"><div class="pad"><h2 style="font-size:30px;margin-top:0">Send us a message</h2><label>Your name<input required id="contactName" name="name" autocomplete="name" placeholder="Full name"></label>
+<form id="contactForm" class="card" method="post" action="form-handler.php" data-form-type="contact"><input type="hidden" name="form_type" value="contact"><div class="pad"><h2 style="font-size:30px;margin-top:0">Send us a message</h2><label>Your name<input required id="contactName" name="name" autocomplete="name" placeholder="Full name"></label>
 <label>Email<input required id="contactEmail" type="email" name="email" autocomplete="email" placeholder="you@example.com"></label>
 <label>Topic<select id="contactTopic" name="topic"><option>General question</option><option>Installation</option><option>Support</option><option>Partnerships</option><option>Demo</option><option>Other</option></select></label>
-<label>Subject<input required id="subject" placeholder="Short summary"></label>
-<label>Message<textarea required id="message" rows="7" placeholder="How can we help?"></textarea></label>
-<button class="btn amber" type="submit">Prepare Message</button><p class="sub" style="font-size:14px;margin:14px 0 0">This form prepares a pre-filled email in your email app; it does not send or store your message on this website.</p><div id="contactResult" style="margin-top:18px" aria-live="polite"></div></div></form></div></section>
+<label>Subject<input required id="subject" name="subject" placeholder="Short summary"></label>
+<label>Message<textarea required id="message" name="message" rows="7" placeholder="How can we help?"></textarea></label>
+<button class="btn amber" type="submit">Send Message</button><p class="sub" style="font-size:14px;margin:14px 0 0">Submitting this form automatically emails your message to TownHall. You will also receive a confirmation email.</p><div id="contactResult" style="margin-top:18px" aria-live="polite"></div></div></form></div></section>
 <footer>
 <div class="wrap">
   <div class="footer-cta">
@@ -134,7 +134,7 @@ footer nav ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}footer na
   </div>
   <div class="footer-news">
     <div><h3>Stay Connected</h3><p>Get product updates, new tutorials and release notes for TownHall.</p></div>
-    <form class="newsletter-form"><input type="email" required placeholder="Your email address" aria-label="Email address for TownHall newsletter"><button class="btn amber" type="submit">Sign Up</button></form>
+    <form class="newsletter-form" method="post" action="form-handler.php" data-form-type="newsletter"><input type="hidden" name="form_type" value="newsletter"><input type="email" name="email" required placeholder="Your email address" aria-label="Email address for TownHall newsletter"><button class="btn amber" type="submit">Sign Up</button></form>
     <p class="newsletter-msg" role="status"></p>
   </div>
   <div class="footer-bottom">
@@ -175,8 +175,6 @@ $(function(){
  $('[data-open]').on('click',function(){openModal($(this).data('open'))});
  $('.modal').on('click',function(e){if(e.target===this||$(e.target).hasClass('x'))closeModal($(this))});
  $(document).on('keydown',function(e){if(e.key!=='Escape')return;if(isModalFullscreen()){exitModalFullscreen();return}$('.modal.open').each(function(){closeModal($(this))})});
- $('.newsletter-form').on('submit',function(e){e.preventDefault();var em=this.querySelector('input[type="email"]').value;window.location.href='mailto:brian@townhall.software?subject='+encodeURIComponent('TownHall Newsletter Signup')+'&body='+encodeURIComponent('Please sign me up for the TownHall newsletter.\n\nEmail address: '+em);$('.newsletter-msg').text('Your email app should open with your signup ready to send to brian@townhall.software.').hide().fadeIn(300);});
- $('#contactForm').on('submit',function(e){e.preventDefault();var body='Name: '+$('#contactName').val()+'\nEmail: '+$('#contactEmail').val()+'\nTopic: '+$('#contactTopic').val()+'\n\n'+$('#message').val();$('#contactResult').html('<div class="card"><div class="pad"><h3>Your message is ready</h3><p class="sub">Use the button below to open it in your email app, then press send there.</p><a class="btn" href="mailto:brian@townhall.software?subject='+encodeURIComponent('TownHall Contact: '+$('#subject').val())+'&body='+encodeURIComponent(body)+'">Email TownHall</a></div></div>').hide().fadeIn(400);});
 });
 </script>
 
@@ -190,33 +188,5 @@ $(function(){
 .footer-news .captcha-row{flex:1 1 100%;order:3;color:#dcebf8;margin:10px 0 0}
 .footer-news .captcha-error{color:#ffd27a}
 </style>
-<script>
-(function(){
-  document.querySelectorAll('form').forEach(function(form,idx){
-    var a,b,op,answer;
-    var row=document.createElement('div');row.className='captcha-row';
-    var id='captcha-'+idx+'-'+Math.random().toString(36).slice(2,7);
-    row.innerHTML='<label for="'+id+'">Security check: <span class="captcha-q"></span> =</label>'+
-      '<input id="'+id+'" class="captcha-input" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="'+id+'-err" placeholder="Answer">'+
-      '<button type="button" class="captcha-refresh" aria-label="Get a new security question">New question</button>'+
-      '<p class="captcha-error" id="'+id+'-err" role="alert" hidden></p>';
-    var btn=form.querySelector('button[type="submit"],input[type="submit"]');
-    if(btn){btn.parentNode.insertBefore(row,btn);}else{form.appendChild(row);}
-    var q=row.querySelector('.captcha-q'),input=row.querySelector('.captcha-input'),err=row.querySelector('.captcha-error');
-    function gen(){a=2+Math.floor(Math.random()*8);b=2+Math.floor(Math.random()*8);
-      if(Math.random()<0.5){op='+';answer=a+b;}else{if(b>a){var t=a;a=b;b=t;}op='\u2212';answer=a-b;}
-      q.textContent='What is '+a+' '+op+' '+b+'?';input.value='';}
-    gen();
-    row.querySelector('.captcha-refresh').addEventListener('click',function(){gen();err.hidden=true;input.focus();});
-    document.addEventListener('submit',function(e){if(e.target!==form)return;
-      if(parseInt(input.value,10)!==answer){
-        e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();
-        err.textContent='That answer is not correct. Please try the new security question.';
-        err.hidden=false;gen();input.focus();return false;
-      }
-      err.hidden=true;setTimeout(gen,500);
-    },true);
-  });
-})();
-</script>
+<script src="assets/form-mail.js" defer></script>
 </body></html>
