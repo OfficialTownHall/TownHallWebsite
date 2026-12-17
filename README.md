@@ -34,7 +34,12 @@ header/footer/hero background images are retained from the app.
   `partners.html`, `demo.html`, `ticket.html` (support-ticket page; the form
   is front-end only and prepares a pre-filled email), `contact.html`
   (Contact Us page linked from every footer; phone/email/support-ticket
-  cards plus a front-end-only message form that prepares a pre-filled email)
+  cards plus a front-end-only message form that prepares a pre-filled email),
+  `install.html` ($99 professional installation service page linked from
+  every footer; the request form is front-end only, prepares a pre-filled
+  email, and never sends or stores the secured username/password fields;
+  includes opt-in for a 30-minute post-install video conference on the
+  basics, included in the $99)
 
 Primary navigation: Home, Features, How It Works, Support, About, plus a
 Download button (blue underline on the active/hovered link). The top bar
