@@ -6,7 +6,7 @@ in the TownHall app palette (navy `#0d1b2e`, blue `#2e7cc0`/`#155282`,
 amber `#f59e0b`, Poppins with system fallbacks). The site shares the
 TownHall app's header and footer: image top bar (utility links left,
 GitHub/Support/Docs right), white main header with Brian's uploaded TownHall logo
-(`assets/app-logo.svg`, from `logo2.svg` with whitespace cropped;
+(`assets/app-logo.svg`, from `logo3.svg`;
 light variant `assets/app-logo-footer.svg` in the footer, icon crop
 `assets/logo.svg` as favicon and hero-card mark),
 `#80b0dc` borders and blue Download button, and the app footer
@@ -51,8 +51,8 @@ links throughout the site point to it) or visit the GitHub repository
 (https://github.com/OfficialTownHall/TownHall).
 
 ## Assets
-- `assets/app-logo.svg` — uploaded TownHall logo `logo2.svg` (header,
-  whitespace cropped only); `assets/app-logo-footer.svg` — light
+- `assets/app-logo.svg` — uploaded TownHall logo `logo3.svg` (header,
+  as uploaded); `assets/app-logo-footer.svg` — light
   recolor of the same artwork for the dark footer;
   `assets/logo.svg` — icon crop of the same artwork (favicon + hero card)
 - `assets/top-bar-large.png`, `assets/footer-large.png`,
