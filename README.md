@@ -46,7 +46,7 @@ Download button (blue underline on the active/hovered link). The top bar
 shows (561) 538-2403 and GitHub. The footer adds Support, Knowledgebase,
 GitHub (https://github.com/OfficialTownHall/TownHall), placeholder
 social links (Facebook, Instagram, X, LinkedIn, Reddit — `#`, no handles
-invented) and a front-end-only newsletter form (validated, nothing sent).
+invented) and a front-end-only newsletter form (opens a pre-filled signup email to brian@townhall.software).
 
 ## Downloads
 Download buttons open a modal with two options: download
@@ -155,3 +155,13 @@ and exact alpha preservation; only smaller files were kept. Raster total
 share images remain 1200x630). Download modal restyled modern on all 10
 pages: photo/gradient header with description, feature checklist, ZIP and
 GitHub option cards, Node/MySQL requirements note.
+
+## 2026-12-17 forms email + captcha
+Every form on the site (footer newsletter on all 13 pages, contact,
+$99 installation request, partner, support ticket, and ticket forms)
+now prepares a pre-filled email to **brian@townhall.software** with a
+relevant subject and the form's contents in the body, opened in the
+visitor's email app (front-end only; nothing is sent or stored by the
+website, and the installation form's secured username/password are
+never included). Each form has an accessible math security check
+(captcha) that must be answered correctly before the email is prepared.
