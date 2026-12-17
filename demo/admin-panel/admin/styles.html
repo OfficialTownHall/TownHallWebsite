@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Styles — TownHall Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="../js/theme-store.js"></script>
+</head>
+<body class="bg-[#f3f4f5] font-sans text-slate-800 antialiased">
+  <div id="admin-overlay" class="fixed inset-0 z-30 hidden bg-navy/60 lg:hidden"></div>
+  <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-navy text-white transition-transform duration-300 lg:translate-x-0">
+    <div class="flex flex-col items-start gap-2 px-5 py-5">
+      <div class="flex items-center justify-center rounded-lg bg-white px-2 py-1.5"><img src="../images/uploaded/logo.svg" alt="TownHall logo" class="h-10 w-auto"></div>
+      <div class="min-w-0">
+        <p class="truncate text-base font-bold leading-tight">TownHall</p>
+        <p class="truncate text-xs text-brand-light">Admin Dashboard</p>
+      </div>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto px-3 pb-4" aria-label="Admin">
+          <a href="index.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Overview</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Governance</p>
+          <a href="petitions.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6M9 16h6"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>Petitions &amp; Voting</span></a>
+          <a href="categories.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Voting Categories</span></a>
+          <a href="roadmap.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M5 16.5v-4a2 2 0 0 1 2-2h7a2 2 0 0 0 2-2V7.5"/></svg><span>Roadmap &amp; Priorities</span></a>
+          <a href="meetings.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Board Meetings</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Content</p>
+          <a href="blog.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Blog Posts</span></a>
+          <a href="policies.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4"/><path d="M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0ZM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0Z"/><path d="M8 21h8"/></svg><span>Policy Pages</span></a>
+          <a href="notifications.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span>Notifications</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Community</p>
+          <a href="members.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.6.7 2.7 2.2 3 4.7"/></svg><span>Members</span></a>
+          <a href="roles.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M12 12v3"/></svg><span>Roles &amp; Permissions</span></a>
+          <a href="comments.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg><span>Comments</span></a>
+          <a href="moderation.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z"/><path d="M9 12l2 2 4-4"/></svg><span>Moderation</span></a>
+          <a href="forums.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg><span>Forums</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Projects</p>
+          <a href="projects.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Projects</span></a>
+          <a href="pms.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg><span>PMS: Sprints &amp; Releases</span></a>
+          <a href="reports.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Reports &amp; Analytics</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Template</p>
+          <a href="styles.html" aria-current="page" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white bg-brand text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c-1 0-1.5-.8-1.5-1.7 0-1.2 1-1.8 2.3-1.8H15a6 6 0 0 0 6-6"/></svg><span>Styles</span></a>
+          <a href="navigation.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg><span>Navigation</span></a>
+          <a href="header-footer.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18"/></svg><span>Header &amp; Footer</span></a>
+          <a href="theme.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-4.5-4.5L9 19"/></svg><span>Theme</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">System</p>
+          <a href="security.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg><span>Security &amp; Audit</span></a>
+          <a href="settings.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg><span>Settings</span></a>
+          <a href="documentation.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>Documentation</span></a>
+          <div class="my-3 border-t border-white/10"></div>
+          <a href="../index.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>View Site</span></a>
+    </nav>
+  </aside>
+  <div class="lg:pl-64">
+    <header class="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
+      <button type="button" data-admin-menu-btn class="rounded-lg border border-slate-300 p-2 text-slate-600 hover:bg-slate-50 lg:hidden" aria-label="Open admin menu"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <h1 class="min-w-0 truncate text-lg font-semibold sm:text-xl">Styles</h1>
+      <div class="flex-1"></div>
+      <a href="../notifications.html" class="relative rounded-full border border-slate-300 p-2 text-slate-600 hover:bg-slate-50" aria-label="Notifications"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent"></span></a>
+      <div class="flex items-center gap-2">
+        <img src="../images/avatar-default.svg" alt="Brian" class="h-9 w-9 rounded-full object-cover">
+        <span class="hidden text-sm font-medium sm:block">Brian</span>
+      </div>
+    </header>
+    <main class="mx-auto max-w-7xl space-y-6 p-4 sm:p-6">      <p class="text-sm text-slate-600">Change the site logo, footer logo, colour scheme and site-wide font. Changes apply straight away to the public header and footer and to this admin dashboard, and are saved in this browser (localStorage) — other visitors and other browsers keep the default until a backend stores the theme server-side.</p>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Primary Logo<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-styles-logo" aria-label="About the primary logo">?</button><span class="tip-bubble" id="tip-styles-logo" role="tooltip" hidden>The uploaded primary logo replaces the header and admin sidebar logos (and the favicon) in this browser, and the footer logo too unless a separate footer logo is set below. PNG, JPG, GIF, WebP or SVG, up to 1 MB — a wide, transparent-background image works best.</span></span></h2>
+        <p class="mt-1 text-sm text-slate-500">Shown in the public header and in the admin sidebar, and in the footer unless a separate footer logo is set below.</p>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="flex items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-3">
+            <img id="logo-preview-light" src="../images/uploaded/logo.svg" alt="Current logo on a light background" class="logo-preview">
+          </div>
+          <div class="flex items-center justify-center rounded-lg bg-navy px-4 py-3">
+            <img id="logo-preview-dark" src="../images/uploaded/logo.svg" alt="Current logo on a dark background" class="logo-preview">
+          </div>
+        </div>
+        <p id="logo-status" class="mt-3 text-sm text-slate-500"></p>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <label for="logo-input" class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">Upload Primary Logo</label>
+          <input type="file" id="logo-input" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" class="hidden">
+          <button type="button" id="logo-remove-btn" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">Restore Default Primary Logo</button>
+          <span class="text-xs text-slate-500">PNG, JPG, GIF, WebP or SVG, up to 1 MB.</span>
+        </div>
+        <p id="logo-error" class="mt-2 hidden text-xs font-medium text-red-600" role="alert"></p>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Footer Logo<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-styles-footer-logo" aria-label="About the footer logo">?</button><span class="tip-bubble" id="tip-styles-footer-logo" role="tooltip" hidden>An optional separate logo shown only in the public footer in this browser; while it is set, the primary logo does not override the footer. Resetting it falls back to the primary logo if one is saved, otherwise to the default footer logo. PNG, JPG, GIF, WebP or SVG, up to 1 MB.</span></span></h2>
+        <p class="mt-1 text-sm text-slate-500">Shown only in the public footer. Leave unset to use the primary logo (or the default footer logo) there instead.</p>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="flex items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-3">
+            <img id="footer-logo-preview-light" data-theme-footer-logo src="../images/uploaded/Header-Footer/logo-footer.svg" alt="Current footer logo on a light background" class="logo-preview">
+          </div>
+          <div class="flex items-center justify-center rounded-lg bg-navy px-4 py-3">
+            <img id="footer-logo-preview-dark" data-theme-footer-logo src="../images/uploaded/Header-Footer/logo-footer.svg" alt="Current footer logo on a dark background" class="logo-preview">
+          </div>
+        </div>
+        <p id="footer-logo-status" class="mt-3 text-sm text-slate-500"></p>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <label for="footer-logo-input" class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">Upload Footer Logo</label>
+          <input type="file" id="footer-logo-input" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" class="hidden">
+          <button type="button" id="footer-logo-remove-btn" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">Reset Footer Logo</button>
+          <span class="text-xs text-slate-500">PNG, JPG, GIF, WebP or SVG, up to 1 MB.</span>
+        </div>
+        <p id="footer-logo-error" class="mt-2 hidden text-xs font-medium text-red-600" role="alert"></p>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Colour Scheme<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-styles-colours" aria-label="About the colour scheme">?</button><span class="tip-bubble" id="tip-styles-colours" role="tooltip" hidden>The primary colour drives buttons, links and highlights site-wide; darker and lighter shades are derived from it. The accent colour is used for badges and small highlights. Saved in this browser only.</span></span></h2>
+        <p class="mt-1 text-sm text-slate-500">Pick a preset, or set your own primary and accent colours.</p>
+        <div id="preset-grid" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="primary-hex" class="mb-1 block text-sm font-medium text-slate-700">Custom Primary Colour</label>
+            <div class="flex items-center gap-3">
+              <input type="color" id="primary-color" class="color-swatch" value="#2e7cc0" aria-label="Pick the primary colour">
+              <input type="text" id="primary-hex" value="#2e7cc0" spellcheck="false" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30">
+            </div>
+          </div>
+          <div>
+            <label for="accent-hex" class="mb-1 block text-sm font-medium text-slate-700">Custom Accent Colour</label>
+            <div class="flex items-center gap-3">
+              <input type="color" id="accent-color" class="color-swatch" value="#f59e0b" aria-label="Pick the accent colour">
+              <input type="text" id="accent-hex" value="#f59e0b" spellcheck="false" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30">
+            </div>
+          </div>
+        </div>
+        <p id="colour-error" class="mt-2 hidden text-xs font-medium text-red-600" role="alert"></p>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button type="button" id="colour-apply-btn" class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">Apply Custom Colours</button>
+          <span class="text-xs text-slate-500">Use a 6-digit hex value such as #2e7cc0.</span>
+        </div>
+
+        <div class="mt-6 rounded-lg bg-slate-50 px-4 py-3">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Preview</p>
+          <div class="mt-3 flex flex-wrap items-center gap-3">
+            <span class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white">Primary Button</span>
+            <span class="rounded-lg bg-brand-dark px-4 py-2 text-sm font-semibold text-white">Dark Shade</span>
+            <span class="inline-flex items-center rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-white">Accent</span>
+            <a href="../index.html" class="text-sm font-semibold text-brand hover:text-brand-dark">Primary link — view the site</a>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Site Font<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-styles-font" aria-label="About the site font">?</button><span class="tip-bubble" id="tip-styles-font" role="tooltip" hidden>Sets the font used across the whole site and this admin dashboard in this browser. Poppins is the template default; other choices load from Google Fonts, so they need an internet connection to display.</span></span></h2>
+        <p class="mt-1 text-sm text-slate-500">Choose the font used across the whole site. Each option is previewed in its own typeface; clicking applies it straight away.</p>
+        <div id="font-grid" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <p id="font-status" class="mt-3 text-sm text-slate-500"></p>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Reset<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-styles-reset" aria-label="About resetting styles">?</button><span class="tip-bubble" id="tip-styles-reset" role="tooltip" hidden>Removes the uploaded primary and footer logos, custom colours and site font saved in this browser and returns to the default TownHall logos, TownHall Blue scheme and Poppins font.</span></span></h2>
+        <p class="mt-1 text-sm text-slate-500">Return to the default primary and footer logos, TownHall Blue colour scheme and Poppins font.</p>
+        <div class="mt-4">
+          <button type="button" id="theme-reset-btn" class="rounded-lg border border-red-200 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50">Reset to Default</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../js/admin-live-store.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var store = window.TownHallTheme;
+    var logoInput = document.getElementById("logo-input");
+    var logoError = document.getElementById("logo-error");
+    var logoStatus = document.getElementById("logo-status");
+    var footerLogoInput = document.getElementById("footer-logo-input");
+    var footerLogoError = document.getElementById("footer-logo-error");
+    var footerLogoStatus = document.getElementById("footer-logo-status");
+    var colourError = document.getElementById("colour-error");
+    var primaryColor = document.getElementById("primary-color");
+    var primaryHex = document.getElementById("primary-hex");
+    var accentColor = document.getElementById("accent-color");
+    var accentHex = document.getElementById("accent-hex");
+    var presetGrid = document.getElementById("preset-grid");
+    var fontGrid = document.getElementById("font-grid");
+    var fontStatus = document.getElementById("font-status");
+
+    function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    function render() {
+      var t = store.get();
+      var src = t.logo || "../images/uploaded/logo.svg";
+      document.getElementById("logo-preview-light").src = src;
+      document.getElementById("logo-preview-dark").src = src;
+      logoStatus.textContent = t.logo
+        ? "A custom primary logo is saved in this browser and shown in the header"
+          + (t.footerLogo ? " and admin sidebar (the footer uses its own logo below)." : ", footer and admin sidebar.")
+        : "The default TownHall primary logo is in use.";
+      var footerSrc = t.footerLogo || t.logo || "../images/uploaded/Header-Footer/logo-footer.svg";
+      document.getElementById("footer-logo-preview-light").src = footerSrc;
+      document.getElementById("footer-logo-preview-dark").src = footerSrc;
+      footerLogoStatus.textContent = t.footerLogo
+        ? "A custom footer logo is saved in this browser and shown only in the footer."
+        : (t.logo
+          ? "No separate footer logo is set — the footer uses the primary logo above."
+          : "No separate footer logo is set — the default footer logo is in use.");
+      primaryColor.value = t.primary;
+      primaryHex.value = t.primary;
+      accentColor.value = t.accent;
+      accentHex.value = t.accent;
+      fontGrid.querySelectorAll("[data-font]").forEach(function (btn) {
+        var active = btn.getAttribute("data-font") === t.font;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("border-brand", active);
+        btn.classList.toggle("border-slate-200", !active);
+      });
+      fontStatus.textContent = "Current site font: " + store.fontById(t.font).name + ".";
+      presetGrid.querySelectorAll("[data-preset]").forEach(function (btn) {
+        var active = btn.getAttribute("data-preset") === t.preset;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
+    presetGrid.innerHTML = store.PRESETS.map(function (p) {
+      return '<button type="button" data-preset="' + esc(p.id) + '" aria-pressed="false" class="preset-card rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:bg-slate-50">'
+        + '<span class="flex items-center gap-2">'
+        + '<span class="h-9 w-9 shrink-0 rounded-full" style="background:' + esc(p.primary) + '"></span>'
+        + '<span class="h-9 w-9 shrink-0 rounded-full" style="background:' + esc(p.accent) + '"></span>'
+        + '<span class="min-w-0"><span class="block truncate text-sm font-semibold text-slate-900">' + esc(p.name) + '</span>'
+        + '<span class="block truncate text-xs text-slate-500">' + esc(p.primary) + ' · ' + esc(p.accent) + '</span></span>'
+        + '</span></button>';
+    }).join("");
+    /* Load every preview family on this admin page only, so each card
+       renders in its own typeface. */
+    var previewLink = document.createElement("link");
+    previewLink.rel = "stylesheet";
+    previewLink.href = "https://fonts.googleapis.com/css2?"
+      + store.FONTS.map(function (f) {
+          return "family=" + f.family.replace(/ /g, "+") + ":wght@" + f.weights;
+        }).join("&") + "&display=swap";
+    document.head.appendChild(previewLink);
+    fontGrid.innerHTML = store.FONTS.map(function (f) {
+      return '<button type="button" data-font="' + esc(f.id) + '" aria-pressed="false" class="rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:bg-slate-50">'
+        + '<span class="block truncate text-sm font-semibold text-slate-900">' + esc(f.name) + '</span>'
+        + '<span class="mt-1 block text-lg leading-snug text-slate-700" style="font-family:' + esc(store.fontStack(f)) + '">The quick brown fox jumps over the lazy dog</span>'
+        + '<span class="mt-1 block text-sm text-slate-500" style="font-family:' + esc(store.fontStack(f)) + '">TownHall 1234567890</span>'
+        + '</button>';
+    }).join("");
+    fontGrid.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-font]");
+      if (!btn) return;
+      var font = store.fontById(btn.getAttribute("data-font"));
+      store.update({ font: font.id });
+      render();
+      window.adminToast(font.name.replace(" (default)", "") + " font applied site-wide");
+    });
+
+    presetGrid.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-preset]");
+      if (!btn) return;
+      var preset = store.PRESETS.filter(function (p) { return p.id === btn.getAttribute("data-preset"); })[0];
+      if (!preset) return;
+      colourError.classList.add("hidden");
+      store.update({ preset: preset.id, primary: preset.primary, accent: preset.accent });
+      render();
+      window.adminToast(preset.name + " colour scheme applied");
+    });
+
+    function syncPair(colorInput, hexInput, fromColor) {
+      if (fromColor) hexInput.value = colorInput.value;
+      else if (store.isHex(hexInput.value.trim())) colorInput.value = hexInput.value.trim().toLowerCase();
+    }
+    primaryColor.addEventListener("input", function () { syncPair(primaryColor, primaryHex, true); });
+    accentColor.addEventListener("input", function () { syncPair(accentColor, accentHex, true); });
+    primaryHex.addEventListener("input", function () { syncPair(primaryColor, primaryHex, false); });
+    accentHex.addEventListener("input", function () { syncPair(accentColor, accentHex, false); });
+
+    document.getElementById("colour-apply-btn").addEventListener("click", function () {
+      var primary = primaryHex.value.trim().toLowerCase();
+      var accent = accentHex.value.trim().toLowerCase();
+      if (!store.isHex(primary) || !store.isHex(accent)) {
+        colourError.textContent = "Enter both colours as 6-digit hex values, for example #2e7cc0.";
+        colourError.classList.remove("hidden");
+        (store.isHex(primary) ? accentHex : primaryHex).focus();
+        return;
+      }
+      colourError.classList.add("hidden");
+      store.update({ preset: "custom", primary: primary, accent: accent });
+      render();
+      window.adminToast("Custom colours applied");
+    });
+
+    /* Primary and footer uploads share the same validation: supported
+       image type, 1 MB cap, and the file must actually load as an image
+       before its data URL is saved under `key` ("logo" / "footerLogo"). */
+    function wireLogoUpload(input, errorEl, key, maxBytes, label, toast) {
+      input.addEventListener("change", function () {
+        var file = input.files && input.files[0];
+        input.value = "";
+        if (!file) return;
+        function fail(message) {
+          errorEl.textContent = message;
+          errorEl.classList.remove("hidden");
+        }
+        errorEl.classList.add("hidden");
+        if (!/^image\/(png|jpeg|gif|webp|svg\+xml)$/.test(file.type)) {
+          fail("That file is not a supported image. Choose a PNG, JPG, GIF, WebP or SVG " + label + ".");
+          return;
+        }
+        if (file.size > maxBytes) {
+          fail("That image is " + Math.round(file.size / 1024) + " KB — the limit is 1 MB so it fits in browser storage. Choose a smaller file.");
+          return;
+        }
+        var reader = new FileReader();
+        reader.onerror = function () { fail("The file could not be read. Please try again."); };
+        reader.onload = function () {
+          var dataUrl = String(reader.result || "");
+          var probe = new Image();
+          probe.onerror = function () { fail("That file could not be loaded as an image. Choose a valid PNG, JPG, GIF, WebP or SVG " + label + "."); };
+          probe.onload = function () {
+            var patch = {};
+            patch[key] = dataUrl;
+            if (!store.update(patch)) {
+              fail("The " + label + " could not be saved — browser storage is full. Choose a smaller image.");
+              return;
+            }
+            render();
+            window.adminToast(typeof toast === "function" ? toast(store.get()) : toast);
+          };
+          probe.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    wireLogoUpload(logoInput, logoError, "logo", store.MAX_LOGO_BYTES, "logo", function (t) {
+      return t.footerLogo
+        ? "Primary logo updated in the header and admin"
+        : "Logo updated in the header, footer and admin";
+    });
+    wireLogoUpload(footerLogoInput, footerLogoError, "footerLogo", store.MAX_FOOTER_LOGO_BYTES,
+      "footer logo", "Footer logo updated");
+
+    document.getElementById("logo-remove-btn").addEventListener("click", function () {
+      logoError.classList.add("hidden");
+      store.update({ logo: null });
+      render();
+      window.adminToast("Default primary logo restored");
+    });
+
+    document.getElementById("footer-logo-remove-btn").addEventListener("click", function () {
+      footerLogoError.classList.add("hidden");
+      store.update({ footerLogo: null });
+      render();
+      window.adminToast(store.get().logo
+        ? "Footer logo reset — the footer now uses the primary logo"
+        : "Footer logo reset to the default");
+    });
+
+    document.getElementById("theme-reset-btn").addEventListener("click", function () {
+      if (!window.confirm("Reset the primary logo, footer logo, colour scheme and site font to the defaults?")) return;
+      logoError.classList.add("hidden");
+      footerLogoError.classList.add("hidden");
+      colourError.classList.add("hidden");
+      store.reset();
+      render();
+      window.adminToast("Styles reset to default");
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@source "../*.html";
+@theme {
+  --font-sans: "Poppins", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --color-brand: #2e7cc0;
+  --color-brand-dark: #155282;
+  --color-brand-darker: #0e3a5c;
+  --color-brand-light: #6798c5;
+  --color-navy: #0d1b2e;
+  --color-accent: #f59e0b;
+  --color-vote-default: #dbdbda;
+  --color-button-hover: #206fa5;
+  --color-subnav: #f3f4f5;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:#1a1a1a;background:#ffffff}
+button,a,summary{cursor:pointer}
+/* Shared TownHall app header/footer/hero backgrounds (uploaded app assets) */
+.topbar-bg{background-image:url("top-bar-large.png");background-size:cover;background-position:center;background-color:#0d1b2e}
+.footer-bg{background-image:url("footer-large.png");background-size:cover;background-position:center;background-color:#0d1b2e}
+.hex-bg{background-image:url("hero-background-large.png");background-size:cover;background-position:center;background-color:#0d1b2e}
+.subpage-header-bg{background-image:url("subpage-header-background-large.png");background-size:cover;background-position:center;background-color:#0d1b2e}

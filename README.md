@@ -1,0 +1,135 @@
+# TownHall Marketing Website
+
+Static marketing site promoting the TownHall member-governance software,
+built with Tailwind CSS v4 (compiled to `assets/site.css`, works offline)
+in the TownHall app palette (navy `#0d1b2e`, blue `#2e7cc0`/`#155282`,
+amber `#f59e0b`, Poppins with system fallbacks). The site shares the
+TownHall app's header and footer: image top bar (utility links left,
+GitHub/Support/Docs right), white main header with Brian's uploaded TownHall logo
+(`assets/app-logo.svg`, from `logo2.svg` with whitespace cropped;
+light variant `assets/app-logo-footer.svg` in the footer, icon crop
+`assets/logo.svg` as favicon and hero-card mark),
+`#80b0dc` borders and blue Download button, and the app footer
+(footer logo in the first column, link columns, newsletter, copyright row;
+no primary-nav row, and no gap above the footer)
+over the app's footer background image. Page heroes use the app's
+hex hero background.
+
+All content images (`assets/gen-*.jpg`, including the explainer-video
+poster) are newly generated for this site — none are pulled from the
+TownHall app/website. Only the uploaded logo, favicon/hero mark and the
+header/footer/hero background images are retained from the app.
+
+## Pages
+- `index.html` — hero with Download CTA and the finished explainer video above the fold,
+  organization-type icon cards, and a rotating logo marquee under the hero
+- `features.html` — all TownHall functionality
+- `how-it-works.html` (large explainer video player), `about.html`,
+  `docs.html` (the full updated user guide inlined directly on the page —
+  no iframe and no site/guide header: only the guide content and Contents
+  side navigation show above the site footer; the page scrolls through all
+  16 sections, the Contents card pins/follows with scrollspy, and the
+  standalone guide remains at `docs/USER-GUIDE.html` / `docs/USER-GUIDE.md`)
+- `support.html` (full user guide + video tutorials), `knowledgebase.html`,
+  `partners.html`, `demo.html`, `ticket.html` (support-ticket page; the form
+  is front-end only and prepares a pre-filled email), `contact.html`
+  (Contact Us page linked from every footer; phone/email/support-ticket
+  cards plus a front-end-only message form that prepares a pre-filled email)
+
+Primary navigation: Home, Features, How It Works, Support, About, plus a
+Download button (blue underline on the active/hovered link). The top bar
+shows (561) 538-2403 and GitHub. The footer adds Support, Knowledgebase,
+GitHub (https://github.com/OfficialTownHall/TownHall), placeholder
+social links (Facebook, Instagram, X, LinkedIn, Reddit — `#`, no handles
+invented) and a front-end-only newsletter form (validated, nothing sent).
+
+## Downloads
+Download buttons open a modal with two options: download
+`townhall-nextjs.zip` (Next.js + MySQL database; the app zip is included
+in this promotional website folder beside these pages, and the download
+links throughout the site point to it) or visit the GitHub repository
+(https://github.com/OfficialTownHall/TownHall).
+
+## Assets
+- `assets/app-logo.svg` — uploaded TownHall logo `logo2.svg` (header,
+  whitespace cropped only); `assets/app-logo-footer.svg` — light
+  recolor of the same artwork for the dark footer;
+  `assets/logo.svg` — icon crop of the same artwork (favicon + hero card)
+- `assets/top-bar-large.png`, `assets/footer-large.png`,
+  `assets/hero-background-large.png`,
+  `assets/subpage-header-background-large.png` — copied from the
+  TownHall app's uploaded header/footer assets
+- Content images (`assets/gen-*.jpg`: audience meeting, ballot box,
+  voting globe, meetings/features laptops, analytics, server hall,
+  security laptop, roadmap, template devices, developer workspace,
+  community/democratic/cooperation/education illustrations and the
+  explainer-video poster) — newly generated for this site, resized to
+  1280px wide; none pulled from the TownHall app/website
+- `assets/what-is-townhall.mp4` — finished explainer video (also on the
+  app member-login page; YouTube upload pending the channel daily limit)
+- `assets/videos/` — 10 tutorial videos with posters, captions and transcripts
+
+## Rebuild CSS
+Tailwind v4: `tailwindcss -i css-input.css -o assets/site.css --minify`
+(run from this folder so `@source` picks up the pages).
+
+## Serve
+Any static host, e.g. `python3 -m http.server` in this folder.
+
+## 2026-12-16 promo round 2
+Stats strip replaced with Propose/Discuss/Vote/Build journey; faded photo backgrounds behind hero and primary navigation; Features redesigned as sticky-index alternating editorial rows; illustrated images replaced with photos; footer newsletter signup and social icons; Demo text link in primary navigation to `demo.html`; Support/Docs pages embed the full user guide with video tutorials under the promo header/footer. Newsletter/social links are front-end placeholders except YouTube/GitHub.
+
+## 2026-12-16 evening redesign
+Modern photo-led redesign in the TownHall app palette: explainer above the
+fold, journey section, faded hero background, soft-hue primary navigation
+with blue active/hover underline, redesigned Features and footer
+(Explore / Get Help / Get Started / Stay Connected), organization-type icon
+cards, rotating logo marquee (CNET, CNN, Microsoft, Reddit, WIRED — from
+the app logo rotator) under the hero, support ticket page, and the full
+user guide with tutorials in Support. GitHub links point to
+OfficialTownHall/TownHall. Newsletter and most social icons are placeholders; the
+(561) 538-2403 phone number, YouTube and GitHub are real.
+
+## Social sharing & SEO metadata (2026-12-16)
+Every page has a unique SEO title and meta description, keywords, canonical,
+Open Graph and Twitter Card tags, and JSON-LD WebPage data. Each page has its
+own 1200×630 featured share image in `assets/og/` (og-home, og-features,
+og-how-it-works, og-about, og-support, og-docs, og-knowledgebase,
+og-partners, og-demo, og-ticket), composed from page-relevant photos with
+real Poppins type in the TownHall navy/blue/amber palette. Canonical,
+`og:url` and `og:image` currently use site-relative paths because the promo
+domain is not set yet — when the site goes live, replace them with absolute
+URLs on the final domain so social scrapers resolve the share images.
+
+## Features FAQ accordion (2026-12-16)
+The Features page ends with an accordion FAQ (8 questions, jQuery slide
+transitions, one open at a time, FAQPage JSON-LD). No FAQ section exists in
+the TownHall app itself, so the questions and answers are drawn from the
+app's features and support documentation.
+
+## Demo navigation (2026-12-16)
+The primary navigation **Demo** link opens a chooser modal:
+- **Front End Demo** → `demo/frontend/index.html` (extracted from Brian's
+  `townhallapp_0_9dci.zip`, 289 files)
+- **Administrative Control Panel** → `demo/admin-panel/admin/index.html`
+  (extracted from Brian's `townhalladmin.zip`, 130 files; the zip's
+  `townhalladmin/` wrapper folder was removed so its `admin/`, `css/`,
+  `js/` and `images/` folders sit directly under `demo/admin-panel/`)
+
+Both demos are static front-end packages; data/settings are browser-local.
+
+## 2026-12-17 hero buttons / image performance / download modal
+Index hero buttons (Download, View Demo) are smaller
+(14px, 10px/16px padding; 13px at 901–1100px) and stay on one line on
+desktop, wrapping sensibly on phones. Key above-fold images are preloaded
+with fetchpriority=high on all 10 pages (header logo everywhere; hero
+background + explainer poster on index; first content image on
+about/partners/demo/how-it-works/features/ticket); all other promo images
+use loading=lazy + decoding=async. Raster images were compressed further:
+JPEG quality 82 progressive with width capped at 1600px, PNG width capped at
+1920px (login hero 1600px) with 256-color quantization only at PSNR >= 34dB
+and exact alpha preservation; only smaller files were kept. Raster total
+11,677,983 -> 9,761,489 bytes (-16.4%, 149 files changed, 39 resized; OG
+share images remain 1200x630). Download modal restyled modern on all 10
+pages: photo/gradient header with description, feature checklist, ZIP and
+GitHub option cards, Node/MySQL requirements note.

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forums | TownHall Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="../js/theme-store.js"></script>
+</head>
+<body class="bg-[#f3f4f5] font-sans text-slate-800 antialiased">
+  <div id="admin-overlay" class="fixed inset-0 z-30 hidden bg-navy/60 lg:hidden"></div>
+  <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-navy text-white transition-transform duration-300 lg:translate-x-0">
+    <div class="flex flex-col items-start gap-2 px-5 py-5">
+      <div class="flex items-center justify-center rounded-lg bg-white px-2 py-1.5"><img src="../images/uploaded/logo.svg" alt="TownHall logo" class="h-10 w-auto"></div>
+      <div class="min-w-0">
+        <p class="truncate text-base font-bold leading-tight">TownHall</p>
+        <p class="truncate text-xs text-brand-light">Admin Dashboard</p>
+      </div>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto px-3 pb-4" aria-label="Admin">
+          <a href="index.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Overview</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Governance</p>
+          <a href="petitions.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6M9 16h6"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>Petitions &amp; Voting</span></a>
+          <a href="categories.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Voting Categories</span></a>
+          <a href="roadmap.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M5 16.5v-4a2 2 0 0 1 2-2h7a2 2 0 0 0 2-2V7.5"/></svg><span>Roadmap &amp; Priorities</span></a>
+          <a href="meetings.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Board Meetings</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Content</p>
+          <a href="blog.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Blog Posts</span></a>
+          <a href="policies.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4"/><path d="M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0ZM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0Z"/><path d="M8 21h8"/></svg><span>Policy Pages</span></a>
+          <a href="notifications.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span>Notifications</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Community</p>
+          <a href="members.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.6.7 2.7 2.2 3 4.7"/></svg><span>Members</span></a>
+          <a href="roles.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M12 12v3"/></svg><span>Roles &amp; Permissions</span></a>
+          <a href="comments.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg><span>Comments</span></a>
+          <a href="moderation.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z"/><path d="M9 12l2 2 4-4"/></svg><span>Moderation</span></a>
+          <a href="forums.html" aria-current="page" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white bg-brand text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg><span>Forums</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Projects</p>
+          <a href="projects.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Projects</span></a>
+          <a href="pms.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg><span>PMS: Sprints &amp; Releases</span></a>
+          <a href="reports.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Reports &amp; Analytics</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Template</p>
+          <a href="styles.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c-1 0-1.5-.8-1.5-1.7 0-1.2 1-1.8 2.3-1.8H15a6 6 0 0 0 6-6"/></svg><span>Styles</span></a>
+          <a href="navigation.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg><span>Navigation</span></a>
+          <a href="header-footer.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18"/></svg><span>Header &amp; Footer</span></a>
+          <a href="theme.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-4.5-4.5L9 19"/></svg><span>Theme</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">System</p>
+          <a href="security.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg><span>Security &amp; Audit</span></a>
+          <a href="settings.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg><span>Settings</span></a>
+          <a href="documentation.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>Documentation</span></a>
+          <div class="my-3 border-t border-white/10"></div>
+          <a href="../index.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>View Site</span></a>
+    </nav>
+  </aside>
+  <div class="lg:pl-64">
+    <header class="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
+      <button type="button" data-admin-menu-btn class="rounded-lg border border-slate-300 p-2 text-slate-600 hover:bg-slate-50 lg:hidden" aria-label="Open admin menu"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <h1 class="min-w-0 truncate text-lg font-semibold sm:text-xl">Forums</h1>
+      <div class="flex-1"></div>
+      <a href="../notifications.html" class="relative rounded-full border border-slate-300 p-2 text-slate-600 hover:bg-slate-50" aria-label="Notifications"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent"></span></a>
+      <div class="flex items-center gap-2">
+        <img src="../images/avatar-default.svg" alt="Brian" class="h-9 w-9 rounded-full object-cover">
+        <span class="hidden text-sm font-medium sm:block">Brian</span>
+      </div>
+    </header>
+    <main class="mx-auto max-w-7xl space-y-6 p-4 sm:p-6">
+      <p class="text-sm text-slate-600">Manage forum categories and threads. Changes save in this browser and reflect on the public Forums pages on the same origin.</p>
+      <section class="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Categories</p><p id="forum-stat-categories" class="mt-2 text-3xl font-bold text-slate-900">0</p></div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Threads</p><p id="forum-stat-threads" class="mt-2 text-3xl font-bold text-slate-900">0</p></div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Replies</p><p id="forum-stat-replies" class="mt-2 text-3xl font-bold text-slate-900">0</p></div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Hidden / Locked</p><p id="forum-stat-moderated" class="mt-2 text-3xl font-bold text-slate-900">0</p></div>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Forum Categories</h2>
+        <div class="mt-4 overflow-x-auto"><table id="forum-categories-table" class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500"><tr>
+            <th class="px-4 py-3">Category</th><th class="px-4 py-3">Threads</th><th class="px-4 py-3">Posts</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Actions</th></tr></thead>
+          <tbody class="divide-y divide-slate-100"></tbody></table></div>
+        <form id="forum-category-form" class="mt-5 grid gap-3 sm:grid-cols-[1fr_2fr_auto]">
+          <input id="forum-category-name" type="text" placeholder="Category name" aria-label="Category name" class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30">
+          <input id="forum-category-description" type="text" placeholder="Description" aria-label="Category description" class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30">
+          <button type="submit" id="forum-category-save" class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">Add Category</button>
+        </form>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Forum Threads</h2>
+        <div class="mt-4 flex flex-col gap-3 sm:flex-row">
+          <input type="search" id="forum-thread-search" placeholder="Search threads…" aria-label="Search threads" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 sm:max-w-xs">
+          <select id="forum-thread-category-filter" aria-label="Filter by category" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></select>
+        </div>
+        <div class="mt-4 overflow-x-auto"><table id="forum-threads-table" class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500"><tr>
+            <th class="px-4 py-3">Thread</th><th class="px-4 py-3">Category</th><th class="px-4 py-3">Author</th><th class="px-4 py-3">Replies</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Actions</th></tr></thead>
+          <tbody class="divide-y divide-slate-100"></tbody></table></div>
+        <form id="forum-thread-form" class="mt-5 space-y-3">
+          <div class="grid gap-3 sm:grid-cols-2">
+            <input id="forum-thread-title" type="text" placeholder="Thread title" aria-label="Thread title" class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30">
+            <select id="forum-thread-category" aria-label="Thread category" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></select>
+          </div>
+          <textarea id="forum-thread-body" rows="3" placeholder="Thread body" aria-label="Thread body" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"></textarea>
+          <button type="submit" id="forum-thread-save" class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">Add Thread</button>
+        </form>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Moderation — Hidden Replies</h2>
+        <p class="mt-1 text-sm text-slate-500">Hide a reply from its thread below, or restore one already hidden. Hidden replies leave the public thread immediately.</p>
+        <div id="forum-hidden-replies" class="mt-4 space-y-2 text-sm"></div>
+      </section>
+    </main>
+  </div>
+
+<script src="../js/admin-live-store.js"></script>
+<script src="../js/forum-store.js"></script>
+<script src="js/admin.js"></script>
+<script>
+(function () {
+  "use strict";
+  var F = window.TownHallForum;
+  function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function toast(m){ if (window.adminToast) window.adminToast(m); }
+  var editingCategory = null, editingThread = null;
+  var btn = "rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50";
+  var btnDanger = "rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50";
+  function pill(text, cls){return '<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold '+cls+'">'+esc(text)+'</span>';}
+  function render() {
+    var cats = F.categories(), threads = F.threads();
+    document.getElementById("forum-stat-categories").textContent = cats.filter(function(c){return !c.hidden;}).length;
+    document.getElementById("forum-stat-threads").textContent = threads.filter(function(t){return t.status!=="hidden";}).length;
+    document.getElementById("forum-stat-replies").textContent = threads.reduce(function(n,t){return n+t.replies.length;},0);
+    document.getElementById("forum-stat-moderated").textContent = threads.filter(function(t){return t.status!=="visible";}).length;
+    var catOptions = cats.map(function(c){return '<option value="'+esc(c.slug)+'">'+esc(c.name)+'</option>';}).join("");
+    var filter = document.getElementById("forum-thread-category-filter");
+    var filterVal = filter.value;
+    filter.innerHTML = '<option value="all">All Categories</option>' + catOptions;
+    filter.value = filterVal || "all";
+    var threadCat = document.getElementById("forum-thread-category");
+    var threadCatVal = threadCat.value;
+    threadCat.innerHTML = catOptions;
+    if (threadCatVal) threadCat.value = threadCatVal;
+    document.querySelector("#forum-categories-table tbody").innerHTML = cats.map(function (c) {
+      var list = F.visibleThreads(c.slug);
+      var posts = list.reduce(function(n,t){return n+1+t.replies.length;},0);
+      return '<tr data-category-row="'+esc(c.slug)+'" class="hover:bg-slate-50">' +
+        '<td class="min-w-[220px] px-4 py-3"><p class="font-medium text-slate-900"><a class="text-brand hover:underline" href="'+esc(F.categoryHref(c))+'">'+esc(c.name)+'</a></p>' +
+        '<p class="mt-0.5 text-xs text-slate-500">'+esc(c.description||"")+'</p></td>' +
+        '<td class="px-4 py-3 text-slate-600">'+list.length+'</td><td class="px-4 py-3 text-slate-600">'+posts+'</td>' +
+        '<td class="px-4 py-3">'+(c.hidden?pill("Hidden","bg-red-100 text-red-700"):pill("Visible","bg-emerald-100 text-emerald-700"))+'</td>' +
+        '<td class="px-4 py-3"><div class="flex flex-wrap gap-2">' +
+        '<button type="button" class="'+btn+'" data-cat-edit="'+esc(c.slug)+'">Edit</button>' +
+        '<button type="button" class="'+btn+'" data-cat-toggle="'+esc(c.slug)+'">'+(c.hidden?"Show":"Hide")+'</button>' +
+        '<button type="button" class="'+btnDanger+'" data-cat-delete="'+esc(c.slug)+'">Delete</button></div></td></tr>';
+    }).join("");
+    var q = (document.getElementById("forum-thread-search").value || "").toLowerCase();
+    var rows = threads.filter(function (t) {
+      return (filter.value === "all" || t.category === filter.value) &&
+        (!q || t.title.toLowerCase().indexOf(q) !== -1);
+    });
+    document.querySelector("#forum-threads-table tbody").innerHTML = rows.map(function (t) {
+      var cat = F.category(t.category);
+      var status = t.status === "hidden" ? pill("Hidden","bg-red-100 text-red-700")
+        : t.status === "locked" ? pill("Locked","bg-amber-100 text-amber-700")
+        : pill(t.pinned ? "Pinned" : "Visible","bg-emerald-100 text-emerald-700");
+      return '<tr data-thread-row="'+esc(t.slug)+'" class="hover:bg-slate-50">' +
+        '<td class="min-w-[240px] px-4 py-3"><p class="font-medium text-slate-900"><a class="text-brand hover:underline" href="'+esc(F.threadHref(t))+'">'+esc(t.title)+'</a></p></td>' +
+        '<td class="px-4 py-3 text-slate-600">'+esc(cat ? cat.name : t.category)+'</td>' +
+        '<td class="px-4 py-3 text-slate-600">'+esc(t.author)+'</td>' +
+        '<td class="px-4 py-3 text-slate-600">'+t.replies.length+'</td>' +
+        '<td class="px-4 py-3">'+status+'</td>' +
+        '<td class="px-4 py-3"><div class="flex flex-wrap gap-2">' +
+        '<button type="button" class="'+btn+'" data-thread-edit="'+esc(t.slug)+'">Edit</button>' +
+        '<button type="button" class="'+btn+'" data-thread-pin="'+esc(t.slug)+'">'+(t.pinned?"Unpin":"Pin")+'</button>' +
+        '<button type="button" class="'+btn+'" data-thread-lock="'+esc(t.slug)+'">'+(t.status==="locked"?"Unlock":"Lock")+'</button>' +
+        '<button type="button" class="'+btn+'" data-thread-toggle="'+esc(t.slug)+'">'+(t.status==="hidden"?"Show":"Hide")+'</button>' +
+        '<button type="button" class="'+btnDanger+'" data-thread-delete="'+esc(t.slug)+'">Delete</button></div></td></tr>';
+    }).join("");
+    var hidden = [];
+    threads.forEach(function (t) {
+      t.allReplies.forEach(function (r) {
+        if (t.hiddenReplyIds.indexOf(r.id) !== -1) hidden.push({ t: t, r: r });
+      });
+    });
+    document.getElementById("forum-hidden-replies").innerHTML = hidden.length ? hidden.map(function (x) {
+      return '<div class="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 px-3 py-2">' +
+        '<span class="min-w-0 flex-1"><strong>'+esc(x.r.author)+'</strong> on '+esc(x.t.title)+' — '+esc(String(x.r.body).slice(0,90))+'</span>' +
+        '<button type="button" class="'+btn+'" data-reply-restore="'+esc(x.t.slug)+'" data-reply-id="'+esc(x.r.id)+'">Restore</button></div>';
+    }).join("") : '<p class="text-slate-500">No hidden replies. Use “Hide reply” on a thread’s replies in Moderation, or hide replies from the list below.</p>' +
+      threads.slice(0, 6).map(function (t) {
+        return t.replies.map(function (r) {
+          return '<div class="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 px-3 py-2">' +
+            '<span class="min-w-0 flex-1"><strong>'+esc(r.author)+'</strong> on '+esc(t.title)+' — '+esc(String(r.body).slice(0,90))+'</span>' +
+            '<button type="button" class="'+btn+'" data-reply-hide="'+esc(t.slug)+'" data-reply-id="'+esc(r.id)+'">Hide reply</button></div>';
+        }).join("");
+      }).join("");
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-cat-edit],[data-cat-toggle],[data-cat-delete],[data-thread-edit],[data-thread-pin],[data-thread-lock],[data-thread-toggle],[data-thread-delete],[data-reply-hide],[data-reply-restore]");
+    if (!el) return;
+    var slug;
+    if (el.dataset.catEdit) { slug = el.dataset.catEdit; var c = F.category(slug); editingCategory = slug;
+      document.getElementById("forum-category-name").value = c.name;
+      document.getElementById("forum-category-description").value = c.description || "";
+      document.getElementById("forum-category-save").textContent = "Save Category"; return; }
+    if (el.dataset.catToggle) { slug = el.dataset.catToggle; var cat = F.category(slug);
+      F.updateCategory(slug, { hidden: !cat.hidden }); toast(cat.name + (cat.hidden ? " is now visible" : " hidden from the public forums")); render(); return; }
+    if (el.dataset.catDelete) { slug = el.dataset.catDelete; var dc = F.category(slug);
+      if (!window.confirm("Delete category “" + dc.name + "”? Its threads stay in admin but leave the public forums.")) return;
+      F.updateCategory(slug, { deleted: true }); toast("Category deleted"); render(); return; }
+    if (el.dataset.threadEdit) { slug = el.dataset.threadEdit; var t = F.thread(slug); editingThread = slug;
+      document.getElementById("forum-thread-title").value = t.title;
+      document.getElementById("forum-thread-category").value = t.category;
+      document.getElementById("forum-thread-body").value = t.body;
+      document.getElementById("forum-thread-save").textContent = "Save Thread"; return; }
+    if (el.dataset.threadPin) { slug = el.dataset.threadPin; var pt = F.thread(slug);
+      F.updateThread(slug, { pinned: !pt.pinned }); toast(pt.pinned ? "Thread unpinned" : "Thread pinned"); render(); return; }
+    if (el.dataset.threadLock) { slug = el.dataset.threadLock; var lt = F.thread(slug);
+      F.updateThread(slug, { status: lt.status === "locked" ? "visible" : "locked" });
+      toast(lt.status === "locked" ? "Thread unlocked" : "Thread locked"); render(); return; }
+    if (el.dataset.threadToggle) { slug = el.dataset.threadToggle; var ht = F.thread(slug);
+      F.updateThread(slug, { status: ht.status === "hidden" ? "visible" : "hidden" });
+      toast(ht.status === "hidden" ? "Thread is now visible" : "Thread hidden from the public forums"); render(); return; }
+    if (el.dataset.threadDelete) { slug = el.dataset.threadDelete; var dt = F.thread(slug);
+      if (!window.confirm("Delete thread “" + dt.title + "” permanently?")) return;
+      F.updateThread(slug, { deleted: true }); toast("Thread deleted"); render(); return; }
+    if (el.dataset.replyHide) { F.setReplyHidden(el.dataset.replyHide, el.dataset.replyId, true);
+      toast("Reply hidden from the public thread"); render(); return; }
+    if (el.dataset.replyRestore) { F.setReplyHidden(el.dataset.replyRestore, el.dataset.replyId, false);
+      toast("Reply restored"); render(); return; }
+  });
+  document.getElementById("forum-category-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("forum-category-name").value.trim();
+    var desc = document.getElementById("forum-category-description").value.trim();
+    if (!name) { toast("Enter a category name"); return; }
+    if (editingCategory) { F.updateCategory(editingCategory, { name: name, description: desc }); editingCategory = null;
+      document.getElementById("forum-category-save").textContent = "Add Category"; toast("Category saved"); }
+    else { F.addCategory(name, desc, "announcements"); toast("Category added to the public forums"); }
+    e.target.reset(); render();
+  });
+  document.getElementById("forum-thread-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var title = document.getElementById("forum-thread-title").value.trim();
+    var cat = document.getElementById("forum-thread-category").value;
+    var body = document.getElementById("forum-thread-body").value.trim();
+    if (!title || !body) { toast("Enter a thread title and body"); return; }
+    if (editingThread) { F.updateThread(editingThread, { title: title, category: cat, body: body }); editingThread = null;
+      document.getElementById("forum-thread-save").textContent = "Add Thread"; toast("Thread saved"); }
+    else { F.addThread(title, cat, body, "Brian Modansky"); toast("Thread added to the public forums"); }
+    e.target.reset(); render();
+  });
+  document.getElementById("forum-thread-search").addEventListener("input", render);
+  document.getElementById("forum-thread-category-filter").addEventListener("change", render);
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — TownHall | WebHosting.coop</title>
+  <meta name="description" content="Sign in to the TownHall admin dashboard to manage petitions, members, meetings, and site content." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="Admin Login — TownHall | WebHosting.coop" />
+  <meta property="og:description" content="Sign in to the TownHall admin dashboard to manage petitions, members, meetings, and site content." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="../images/hero-nextjs.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Admin Login — TownHall | WebHosting.coop" />
+  <meta name="twitter:description" content="Sign in to the TownHall admin dashboard to manage petitions, members, meetings, and site content." />
+  <meta name="twitter:image" content="../images/hero-nextjs.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/tailwind.css" />
+  <script src="../js/theme-store.js"></script>
+  <script src="../js/layout-store.js"></script>
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="bg-white font-sans antialiased">
+<!-- NOTE: standalone page like ../login.html — its own minimal header and
+     footer, so NO shared header/footer markers are used here.
+     FRONT-END DEMO: this static site has no server, so admin sign-in is
+     checked in the browser against the demo accounts in
+     js/admin-login.js and the session flag is kept in localStorage
+     (townhall.adminSession.v1). It is not real authentication and does
+     not protect the admin pages — anyone can open them directly. Real
+     admin auth lives in the Next.js app. -->
+<div class="relative min-h-screen overflow-x-hidden">
+
+  <!-- ============ Admin login header (own header, as login.html) ============ -->
+  <header class="border-b-2 border-dashed border-[#7fa8cf]">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-x-4 px-4 py-5">
+      <a href="../login.html" aria-label="WebHosting.coop login">
+        <img src="../images/uploaded/logo.svg" alt="WebHosting.coop — Internet Cooperative Association" class="h-16 w-auto" />
+      </a>
+      <button type="button" id="mobile-nav-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-menu" class="flex h-11 w-11 items-center justify-center rounded-md border border-[#155282] text-[#155282] hover:bg-[#dbe9f3] lg:hidden">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-6 w-6" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+      </button>
+      <nav class="hidden flex-wrap items-center gap-8 text-xl lg:flex" aria-label="Admin login">
+        <a href="../login.html" class="dashed-link py-2">Member Login</a>
+        <span class="text-[#7fa8cf]" aria-hidden="true">|</span>
+        <a href="../how-townhall-works.html" class="dashed-link py-2">How TownHall Works</a>
+        <a href="../index.html" class="rounded-lg bg-[#4a86c8] px-8 py-3 font-semibold text-white transition hover:bg-brand-darker">View Site</a>
+      </nav>
+    </div>
+    <!-- Mobile menu: same links as the header nav, below lg only.
+         Toggled by ../js/site.js via #mobile-nav-btn / #mobile-nav-menu. -->
+    <div id="mobile-nav-menu" class="hidden border-b-4 border-[#80b0dc] bg-white lg:hidden">
+      <nav aria-label="Mobile" class="mx-auto max-w-7xl px-4 py-2">
+        <a href="../login.html" class="block border-b border-[#dbe9f3] px-2 py-3 text-lg font-semibold text-brand-dark hover:bg-[#dbe9f3]">Member Login</a>
+        <a href="../how-townhall-works.html" class="block border-b border-[#dbe9f3] px-2 py-3 text-lg font-semibold text-brand-dark hover:bg-[#dbe9f3]">How TownHall Works</a>
+        <a href="../index.html" class="block px-2 py-3 text-lg font-semibold text-brand-dark hover:bg-[#dbe9f3]">View Site</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ Title ============ -->
+  <div class="mx-auto max-w-7xl px-4 pt-12 text-center md:pt-16">
+    <h1 class="text-4xl font-light leading-snug text-[#4a86c8] md:text-[44px]">Empowering Cooperative Democracy Through<br class="hidden md:block" /> Shared Ideas, Decisions, and Innovation</h1>
+  </div>
+
+  <!-- ============ Admin login form + illustration ============ -->
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:py-14 md:py-20">
+    <div class="grid items-start gap-12 md:grid-cols-2 md:gap-0">
+      <div class="md:pr-16">
+        <div class="flex flex-wrap items-center gap-4">
+          <h2 class="text-3xl font-bold text-[#4a86c8]">Admin Login</h2>
+          <span class="rounded-full px-4 py-1 text-sm font-semibold text-white" style="background:#155282">Administrators only</span>
+        </div>
+        <p class="mt-4 text-lg text-[#4a86c8]">Sign in to the TownHall admin dashboard to manage petitions, members, meetings, and site content.</p>
+
+        <!-- Signed-out / already-signed-in notices (js/admin-login.js) -->
+        <div id="admin-login-notice" role="status" class="mt-8 hidden rounded-xl border px-5 py-4 text-lg" style="border-color:#7fa8cf;background:#dbe9f3;color:#155282"></div>
+        <div id="admin-login-signed-in" class="mt-8 hidden rounded-xl border px-5 py-4" style="border-color:#7fa8cf;background:#dbe9f3;color:#155282">
+          <p class="text-lg">You are already signed in to the admin dashboard as <strong id="admin-login-signed-in-email"></strong> (demo session, this browser only).</p>
+          <div class="mt-4 flex flex-wrap gap-4">
+            <a href="index.html" class="rounded-lg bg-[#4a86c8] px-6 py-2 font-semibold text-white transition hover:bg-brand-darker">Continue to Dashboard</a>
+            <button type="button" id="admin-login-sign-out" class="rounded-lg border border-[#155282] px-6 py-2 font-semibold text-[#155282] transition hover:bg-white">Sign Out</button>
+          </div>
+        </div>
+
+        <!-- Honest demo labelling: static, browser-local, no server -->
+        <div class="mt-8 rounded-xl border px-5 py-4" style="border-color:#f59e0b;background:#fffbeb;color:#92400e">
+          <p class="text-lg font-semibold">Front-end demo — no server</p>
+          <p class="mt-1">This static site has no backend, so sign-in is checked in your browser and the session is kept in localStorage on this device only. It is not real authentication. Demo accounts (click to fill the form):</p>
+          <div class="mt-3 space-y-2">
+            <button type="button" data-demo-fill="admin" class="block w-full rounded-lg border px-4 py-2 text-left transition hover:bg-white" style="border-color:#f59e0b">
+              <strong>Admin:</strong> admin@townhall.local / admin1234
+            </button>
+            <button type="button" data-demo-fill="member" class="block w-full rounded-lg border px-4 py-2 text-left transition hover:bg-white" style="border-color:#f59e0b">
+              <strong>Member (denied here):</strong> member@townhall.local / member1234
+            </button>
+          </div>
+        </div>
+
+        <!-- Error summary, filled by js/admin-login.js -->
+        <div id="admin-login-error" role="alert" class="mt-8 hidden rounded-xl border px-5 py-4 text-lg" style="border-color:#fca5a5;background:#fef2f2;color:#b91c1c"></div>
+
+        <form id="admin-login-form" action="#" method="post" novalidate class="mt-8 space-y-5">
+          <div>
+            <div class="relative">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="pointer-events-none absolute left-5 top-1/2 h-6 w-6 -translate-y-1/2 text-[#5b6b7f]" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-3.34 0-10 1.67-10 5v3h20v-3c0-3.33-6.66-5-10-5Z"/></svg>
+              <label for="admin-login-email" class="sr-only">Admin e-mail</label>
+              <input id="admin-login-email" name="email" type="email" autocomplete="username" placeholder="Admin e-mail..." aria-describedby="admin-login-email-error" class="w-full rounded-xl border border-[#7fa8cf] py-4 pl-14 pr-5 text-xl italic text-[#4a86c8] placeholder:text-[#7aa5d2] focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark" />
+            </div>
+            <p id="admin-login-email-error" class="mt-2 hidden text-base font-medium" style="color:#b91c1c"></p>
+          </div>
+          <div>
+            <div class="relative">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="pointer-events-none absolute left-5 top-1/2 h-6 w-6 -translate-y-1/2 text-[#5b6b7f]" aria-hidden="true"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5Zm-3 8V6a3 3 0 1 1 6 0v3H9Zm3 5.73A1.5 1.5 0 1 1 13.5 13 1.5 1.5 0 0 1 12 14.73Z"/></svg>
+              <label for="admin-login-password" class="sr-only">Password</label>
+              <input id="admin-login-password" name="password" type="password" autocomplete="current-password" placeholder="************" aria-describedby="admin-login-password-error" class="w-full rounded-xl border border-[#7fa8cf] py-4 pl-14 pr-5 text-xl italic text-[#4a86c8] placeholder:text-[#7aa5d2] focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark" style="padding-right:6.5rem" />
+              <button type="button" id="admin-login-toggle-password" aria-pressed="false" class="absolute right-4 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-base font-semibold text-[#4a86c8] transition hover:bg-[#dbe9f3] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark">Show</button>
+            </div>
+            <p id="admin-login-password-error" class="mt-2 hidden text-base font-medium" style="color:#b91c1c"></p>
+          </div>
+          <div class="flex items-center justify-between">
+            <label class="flex cursor-pointer items-center gap-3 text-lg text-[#4a86c8]">
+              <input type="checkbox" id="admin-login-remember" checked class="h-5 w-5 accent-[#4a86c8]" />
+              Remember me
+             <span class="tip-wrap relative inline-flex align-middle"><button type="button" class="tip-btn inline-flex h-6 w-6 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark focus-visible:ring-offset-2" aria-label="About Remember me"><img src="../images/uploaded/question.svg" alt="" class="h-6 w-6" /></button><span role="tooltip" class="tip-bubble tip-in absolute bottom-full left-1/2 z-50 mb-2 hidden w-64 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg bg-navy px-3 py-2 text-left text-sm font-normal leading-snug text-white shadow-lg">On: your demo admin session is kept in this browser for up to 30 days. Off: it expires after 12 hours. Leave it off on a shared computer.</span></span></label>
+            <a href="../login.html" class="dashed-link text-lg italic">Member login</a>
+          </div>
+          <button type="submit" id="admin-login-submit" class="w-full rounded-xl bg-[#4a86c8] py-4 text-2xl font-bold text-white transition hover:bg-brand-darker focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark">Sign in to Admin Dashboard</button>
+        </form>
+
+        <p class="mt-8 text-center text-xl text-[#4a86c8]">Not an administrator?
+          <a href="../login.html" class="dashed-link font-bold">Member Login</a>
+          or
+          <a href="../index.html" class="dashed-link font-bold">View Site</a>
+        </p>
+        <p class="mt-4 text-center text-xl text-[#4a86c8]">Forgot your password?
+          <a href="../forgot-password.html" class="dashed-link font-bold">Reset Password</a>
+          <span class="text-base">(member accounts registered in this browser; the demo admin password above cannot be reset)</span>
+        </p>
+      </div>
+
+      <div class="md:border-l md:border-dashed md:border-[#7fa8cf] md:pl-16">
+        <img src="../images/login-hero.png" alt="Server racks behind a globe balanced on scales with a ballot box" class="mx-auto w-full max-w-2xl" />
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ Admin login footer (own footer, as login.html) ============ -->
+  <footer class="relative overflow-hidden border-t-2 border-dashed border-[#7fa8cf]">
+    <div class="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-6">
+      <p class="text-lg text-[#4a86c8]">Copyright © 2026 WebHosting.coop</p>
+      <nav class="flex flex-wrap gap-10 text-lg" aria-label="Legal">
+        <a href="../privacy-public.html" class="dashed-link py-2">Privacy Policy</a>
+        <a href="../terms-of-service-public.html" class="dashed-link py-2">Terms of Service</a>
+        <a href="../cookie-policy-public.html" class="dashed-link py-2">Cookie Policy</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<script src="../js/site.js"></script>
+<script src="../js/member-accounts.js"></script>
+<script src="../js/admin-live-store.js"></script>
+  <script src="js/admin-login.js"></script>
+  <div id="modal-root"></div>
+<script src="../js/nav-store.js"></script>
+<p style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#0d1b2e;color:#fff;padding:8px 12px;border-radius:8px;font:600 13px system-ui">Static demo — sign-in is checked in this browser only. Use the Next.js app for real accounts.</p></body>
+</html>

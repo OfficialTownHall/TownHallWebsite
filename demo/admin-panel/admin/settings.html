@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — TownHall Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="../js/theme-store.js"></script>
+</head>
+<body class="bg-[#f3f4f5] font-sans text-slate-800 antialiased">
+  <div id="admin-overlay" class="fixed inset-0 z-30 hidden bg-navy/60 lg:hidden"></div>
+  <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-navy text-white transition-transform duration-300 lg:translate-x-0">
+    <div class="flex flex-col items-start gap-2 px-5 py-5">
+      <div class="flex items-center justify-center rounded-lg bg-white px-2 py-1.5"><img src="../images/uploaded/logo.svg" alt="TownHall logo" class="h-10 w-auto"></div>
+      <div class="min-w-0">
+        <p class="truncate text-base font-bold leading-tight">TownHall</p>
+        <p class="truncate text-xs text-brand-light">Admin Dashboard</p>
+      </div>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto px-3 pb-4" aria-label="Admin">
+          <a href="index.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Overview</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Governance</p>
+          <a href="petitions.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6M9 16h6"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>Petitions &amp; Voting</span></a>
+          <a href="categories.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Voting Categories</span></a>
+          <a href="roadmap.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M5 16.5v-4a2 2 0 0 1 2-2h7a2 2 0 0 0 2-2V7.5"/></svg><span>Roadmap &amp; Priorities</span></a>
+          <a href="meetings.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Board Meetings</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Content</p>
+          <a href="blog.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Blog Posts</span></a>
+          <a href="policies.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4"/><path d="M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0ZM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0Z"/><path d="M8 21h8"/></svg><span>Policy Pages</span></a>
+          <a href="notifications.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span>Notifications</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Community</p>
+          <a href="members.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.6.7 2.7 2.2 3 4.7"/></svg><span>Members</span></a>
+          <a href="roles.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M12 12v3"/></svg><span>Roles &amp; Permissions</span></a>
+          <a href="comments.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg><span>Comments</span></a>
+          <a href="moderation.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z"/><path d="M9 12l2 2 4-4"/></svg><span>Moderation</span></a>
+          <a href="forums.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg><span>Forums</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Projects</p>
+          <a href="projects.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Projects</span></a>
+          <a href="pms.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg><span>PMS: Sprints &amp; Releases</span></a>
+          <a href="reports.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Reports &amp; Analytics</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Template</p>
+          <a href="styles.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c-1 0-1.5-.8-1.5-1.7 0-1.2 1-1.8 2.3-1.8H15a6 6 0 0 0 6-6"/></svg><span>Styles</span></a>
+          <a href="navigation.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg><span>Navigation</span></a>
+          <a href="header-footer.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18"/></svg><span>Header &amp; Footer</span></a>
+          <a href="theme.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-4.5-4.5L9 19"/></svg><span>Theme</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">System</p>
+          <a href="security.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg><span>Security &amp; Audit</span></a>
+          <a href="settings.html" aria-current="page" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white bg-brand text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg><span>Settings</span></a>
+          <a href="documentation.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>Documentation</span></a>
+          <div class="my-3 border-t border-white/10"></div>
+          <a href="../index.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>View Site</span></a>
+    </nav>
+  </aside>
+  <div class="lg:pl-64">
+    <header class="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
+      <button type="button" data-admin-menu-btn class="rounded-lg border border-slate-300 p-2 text-slate-600 hover:bg-slate-50 lg:hidden" aria-label="Open admin menu"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <h1 class="min-w-0 truncate text-lg font-semibold sm:text-xl">Settings</h1>
+      <div class="flex-1"></div>
+      <a href="../notifications.html" class="relative rounded-full border border-slate-300 p-2 text-slate-600 hover:bg-slate-50" aria-label="Notifications"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent"></span></a>
+      <div class="flex items-center gap-2">
+        <img src="../images/avatar-default.svg" alt="Brian" class="h-9 w-9 rounded-full object-cover">
+        <span class="hidden text-sm font-medium sm:block">Brian</span>
+      </div>
+    </header>
+    <main class="mx-auto max-w-7xl space-y-6 p-4 sm:p-6">
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Site Settings</h2><p class="mt-1 text-sm text-slate-500">Basic identity and availability for the TownHall site.</p>
+        <div class="mt-4">          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div><label for="site-name" class="mb-1 block text-sm font-medium text-slate-700">Site Name</label><input id="site-name" type="text" value="WebHosting.coop TownHall" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"></div>
+            <div><label for="site-tagline" class="mb-1 block text-sm font-medium text-slate-700">Tagline</label><input id="site-tagline" type="text" value="Members vote. The cooperative decides." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"></div><div><label for="blog-posts-per-page" class="mb-1 block text-sm font-medium text-slate-700">Blog Posts Per Page</label><input id="blog-posts-per-page" type="number" min="1" max="50" step="1" value="5" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"><p class="mt-1 text-xs text-slate-500">How many posts the public blog listing shows on each page (default 5). Pagination on the blog page follows this number.</p></div>
+          </div>
+          <div class="mt-2 divide-y divide-slate-100">          <div class="flex items-start justify-between gap-4 py-3">
+            <div class="min-w-0"><p class="text-sm font-medium text-slate-700">Maintenance Mode<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-settings-maintenance" aria-label="About maintenance mode">?</button><span class="tip-bubble" id="tip-settings-maintenance" role="tooltip" hidden>On: non-admin visitors get a maintenance response and cannot use the site; the login page stays reachable and admins bypass it, so you can still work. Turn it off to reopen the site.</span></span></p><p class="mt-0.5 text-sm text-slate-500">Temporarily show a maintenance page to non-admin visitors.</p></div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Maintenance Mode" data-toggle class="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition-colors"><span data-toggle-knob class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"></span></button>
+          </div>
+</div></div><div class="mt-4 flex justify-end"><button type="button" class="rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-dark px-4 py-2 text-sm" data-action="save" data-toast="Settings saved">Save Changes</button></div>
+      </section>
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Voting &amp; Petitions</h2><p class="mt-1 text-sm text-slate-500">Thresholds and review rules for member petitions.</p>
+        <div class="mt-4">          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div><label for="votes-required" class="mb-1 block text-sm font-medium text-slate-700">Votes Required to Pass<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-settings-votes-required" aria-label="About votes required to pass">?</button><span class="tip-bubble" id="tip-settings-votes-required" role="tooltip" hidden>The yes-vote threshold a petition is meant to reach to pass (minimum 1). It is saved with the site settings; an admin still records the pass with Approve on the petition.</span></span></label><input id="votes-required" type="number" min="1" value="60" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"><p class="mt-1 text-xs text-slate-500">Minimum yes votes for a petition to pass.</p></div>
+            <div><label for="petition-window" class="mb-1 block text-sm font-medium text-slate-700">Petition Voting Window (days)<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-settings-voting-window" aria-label="About the voting window">?</button><span class="tip-bubble" id="tip-settings-voting-window" role="tooltip" hidden>How many days voting stays open by default (minimum 1), saved with the site settings. A petition can carry its own deadline, and admins close voting with Close.</span></span></label><input id="petition-window" type="number" min="1" value="14" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"></div>
+          </div>
+          <div class="mt-2 divide-y divide-slate-100">          <div class="flex items-start justify-between gap-4 py-3">
+            <div class="min-w-0"><p class="text-sm font-medium text-slate-700">Petition Review Required<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-settings-petition-review" aria-label="About petition review">?</button><span class="tip-bubble" id="tip-settings-petition-review" role="tooltip" hidden>Important: this does not hold submissions. New petitions publish immediately on the index and TownHall pages and admins are notified; use Flag or Close in Petitions &amp; Voting to pull one back.</span></span></p><p class="mt-0.5 text-sm text-slate-500">New petitions need moderator approval before voting opens.</p></div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Petition Review Required" data-toggle class="relative h-6 w-11 shrink-0 rounded-full bg-brand transition-colors"><span data-toggle-knob class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"></span></button>
+          </div>
+          <div class="flex items-start justify-between gap-4 py-3">
+            <div class="min-w-0"><p class="text-sm font-medium text-slate-700">Comment Moderation<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-settings-comment-moderation" aria-label="About comment moderation">?</button><span class="tip-bubble" id="tip-settings-comment-moderation" role="tooltip" hidden>On: every new comment is held pending and hidden until a moderator approves it. Off: comments appear immediately and are only reviewed if reported.</span></span></p><p class="mt-0.5 text-sm text-slate-500">Hold reported comments for review before they stay visible.</p></div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Comment Moderation" data-toggle class="relative h-6 w-11 shrink-0 rounded-full bg-brand transition-colors"><span data-toggle-knob class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"></span></button>
+          </div>
+</div></div><div class="mt-4 flex justify-end"><button type="button" class="rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-dark px-4 py-2 text-sm" data-action="save" data-toast="Settings saved">Save Changes</button></div>
+      </section>
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Notifications</h2><p class="mt-1 text-sm text-slate-500">Email digests and alerts for admins and moderators.</p>
+        <div class="mt-4"><div class="divide-y divide-slate-100">          <div class="flex items-start justify-between gap-4 py-3">
+            <div class="min-w-0"><p class="text-sm font-medium text-slate-700">Weekly Email Digest<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-settings-weekly-digest" aria-label="About the weekly digest">?</button><span class="tip-bubble" id="tip-settings-weekly-digest" role="tooltip" hidden>Stored setting only for now: it records that admins want a weekly summary, but no digest is emailed until email delivery is connected.</span></span></p><p class="mt-0.5 text-sm text-slate-500">Send admins a weekly summary of votes, members, and reports.</p></div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Weekly Email Digest" data-toggle class="relative h-6 w-11 shrink-0 rounded-full bg-brand transition-colors"><span data-toggle-knob class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"></span></button>
+          </div>
+          <div class="flex items-start justify-between gap-4 py-3">
+            <div class="min-w-0"><p class="text-sm font-medium text-slate-700">New Petition Alerts<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-settings-petition-alerts" aria-label="About new petition alerts">?</button><span class="tip-bubble" id="tip-settings-petition-alerts" role="tooltip" hidden>On: admins get an in-app notification when a member submits a petition. No email is sent yet, despite the wording below, because email is not wired up.</span></span></p><p class="mt-0.5 text-sm text-slate-500">Email admins when a petition is submitted for review.</p></div>
+            <button type="button" role="switch" aria-checked="true" aria-label="New Petition Alerts" data-toggle class="relative h-6 w-11 shrink-0 rounded-full bg-brand transition-colors"><span data-toggle-knob class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"></span></button>
+          </div>
+          <div class="flex items-start justify-between gap-4 py-3">
+            <div class="min-w-0"><p class="text-sm font-medium text-slate-700">Moderation Alerts<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-settings-moderation-alerts" aria-label="About moderation alerts">?</button><span class="tip-bubble" id="tip-settings-moderation-alerts" role="tooltip" hidden>On: moderators get an in-app notification when a comment is flagged or held for review. Off: they must check the moderation queue themselves.</span></span></p><p class="mt-0.5 text-sm text-slate-500">Email moderators when a comment is flagged.</p></div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Moderation Alerts" data-toggle class="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition-colors"><span data-toggle-knob class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"></span></button>
+          </div>
+</div></div><div class="mt-4 flex justify-end"><button type="button" class="rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-dark px-4 py-2 text-sm" data-action="save" data-toast="Settings saved">Save Changes</button></div>
+      </section>
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Security</h2><p class="mt-1 text-sm text-slate-500">Sign-in requirements and session policy for administrators.</p>
+        <div class="mt-4">          <div class="divide-y divide-slate-100">          <div class="flex items-start justify-between gap-4 py-3">
+            <div class="min-w-0"><p class="text-sm font-medium text-slate-700">Two-Factor Required for Admins<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-settings-2fa" aria-label="About requiring two-factor for admins">?</button><span class="tip-bubble" id="tip-settings-2fa" role="tooltip" hidden>On: admin tools are blocked until two-factor is enabled on the admin’s account. Two-factor is currently a stored flag only — no authenticator-app (TOTP) enrolment or code check exists yet.</span></span></p><p class="mt-0.5 text-sm text-slate-500">Admins must use two-factor authentication to sign in.</p></div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Two-Factor Required for Admins" data-toggle class="relative h-6 w-11 shrink-0 rounded-full bg-brand transition-colors"><span data-toggle-knob class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"></span></button>
+          </div>
+</div>
+          <div class="mt-3 max-w-xs"><label for="session-timeout" class="mb-1 block text-sm font-medium text-slate-700">Session Timeout<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-settings-session-timeout" aria-label="About the session timeout">?</button><span class="tip-bubble" id="tip-settings-session-timeout" role="tooltip" hidden>Idle limit for admin sessions, from 15 minutes to 8 hours, saved with the site settings. Shorter is safer on shared computers.</span></span></label>
+          <select id="session-timeout" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"><option>15 minutes</option><option selected>30 minutes</option><option>1 hour</option><option>4 hours</option><option>8 hours</option></select></div>
+          <p class="mt-3 text-sm text-slate-500">See the public <a href="../security.html" class="font-semibold text-brand hover:text-brand-dark">Security page</a> for member-facing guidance.</p></div><div class="mt-4 flex justify-end"><button type="button" class="rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-dark px-4 py-2 text-sm" data-action="save" data-toast="Settings saved">Save Changes</button></div>
+      </section>
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Policy Pages</h2><p class="mt-1 text-sm text-slate-500">Public legal pages linked from the site footer.</p>
+        <div class="mt-4"><ul class="divide-y divide-slate-100"><li class="flex flex-wrap items-center justify-between gap-3 py-3"><div><a href="../privacy.html" class="text-sm font-medium text-brand hover:text-brand-dark">Privacy Policy</a><p class="mt-0.5 text-sm text-slate-500">Last updated Nov 18, 2026</p></div><a href="policies.html" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</a></li><li class="flex flex-wrap items-center justify-between gap-3 py-3"><div><a href="../terms-of-service.html" class="text-sm font-medium text-brand hover:text-brand-dark">Terms of Service</a><p class="mt-0.5 text-sm text-slate-500">Last updated Oct 30, 2026</p></div><a href="policies.html" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</a></li><li class="flex flex-wrap items-center justify-between gap-3 py-3"><div><a href="../cookie-policy.html" class="text-sm font-medium text-brand hover:text-brand-dark">Cookie Policy</a><p class="mt-0.5 text-sm text-slate-500">Last updated Sep 12, 2026</p></div><a href="policies.html" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</a></li></ul></div>
+      </section>
+      <section id="zoom-integration" class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-navy">Zoom Integration</h2>
+        <p class="mt-1 text-sm text-slate-500">Zoom settings for board and member meetings. Meetings are scheduled in <a href="meetings.html" class="font-semibold text-brand hover:text-brand-dark">Board Meetings</a>; members join from the public meetings page.</p>
+        <div class="mt-4 rounded-lg bg-amber-100 p-3 text-sm text-amber-700">
+          <p class="font-semibold">Static site — browser-local only.</p>
+          <p class="mt-1">This static site has no server, so it cannot securely call the Zoom API or protect a client secret. Anything saved here is stored in this browser&rsquo;s localStorage and is readable by anyone with access to this browser profile — do not enter a real Zoom client secret here. Real Zoom meeting creation happens in the Next.js app, where the secret stays on the server. On this static site, paste a manual Zoom join link on each meeting, or set one default meeting link below and it will be used for meetings without their own link.</p>
+        </div>
+        <form id="zoom-config-form" class="mt-4" novalidate>
+          <div class="divide-y divide-slate-100">
+            <div class="flex items-start justify-between gap-4 py-3">
+              <div class="min-w-0"><p class="text-sm font-medium text-slate-700">Enable Zoom</p><p class="mt-0.5 text-sm text-slate-500">Use the default meeting link below for meetings that do not have their own Zoom join link.</p></div>
+              <button type="button" id="zoom-enabled" role="switch" aria-checked="false" aria-label="Enable Zoom" data-toggle data-toggle-label="Zoom" class="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition-colors"><span data-toggle-knob class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"></span></button>
+            </div>
+          </div>
+          <div class="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div><label for="zoom-account-id" class="mb-1 block text-sm font-medium text-slate-700">Zoom Account ID</label><input id="zoom-account-id" type="text" autocomplete="off" placeholder="From your Zoom Server-to-Server OAuth app" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"></div>
+            <div><label for="zoom-client-id" class="mb-1 block text-sm font-medium text-slate-700">Zoom Client ID</label><input id="zoom-client-id" type="text" autocomplete="off" placeholder="From your Zoom Server-to-Server OAuth app" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"></div>
+            <div><label for="zoom-client-secret" class="mb-1 block text-sm font-medium text-slate-700">Zoom Client Secret</label><input id="zoom-client-secret" type="password" disabled autocomplete="new-password" placeholder="Leave blank on this static site" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"><p class="mt-1 text-xs text-slate-500">Not protected here — the real secret belongs in the Next.js app&rsquo;s server configuration.</p></div>
+            <div><label for="zoom-host-email" class="mb-1 block text-sm font-medium text-slate-700">Host Email</label><input id="zoom-host-email" type="email" autocomplete="off" placeholder="host@example.com" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"><p id="zoom-host-email-error" class="mt-1 hidden text-xs font-medium text-red-600">Please enter a valid email address.</p></div>
+            <div><label for="zoom-default-duration" class="mb-1 block text-sm font-medium text-slate-700">Default Duration (minutes)</label><input id="zoom-default-duration" type="number" min="1" max="1440" value="60" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"><p id="zoom-duration-error" class="mt-1 hidden text-xs font-medium text-red-600">Duration must be between 1 and 1440 minutes.</p></div>
+            <div><label for="zoom-timezone" class="mb-1 block text-sm font-medium text-slate-700">Default Timezone</label><select id="zoom-timezone" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <option value="America/New_York">America/New_York (Eastern)</option>
+              <option value="America/Chicago">America/Chicago (Central)</option>
+              <option value="America/Denver">America/Denver (Mountain)</option>
+              <option value="America/Los_Angeles">America/Los_Angeles (Pacific)</option>
+              <option value="America/Anchorage">America/Anchorage (Alaska)</option>
+              <option value="Pacific/Honolulu">Pacific/Honolulu (Hawaii)</option>
+              <option value="UTC">UTC</option>
+              <option value="Europe/London">Europe/London</option>
+              <option value="Europe/Paris">Europe/Paris</option>
+              <option value="Asia/Tokyo">Asia/Tokyo</option>
+              <option value="Australia/Sydney">Australia/Sydney</option>
+            </select></div>
+            <div class="sm:col-span-2"><label for="zoom-default-join-url" class="mb-1 block text-sm font-medium text-slate-700">Default Meeting Link</label><input id="zoom-default-join-url" type="url" autocomplete="off" placeholder="https://zoom.us/j/1234567890" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"><p class="mt-1 text-xs text-slate-500">Your Zoom personal meeting link, or a link from a meeting you created in Zoom. Used for meetings without their own join link, while Zoom is enabled.</p><p id="zoom-default-join-url-error" class="mt-1 hidden text-xs font-medium text-red-600">Please enter a valid http(s) link, e.g. https://zoom.us/j/1234567890.</p></div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <p id="zoom-config-status" class="min-w-0 flex-1 text-sm text-slate-500" role="status"></p>
+            <button type="button" id="zoom-clear-btn" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">Clear Saved Zoom Settings</button>
+            <button type="submit" id="zoom-save-btn" class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">Save Zoom Settings</button>
+          </div>
+        </form>
+      </section>
+      <section class="rounded-xl border border-red-200 bg-red-50 p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-red-700">Danger Zone<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-settings-danger" aria-label="About the danger zone">?</button><span class="tip-bubble" id="tip-settings-danger" role="tooltip" hidden>Delete All Demo Data clears every TownHall record saved in this browser (admin changes, created content, votes, settings and demo accounts). Sample content built into the static template files themselves remains. Treat it as destructive.</span></span></h2>
+        <p class="mt-1 text-sm text-red-600">Resetting restores the dashboard data shown across projects, members, and comments.</p>
+        <div class="mt-4"><button type="button" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700" data-action="delete-demo-data">Delete All Demo Data</button></div>
+      </section>
+
+    </main>
+  </div>
+  <script src="../js/admin-live-store.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="../js/meeting-store.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var store = window.TownHallMeetingStore;
+    var form = document.getElementById("zoom-config-form");
+    if (!store || !form) return;
+    var enabledBtn = document.getElementById("zoom-enabled");
+    var fields = {
+      accountId: document.getElementById("zoom-account-id"),
+      clientId: document.getElementById("zoom-client-id"),
+      clientSecret: document.getElementById("zoom-client-secret"),
+      hostEmail: document.getElementById("zoom-host-email"),
+      defaultDuration: document.getElementById("zoom-default-duration"),
+      timezone: document.getElementById("zoom-timezone"),
+      defaultJoinUrl: document.getElementById("zoom-default-join-url")
+    };
+    var status = document.getElementById("zoom-config-status");
+
+    function paintEnabled(on) {
+      /* aria-checked alone drives the visual state (admin.css). */
+      enabledBtn.setAttribute("aria-checked", on ? "true" : "false");
+    }
+    function setTimezone(value) {
+      var exists = Array.prototype.some.call(fields.timezone.options, function (o) { return o.value === value; });
+      if (!exists && value) {
+        var opt = document.createElement("option");
+        opt.value = value; opt.textContent = value;
+        fields.timezone.appendChild(opt);
+      }
+      fields.timezone.value = value || "America/New_York";
+    }
+    function load() {
+      var cfg = store.zoomConfig();
+      paintEnabled(cfg.enabled);
+      fields.accountId.value = cfg.accountId || "";
+      fields.clientId.value = cfg.clientId || "";
+      fields.clientSecret.value = "";
+      fields.hostEmail.value = cfg.hostEmail || "";
+      fields.defaultDuration.value = cfg.defaultDuration || 60;
+      setTimezone(cfg.timezone);
+      fields.defaultJoinUrl.value = cfg.defaultJoinUrl || "";
+      var saved = false;
+      try { saved = !!window.localStorage.getItem(store.CONFIG_KEY); } catch (e) {}
+      status.textContent = saved
+        ? "Zoom settings saved in this browser" + (cfg.enabled ? " — Zoom is enabled." : " — Zoom is disabled.")
+        : "No Zoom settings saved in this browser yet.";
+    }
+    load();
+    enabledBtn.addEventListener("click", function () {
+      status.textContent = "Unsaved change — click Save Zoom Settings to store it in this browser.";
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var duration = Number(fields.defaultDuration.value);
+      var email = fields.hostEmail.value.trim();
+      var joinUrl = fields.defaultJoinUrl.value.trim();
+      var emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      var durationOk = duration >= 1 && duration <= 1440;
+      var urlOk = !joinUrl || !!store.safeJoinUrl(joinUrl);
+      document.getElementById("zoom-host-email-error").classList.toggle("hidden", emailOk);
+      document.getElementById("zoom-duration-error").classList.toggle("hidden", durationOk);
+      document.getElementById("zoom-default-join-url-error").classList.toggle("hidden", urlOk);
+      if (!emailOk || !durationOk || !urlOk) {
+        window.adminToast("Please fix the highlighted Zoom fields");
+        return;
+      }
+      try {
+        store.saveZoomConfig({
+          enabled: enabledBtn.getAttribute("aria-checked") === "true",
+          accountId: fields.accountId.value.trim(),
+          clientId: fields.clientId.value.trim(),
+          clientSecret: "",
+          hostEmail: email,
+          defaultDuration: duration,
+          timezone: fields.timezone.value,
+          defaultJoinUrl: joinUrl
+        });
+      } catch (err) {
+        window.adminToast("Could not save Zoom settings in this browser");
+        return;
+      }
+      load();
+      window.adminToast("Zoom settings saved in this browser");
+    });
+
+    document.getElementById("zoom-clear-btn").addEventListener("click", function () {
+      store.clearZoomConfig();
+      load();
+      window.adminToast("Saved Zoom settings cleared from this browser");
+    });
+  })();
+  </script>
+</body>
+</html>

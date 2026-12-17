@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Posts — TownHall Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="../js/theme-store.js"></script>
+  <style>
+    /* Blog post modal: expand-to-full-screen toggle + resizable editor */
+    #post-form-modal.is-fullscreen{padding:0}
+    #post-form-modal.is-fullscreen #post-form-panel{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:0}
+    #post-body-editor{width:100%;min-height:180px}
+    .tox-tinymce{border-radius:8px}
+    #post-excerpt-input{resize:vertical}
+  </style>
+</head>
+<body class="bg-[#f3f4f5] font-sans text-slate-800 antialiased">
+  <div id="admin-overlay" class="fixed inset-0 z-30 hidden bg-navy/60 lg:hidden"></div>
+
+  <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-navy text-white transition-transform duration-300 lg:translate-x-0">
+    <div class="flex flex-col items-start gap-2 px-5 py-5">
+      <span class="flex shrink-0 items-center justify-center rounded-lg bg-white px-2 py-1.5">
+        <img src="../images/uploaded/logo.svg" alt="WebHosting.coop logo" class="h-10 w-auto">
+      </span>
+      <span class="min-w-0">
+        <span class="block text-base font-bold leading-tight">TownHall</span>
+        <span class="block text-xs font-medium text-brand-light">Admin Dashboard</span>
+      </span>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto px-3 pb-4" aria-label="Admin">
+          <a href="index.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Overview</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Governance</p>
+          <a href="petitions.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6M9 16h6"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>Petitions &amp; Voting</span></a>
+          <a href="categories.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Voting Categories</span></a>
+          <a href="roadmap.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M5 16.5v-4a2 2 0 0 1 2-2h7a2 2 0 0 0 2-2V7.5"/></svg><span>Roadmap &amp; Priorities</span></a>
+          <a href="meetings.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Board Meetings</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Content</p>
+          <a href="blog.html" aria-current="page" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white bg-brand text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Blog Posts</span></a>
+          <a href="policies.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4"/><path d="M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0ZM17 13l2-6 2 6a3.5 3.5 0 0 1-4 0Z"/><path d="M8 21h8"/></svg><span>Policy Pages</span></a>
+          <a href="notifications.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span>Notifications</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Community</p>
+          <a href="members.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.6.7 2.7 2.2 3 4.7"/></svg><span>Members</span></a>
+          <a href="roles.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M12 12v3"/></svg><span>Roles &amp; Permissions</span></a>
+          <a href="comments.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg><span>Comments</span></a>
+          <a href="moderation.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6Z"/><path d="M9 12l2 2 4-4"/></svg><span>Moderation</span></a>
+          <a href="forums.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg><span>Forums</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Projects</p>
+          <a href="projects.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Projects</span></a>
+          <a href="pms.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="5" height="14" rx="1"/></svg><span>PMS: Sprints &amp; Releases</span></a>
+          <a href="reports.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Reports &amp; Analytics</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Template</p>
+          <a href="styles.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c-1 0-1.5-.8-1.5-1.7 0-1.2 1-1.8 2.3-1.8H15a6 6 0 0 0 6-6"/></svg><span>Styles</span></a>
+          <a href="navigation.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg><span>Navigation</span></a>
+          <a href="header-footer.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 15h18"/></svg><span>Header &amp; Footer</span></a>
+          <a href="theme.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-4.5-4.5L9 19"/></svg><span>Theme</span></a>
+<p class="px-3 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-400">System</p>
+          <a href="security.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg><span>Security &amp; Audit</span></a>
+          <a href="settings.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg><span>Settings</span></a>
+          <a href="documentation.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>Documentation</span></a>
+          <div class="my-3 border-t border-white/10"></div>
+          <a href="../index.html" class="admin-nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"><svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>View Site</span></a>
+    </nav>
+  </aside>
+
+  <div class="lg:pl-64">
+    <header class="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
+      <button type="button" data-admin-menu-btn class="rounded-lg border border-slate-300 p-2 text-slate-600 hover:bg-slate-50 lg:hidden" aria-label="Open admin menu"><svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg></button>
+      <h1 class="min-w-0 truncate text-lg font-semibold sm:text-xl">Blog Posts</h1>
+      <div class="flex-1"></div>
+      <a href="../notifications.html" class="relative shrink-0 rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700" aria-label="Notifications">
+        <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" /></svg>
+        <span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent"></span>
+      </a>
+      <div class="flex shrink-0 items-center gap-2">
+        <img src="../images/avatar-default.svg" alt="Brian" class="h-9 w-9 rounded-full object-cover">
+        <span class="hidden text-sm font-semibold sm:block">Brian</span>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl space-y-6 p-4 sm:p-6">
+      <div class="flex flex-wrap items-center gap-3">
+        <p class="min-w-0 flex-1 text-sm text-slate-600">Publish cooperative news, guides, and updates. Feature a post to pin it to the blog hero slider.</p>
+        <button type="button" id="new-post-btn" class="shrink-0 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">New Post</button>
+      </div>
+      <section class="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500"><span class="h-2 w-2 shrink-0 rounded-full bg-emerald-500"></span>Published</p>
+          <p class="mt-2 text-3xl font-bold text-slate-900">22</p>
+          <p class="mt-1 text-xs text-slate-500">Live on the blog</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500"><span class="h-2 w-2 shrink-0 rounded-full bg-slate-400"></span>Drafts</p>
+          <p class="mt-2 text-3xl font-bold text-slate-900">0</p>
+          <p class="mt-1 text-xs text-slate-500">Not yet published</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500"><span class="h-2 w-2 shrink-0 rounded-full bg-accent"></span>Scheduled<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-blog-scheduled-stat" aria-label="About scheduled posts">?</button><span class="tip-bubble" id="tip-blog-scheduled-stat" role="tooltip" hidden>Posts queued with a future date. They are not public until published; use Publish to make one live immediately.</span></span></p>
+          <p class="mt-2 text-3xl font-bold text-slate-900">0</p>
+          <p class="mt-1 text-xs text-slate-500">Queued to publish</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500"><span class="h-2 w-2 shrink-0 rounded-full bg-brand"></span>Total Views</p>
+          <p class="mt-2 text-3xl font-bold text-slate-900">20,790</p>
+          <p class="mt-1 text-xs text-slate-500">Across published posts</p>
+        </div>
+      </section>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <input type="search" data-table-search="#posts-table" placeholder="Search posts…" aria-label="Search posts…" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 sm:max-w-xs">
+        <select data-status-filter="#posts-table" aria-label="Filter posts by status" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 sm:w-auto">
+          <option value="all">All Statuses</option>
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+          <option value="scheduled">Scheduled</option>
+        </select>
+        <label class="flex items-center gap-2 text-sm text-slate-600">Blog posts per page
+          <input type="number" id="blog-posts-per-page" min="1" max="50" step="1" value="5" aria-label="Blog posts per page on the public blog listing" class="w-20 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30">
+          <span class="text-xs text-slate-500">public listing, default 5</span>
+        </label>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+        <table id="posts-table" class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <tr><th scope="col" class="px-4 py-3">Post</th><th scope="col" class="px-4 py-3">Author</th><th scope="col" class="px-4 py-3">Status<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-blog-status-col" aria-label="About post statuses">?</button><span class="tip-bubble" id="tip-blog-status-col" role="tooltip" hidden>Published: live on the blog. Draft: admin-only, not listed. Scheduled: dated ahead and not public until published. Unpublish returns a post to draft.</span></span></th><th scope="col" class="px-4 py-3">Views</th><th scope="col" class="px-4 py-3">Comments</th><th scope="col" class="px-4 py-3">Date</th><th scope="col" class="px-4 py-3">Actions<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-blog-actions" aria-label="About post actions">?</button><span class="tip-bubble" id="tip-blog-actions" role="tooltip" hidden>Edit opens the post form. Publish makes the post live; Unpublish returns it to draft. Feature pins a published post into the homepage hero slider.</span></span></th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr data-status="published" data-label="WebHosting.coop Added New Servers" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=webhosting-coop-added-new-servers" class="text-brand hover:underline">WebHosting.coop Added New Servers</a> <span class="ml-1 inline-flex items-center rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700">Featured</span></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Web Hosting</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Brian Modansky</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">4,820</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">34</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Dec 12, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=webhosting-coop-added-new-servers" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unfeature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Inside the Server Hall: Faster, Cooler, Quieter" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=inside-the-server-hall-faster-cooler-quieter" class="text-brand hover:underline">Inside the Server Hall: Faster, Cooler, Quieter</a> <span class="ml-1 inline-flex items-center rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700">Featured</span></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Web Hosting</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Aisha Rahman</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">640</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">0</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Dec 11, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=inside-the-server-hall-faster-cooler-quieter" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unfeature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="How Server Redundancy Keeps Your Site Online" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=how-server-redundancy-keeps-your-site-online" class="text-brand hover:underline">How Server Redundancy Keeps Your Site Online</a> <span class="ml-1 inline-flex items-center rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700">Featured</span></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Web Hosting</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Brian Modansky</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">0</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">0</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Dec 10, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=how-server-redundancy-keeps-your-site-online" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unfeature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Reading the Numbers: What Our Uptime Data Tells Us" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=reading-the-numbers-what-our-uptime-data-tells-us" class="text-brand hover:underline">Reading the Numbers: What Our Uptime Data Tells Us</a> <span class="ml-1 inline-flex items-center rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700">Featured</span></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Coop</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Sarah Lindqvist</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">0</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">0</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Dec 9, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=reading-the-numbers-what-our-uptime-data-tells-us" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unfeature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Why We Chose NVIDIA for Our Next Servers" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=why-we-chose-nvidia-for-our-next-servers" class="text-brand hover:underline">Why We Chose NVIDIA for Our Next Servers</a> <span class="ml-1 inline-flex items-center rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700">Featured</span></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Innovation</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Ken Watanabe</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">0</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">0</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Dec 8, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=why-we-chose-nvidia-for-our-next-servers" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unfeature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Monthly Meeting Coming Soon" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=monthly-meeting-coming-soon" class="text-brand hover:underline">Monthly Meeting Coming Soon</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Coop</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Emily Chen</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">310</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">0</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Dec 8, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=monthly-meeting-coming-soon" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="How AI Is Changing the Way We Write Code" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=how-ai-is-changing-the-way-we-write-code" class="text-brand hover:underline">How AI Is Changing the Way We Write Code</a> <span class="ml-1 inline-flex items-center rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700">Featured</span></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">AI</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Priya Nair</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">0</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">0</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Dec 7, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=how-ai-is-changing-the-way-we-write-code" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unfeature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="What Members Decided at the Last Board Meeting" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=what-members-decided-at-the-last-board-meeting" class="text-brand hover:underline">What Members Decided at the Last Board Meeting</a> <span class="ml-1 inline-flex items-center rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700">Featured</span></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Coop</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Emily Chen</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">0</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">0</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Dec 6, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=what-members-decided-at-the-last-board-meeting" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unfeature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Voting System Comes Online" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=voting-system-comes-online" class="text-brand hover:underline">Voting System Comes Online</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Coop</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Sarah Lindqvist</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">3,915</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">58</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Nov 24, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=voting-system-comes-online" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="The Future of Programming" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=the-future-of-programming" class="text-brand hover:underline">The Future of Programming</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Development</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Marcus Webb</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">3,260</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">41</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Nov 17, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=the-future-of-programming" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="What Is Next.js? Why We&#x27;re Building the Coop Townhall with Next.js" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=what-is-next-js-why-we-re-building-the-coop-townhall-with-next-js" class="text-brand hover:underline">What Is Next.js? Why We&#x27;re Building the Coop Townhall with Next.js</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Development</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Brian Modansky</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">5,105</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">67</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Nov 9, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=what-is-next-js-why-we-re-building-the-coop-townhall-with-next-js" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="nVidea Comes Out With New Chip" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=nvidea-comes-out-with-new-chip" class="text-brand hover:underline">nVidea Comes Out With New Chip</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Innovation</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Ken Watanabe</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">2,740</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">19</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Oct 30, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=nvidea-comes-out-with-new-chip" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Backups That Restore Themselves: Our Nightly Snapshot Routine" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=backups-that-restore-themselves-nightly-snapshots" class="text-brand hover:underline">Backups That Restore Themselves: Our Nightly Snapshot Routine</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Web Hosting</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Sarah Lindqvist</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">412</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">14</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Oct 28, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=backups-that-restore-themselves-nightly-snapshots" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Free Site Migration Help, Step by Step" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=free-site-migration-help-step-by-step" class="text-brand hover:underline">Free Site Migration Help, Step by Step</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Web Hosting</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Diego Alvarez</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">386</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">9</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Oct 26, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=free-site-migration-help-step-by-step" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Two-Factor Authentication for Every Member Account" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=two-factor-authentication-for-every-member-account" class="text-brand hover:underline">Two-Factor Authentication for Every Member Account</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Cyber Security</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Nora Fitzgerald</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">529</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">21</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Oct 24, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=two-factor-authentication-for-every-member-account" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="IPv6 on Every Member Site: Where We Stand" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=ipv6-on-every-member-site-where-we-stand" class="text-brand hover:underline">IPv6 on Every Member Site: Where We Stand</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Networking</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Lars Johansson</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">298</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">7</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Oct 22, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=ipv6-on-every-member-site-where-we-stand" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="One-Click WordPress Installs Are Here" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=one-click-wordpress-installs-are-here" class="text-brand hover:underline">One-Click WordPress Installs Are Here</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Development</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Priya Nair</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">640</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">18</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Oct 20, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=one-click-wordpress-installs-are-here" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Green Energy for the Server Hall" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=green-energy-for-the-server-hall" class="text-brand hover:underline">Green Energy for the Server Hall</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Innovation</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Aisha Rahman</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">355</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">11</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Oct 17, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=green-energy-for-the-server-hall" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Member Workshops: Learn Hosting Together" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=member-workshops-learn-hosting-together" class="text-brand hover:underline">Member Workshops: Learn Hosting Together</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Coop</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Marcus Webb</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">274</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">6</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Oct 15, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=member-workshops-learn-hosting-together" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Transparent Pricing: Where Your Membership Fee Goes" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=transparent-pricing-where-your-membership-fee-goes" class="text-brand hover:underline">Transparent Pricing: Where Your Membership Fee Goes</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Coop</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Emily Chen</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">431</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">16</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Oct 13, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=transparent-pricing-where-your-membership-fee-goes" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Faster DNS with Anycast, Explained Simply" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=faster-dns-with-anycast-explained-simply" class="text-brand hover:underline">Faster DNS with Anycast, Explained Simply</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Networking</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Ken Watanabe</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">243</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">5</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Oct 10, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=faster-dns-with-anycast-explained-simply" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+            <tr data-status="published" data-label="Your First Petition: From Idea to Vote" class="hover:bg-slate-50">
+              <td class="min-w-[260px] px-4 py-3">
+                <p class="font-medium text-slate-900"><a href="../blog-post.html?slug=your-first-petition-from-idea-to-vote" class="text-brand hover:underline">Your First Petition: From Idea to Vote</a></p>
+                <p class="mt-0.5 text-xs font-medium text-brand">Coop</p>
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Brian Modansky</td>
+              <td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700">Published</span></td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">517</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">23</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-600">Oct 7, 2026</td>
+              <td class="px-4 py-3"><div class="flex flex-wrap gap-2"><button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button><a href="../blog-post.html?slug=your-first-petition-from-idea-to-vote" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a><button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button><button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Feature</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+
+  <!-- Post editor modal -->
+  <div id="post-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="post-form-title">
+    <div class="absolute inset-0 bg-navy/60" data-close-modal></div>
+    <div id="post-form-panel" class="relative max-h-[calc(100vh-2rem)] w-[calc(100vw-2rem)] max-w-2xl overflow-y-auto rounded-xl bg-white p-5 shadow-xl sm:p-6">
+      <div class="flex items-start gap-3">
+        <h2 id="post-form-title" class="min-w-0 flex-1 text-lg font-semibold text-slate-900">New Post</h2>
+        <button type="button" id="post-modal-expand" aria-label="Expand post editor to full screen" aria-pressed="false" title="Expand to full screen" class="shrink-0 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"><svg width="14" height="14" style="display:block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path data-expand-icon d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+        <button type="button" data-close-modal aria-label="Close post editor" class="shrink-0 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Close</button>
+      </div>
+      <form id="post-form" class="mt-4 space-y-4" novalidate>
+        <div>
+          <label for="post-title-input" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Title *<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-post-title-field" aria-label="About the post title">?</button><span class="tip-bubble" id="tip-post-title-field" role="tooltip" hidden>Required. The headline, and the basis for the post page address (blog-post.html?slug=…), so changing it later changes the link.</span></span></label>
+          <input type="text" id="post-title-input" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30" placeholder="Post title">
+          <p id="post-title-error" class="mt-1 hidden text-xs font-medium text-red-600">Please enter a post title.</p>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="post-category-input" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Category<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-post-category-field" aria-label="About the post category">?</button><span class="tip-bubble" id="tip-post-category-field" role="tooltip" hidden>The blog section the post is filed under, shown on the listing card. Uses the same categories as petitions.</span></span></label>
+            <select id="post-category-input" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <option>Web Hosting</option><option>Cyber Security</option><option>Development</option><option>AI</option><option>Networking</option><option>Coop</option><option>Innovation</option>
+            </select>
+          </div>
+          <div>
+            <label for="post-status-input" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Status<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-post-status-field" aria-label="About the post status field">?</button><span class="tip-bubble" id="tip-post-status-field" role="tooltip" hidden>Draft keeps the post admin-only. Published makes it live on save. Scheduled dates it ahead; it still needs Publish to go live.</span></span></label>
+            <select id="post-status-input" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <option value="published" selected>Published</option><option value="draft">Draft</option><option value="scheduled">Scheduled</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="post-excerpt-input" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Excerpt<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-post-excerpt-field" aria-label="About the excerpt">?</button><span class="tip-bubble" id="tip-post-excerpt-field" role="tooltip" hidden>One or two sentences shown on the blog listing card and in the hero slider. If left blank, readers see the start of the body instead.</span></span></label>
+          <textarea id="post-excerpt-input" rows="2" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30" placeholder="One or two sentences shown in the blog listing…"></textarea>
+        </div>
+        <div>
+          <label id="post-body-label" for="post-body-editor" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Body *<span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-post-body-field" aria-label="About the post body">?</button><span class="tip-bubble" id="tip-post-body-field" role="tooltip" hidden>Required. The full article. Use the toolbar for headings, bold, lists, quotes and links; pasted formatting is cleaned to safe markup before saving.</span></span></label>
+          <!-- TinyMCE body editor (self-hosted, js/vendor/tinymce/;
+               js/tinymce-blog-editor.js): syncs sanitized HTML into
+               the hidden textarea below, which submit reads. -->
+          <div class="mt-1">
+            <textarea id="post-body-editor" rows="10" aria-labelledby="post-body-label" placeholder="Write the post…"></textarea>
+          </div>
+          <textarea id="post-body-input" class="hidden" aria-hidden="true" tabindex="-1"></textarea>
+          <p id="post-body-error" class="mt-1 hidden text-xs font-medium text-red-600">Please write the post body.</p>
+        </div>
+        <div>
+          <label for="post-image-input" class="text-xs font-semibold uppercase tracking-wide text-slate-500">Featured Image</label>
+          <input type="file" id="post-image-input" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-brand file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-dark">
+          <p class="mt-1 text-xs text-slate-500">Shown as the homepage hero slide, thumbnail, blog listing and post-page featured image. JPG, PNG, GIF, WebP or AVIF, up to 5MB.</p>
+          <img id="post-image-preview" alt="Featured image preview" class="mt-2 hidden h-28 w-auto rounded-lg border border-slate-200 object-cover">
+          <p id="post-image-error" class="mt-1 hidden text-xs font-medium text-red-600"></p>
+        </div>
+        <div class="flex items-center gap-3 rounded-lg bg-slate-50 p-3">
+          <button type="button" id="post-featured-toggle" role="switch" aria-checked="false" aria-label="Featured post" data-toggle data-toggle-label="Featured post" class="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition-colors"><span data-toggle-knob class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"></span></button>
+          <span class="text-sm text-slate-600"><span class="font-semibold text-slate-900">Featured</span><span class="tip-wrap"><button type="button" class="tip-btn" aria-expanded="false" aria-describedby="tip-post-featured-toggle" aria-label="About featuring a post">?</button><span class="tip-bubble" id="tip-post-featured-toggle" role="tooltip" hidden>On: a published post joins the homepage hero slider and blog hero, linking to its post page. Off: it appears only in the normal listing. Featuring a draft has no public effect until it is published.</span></span> — pin this post to the blog hero slider</span>
+        </div>
+        <div class="flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+          <button type="submit" id="post-save-btn" class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">Create Post</button>
+          <button type="button" data-close-modal class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/admin-live-store.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="../js/rich-text.js"></script>
+  <script src="../js/vendor/tinymce/tinymce.min.js"></script>
+  <script src="../js/tinymce-blog-editor.js"></script>
+  <script src="../js/blog-store.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var PILL = {
+      "published": "bg-emerald-100 text-emerald-700",
+      "draft": "bg-slate-200 text-slate-600",
+      "scheduled": "bg-sky-100 text-sky-700"
+    };
+    var LABEL = { "published": "Published", "draft": "Draft", "scheduled": "Scheduled" };
+    var CONTENT = [
+      {
+            "excerpt": "New servers are online in the cooperative server hall, adding capacity and redundancy for every member site.",
+            "body": "We have added a new row of servers to the WebHosting.coop hall, and your sites will feel the difference. The new machines bring faster processors, more memory, and solid-state storage, so pages load quicker and traffic spikes are handled with room to spare.\n\nExtra capacity means new members can join without slowing anyone down, while redundant power and mirrored drives keep every site online if one machine fails. Workloads are balanced across the hall automatically, so a busy site no longer competes with its neighbours for the same hardware.\n\nIt is the cooperative investing in its infrastructure — owned by members, built for members, and ready for what comes next. Members approved this purchase in TownHall, and we will report back on performance once the new row has carried a full month of traffic."
+      },
+      {
+            "excerpt": "Efficient cooling and new hardware are making the server hall faster while using less power.",
+            "body": "Step inside the hall where our members' sites live and see the hardware your membership pays for. New cooling keeps the racks running quietly and efficiently, while faster processors and solid-state storage cut page load times across the cooperative.\n\nEvery rack was chosen by the board, voted on by members, and installed by our own team. Hot-aisle containment and variable-speed fans mean the hall now uses measurably less power per hosted site than it did a year ago, even as traffic has grown.\n\nTake a look behind the doors at the blinking lights, the tidy cabling, and the upgrades that keep your website fast, cool, and reliable around the clock."
+      },
+      {
+            "excerpt": "When one server fails, another takes over in seconds — here is how redundancy protects every member site.",
+            "body": "When one server fails, another takes over in seconds, and your visitors never notice a thing. Redundancy is built into every layer of WebHosting.coop hosting, from mirrored drives and backup power to failover servers that step in the moment something goes wrong.\n\nWe walk through the systems that protect your site through hardware failures, power cuts, and busy traffic spikes: RAID storage, dual power feeds, automatic health checks, and load balancing that routes around a sick machine before it becomes an outage.\n\nA cooperative that owns its own infrastructure can keep your website online when a single server cannot — and because members vote on the hardware budget, you decide how much redundancy is enough."
+      },
+      {
+            "excerpt": "We publish our uptime numbers for every member to see — here is what the latest data says about reliability.",
+            "body": "We publish our uptime numbers for every member to see, because a cooperative should be honest about how it is doing. Here is what the latest data says about reliability across the cooperative — the months we sailed through without a hitch, the brief outages that taught us something, and the patterns hiding behind the percentages.\n\nThe charts break availability down by server hall and by cause, so you can see whether downtime came from hardware, network providers, or our own maintenance windows. Planned maintenance is reported separately from unplanned outages, never hidden inside the headline figure.\n\nWe also show where we are still improving, from faster incident response to better monitoring, so you can judge for yourself whether the numbers live up to the promise of hosting you can trust."
+      },
+      {
+            "excerpt": "Our next servers needed serious horsepower for AI workloads — here is why the board voted for NVIDIA.",
+            "body": "Our next round of servers needed serious horsepower for AI workloads and modern sites, so the choice of hardware mattered. Here is why the board voted for NVIDIA, from the graphics processors that speed up machine learning to the energy efficiency that keeps running costs down for members.\n\nGPU acceleration makes image processing, search indexing, and AI-assisted tools dramatically faster, while mature drivers and a long support window reduce the maintenance burden on our small team. The alternative chips were cheaper up front but cost more per unit of work over their lifetime.\n\nWe explain what the upgrade means in practice — faster builds, smoother AI tools, and room to grow — and what members get from the investment, now and as new features arrive on the cooperative's platform."
+      },
+      {
+            "excerpt": "The next board and member meetings are on the calendar — bring your questions and petitions.",
+            "body": "Our next monthly member meeting is coming soon, and every member is invited. It is your chance to hear what the board has been working on, ask questions in plain language, and raise the issues that matter to your site and your membership.\n\nOn the agenda: the new server row and how it is performing, the monthly uptime report, the workshops program, and the petitions members have submitted in TownHall this month. Anything that needs a member vote will be explained before the vote opens, never after.\n\nJoin from the Meetings page when the room opens — no special software needed. If you cannot make it live, the minutes are published in TownHall afterwards, and you can add your questions to the forum thread so they are answered on the record."
+      },
+      {
+            "excerpt": "AI assistants now write boilerplate and review code alongside us — but they have not replaced judgement.",
+            "body": "AI assistants now write boilerplate, suggest fixes, and review code alongside us — but they have not replaced the judgement that makes software good. We look at how code completion and AI pair programmers are changing daily work for developers building on the coop, from faster prototypes to trickier debugging.\n\nThe skills that matter most are shifting: reading code critically, writing clear specifications, and testing thoroughly matter more when the machine writes the first draft. Generated code still needs a human who understands the system it lands in.\n\nThis post explores how to work with AI, not against it — and how the cooperative can help members learn these new tools together through workshops and shared practice."
+      },
+      {
+            "excerpt": "Budgets, server purchases, and new member benefits — a plain-language rundown of the board's decisions.",
+            "body": "Budgets, server purchases, and new member benefits — a plain-language rundown of every decision the board made at the last meeting, and what happens next. Find out which proposals passed, which ones were sent back for more discussion, and how each vote affects your membership, your hosting, and the cooperative's plans for the year ahead.\n\nMembers approved the new server row, the GPU upgrade, and publishing a monthly uptime report. The workshops program was funded for another quarter, and the green-energy proposal returns next month with updated quotes.\n\nNo jargon, no minutes to wade through: just the decisions that matter, why the board made them, and when members can expect to see the results."
+      },
+      {
+            "excerpt": "TownHall voting is live: members can now submit petitions and vote on the cooperative's direction.",
+            "body": "The TownHall voting system is now online, and it puts the cooperative's direction in members' hands. Any member can submit a petition — from daily backups to new hardware — explain why it matters, and put it to a vote of the whole membership.\n\nVoting is simple: open a petition, read the proposal and the discussion, and cast your vote Yes or No. You have one hour after voting to change your mind, then your vote locks so results stay trustworthy. Every member's vote counts the same, whether you host one small site or run a busy store.\n\nPetitions that pass go to the board for implementation, and progress is reported back in TownHall. This is what makes WebHosting.coop different: you are not a customer of the hosting company, you are a part-owner of it — and now you have the ballot box to prove it."
+      },
+      {
+            "excerpt": "How AI-assisted development is changing the way small teams build and maintain software.",
+            "body": "Programming is changing faster than at any point in the last decade. AI assistants draft boilerplate, suggest fixes, and explain unfamiliar code, while low-code tools let non-programmers build things that once needed a developer. The barrier to building for the web has never been lower.\n\nWhat has not changed is the value of judgement. Someone still has to decide what to build, read the generated code critically, test it properly, and care about the people who will use it. The programmers who thrive will be the ones who combine the new tools with those older fundamentals — clear thinking, careful testing, and honest communication.\n\nFor the cooperative, this is good news. Small teams and individual members can now build and maintain sites that once needed an agency, and our workshops program is helping members learn the new workflow together. The future of programming is not fewer programmers — it is more people able to create."
+      },
+      {
+            "excerpt": "Next.js gives TownHall server rendering, API routes, and a modern React front end in one framework.",
+            "body": "What is Next.js, and why are we building the Coop Townhall with it? Next.js is a framework built on React that handles both sides of a web application: the pages members see in their browser, and the server code behind them that talks to the database.\n\nThat matters for TownHall. Petitions, votes, meetings, forums and the admin dashboard all need real data that is the same for every member, saved in a MySQL database and served through API routes. Next.js gives us server rendering for fast first pages, API routes in the same project, and a component model the whole team can share — one codebase instead of a separate front end and back end to keep in sync.\n\nWe considered the trade-offs: a plain static site is simpler but cannot share votes between members, and a hand-rolled server means maintaining more plumbing ourselves. Next.js was the pragmatic middle — modern, well supported, and straightforward to host on the cooperative's own servers. It is the foundation TownHall will grow on."
+      },
+      {
+            "excerpt": "A look at the newest GPU silicon and what it could mean for cooperative hosting.",
+            "body": "A new generation of GPU chips has been announced, promising more performance per watt than the cards in our current server row. For a hosting cooperative, that efficiency number matters as much as raw speed: it lowers the power bill and the cooling load at the same time.\n\nFaster, more efficient GPUs would speed up the workloads members increasingly ask for — image processing, search indexing, and AI-assisted tools — without raising hosting prices. The question is always timing: new silicon is expensive at launch, and our current NVIDIA cards still have years of support left.\n\nWe will be testing the new chip against our real workloads and reporting the numbers to members before any purchase is proposed. If the efficiency gains hold up, expect a petition in TownHall so members can vote on whether the upgrade is worth it."
+      },
+      {"excerpt": "Every member site is snapshotted nightly, and restores are tested — here is how the routine works and how to ask for one.", "body": "A backup you have never restored is a hope, not a plan. That is why every WebHosting.coop site is snapshotted every night, and why we regularly restore those snapshots onto spare hardware just to prove they work.\n\nSnapshots capture your files and databases together, so a restore brings back a consistent site rather than a mix of yesterday's files and today's data. We keep a rolling window of nightly snapshots, so an accidental deletion or a bad update can be rolled back to the day before it happened.\n\nIf you ever need a restore, open a support request and tell us the date you want to return to. We will confirm the snapshot, restore it to a staging copy first so you can check it, and only then make it live."},
+      {"excerpt": "Moving to the cooperative does not mean moving alone — our volunteers migrate your site with you, free.", "body": "The hardest part of joining a cooperative host is often leaving the old one. Members told us migrations felt risky, so we made them a shared job: a support volunteer moves your site with you, step by step, at no charge.\n\nWe start with a full backup of your current site, copy files and databases to your new account, and test everything on a temporary address. Only when the copy looks and behaves like the original do we switch DNS, and we watch the first day of traffic together.\n\nMost migrations finish within a week, and your old site stays live until the switch. If you are thinking of joining, bring your current host's details to a support chat and we will plan the move with you."},
+      {"excerpt": "A password alone should not guard your sites and billing — two-factor authentication is rolling out to all members.", "body": "Your TownHall account can vote, comment, and manage the sites your livelihood depends on. A single stolen password should never be enough to take that over, which is why two-factor authentication is coming to every member account.\n\nWith two-factor on, signing in asks for your password plus a short code from an authenticator app on your phone. Even if your password leaks somewhere else, an attacker without your phone still cannot get in.\n\nMembers petitioned for this protection and the board approved it. Watch TownHall for the rollout schedule, and set up your authenticator as soon as your account is invited — it takes two minutes."},
+      {"excerpt": "The internet ran out of IPv4 addresses years ago — here is our plan to give every member site a modern IPv6 address.", "body": "IPv4 addresses ran out years ago, and the workarounds get uglier every year. IPv6 gives every device and every site its own address again, and member sites should not be left behind on the old network.\n\nWe have been testing IPv6 across the server hall: routing, firewalls, monitoring, and the control panel all need to speak the new protocol before member sites can rely on it. The tests are going well, and dual-stack service — IPv4 and IPv6 side by side — is the safe path.\n\nMembers can follow the IPv6 petition in TownHall and vote on the priority. When it passes, every member site gets an IPv6 address without giving up the IPv4 address visitors still use today."},
+      {"excerpt": "Start a WordPress site in about a minute, with updates and backups handled by the cooperative.", "body": "WordPress powers a huge share of member sites, but installing it by hand — database, config files, salts, permissions — is nobody's idea of a good afternoon. One-click installs remove that friction.\n\nPick a domain, choose a site title, and the installer creates the database, installs WordPress, and applies our hardened defaults. Automatic updates and nightly snapshots are on from the first minute, so a new site starts life protected.\n\nExisting WordPress sites can be adopted into the same update and backup routine. Open your control panel, look for the WordPress tile, and tell us in the forums what you build first."},
+      {"excerpt": "Servers run around the clock, so where their power comes from matters — our path to a greener hall.", "body": "A server hall never sleeps, and neither does its power bill. As members, we own that footprint together, so we should decide together how green it gets.\n\nThe first step is efficiency: newer servers do more work per watt, and smarter cooling means less energy spent moving heat. The second step is supply — matching our consumption with renewable generation so the hall's footprint shrinks even as it grows.\n\nWe publish our energy numbers alongside the monthly uptime report, so progress is visible to every member. Bring your ideas to the green-energy petition in TownHall and help set the target."},
+      {"excerpt": "Monthly hands-on workshops where members teach each other hosting, security, and site-building skills.", "body": "The cooperative's best support resource is its members. Our monthly workshops turn that into a habit: one member teaches, everyone practices, and nobody is left googling alone at midnight.\n\nRecent sessions covered restoring a backup, hardening a WordPress site, and reading uptime reports. Sessions are hands-on and beginner-friendly, with time at the end for your own site's questions.\n\nWorkshops are free for members and announced in TownHall and the forums. If you know a topic well, volunteer to lead a session — teaching is how the cooperative compounds."},
+      {"excerpt": "No surprise renewals, no upsell maze — a plain breakdown of what membership pays for.", "body": "Members own WebHosting.coop, so members deserve to see where the money goes. Your membership fee pays for servers, bandwidth, power, support, and the reserve that lets us replace hardware before it fails.\n\nWe publish the breakdown in plain language: how much goes to infrastructure, how much to people, and how much is set aside. When costs change, the board explains why in TownHall before any fee changes — never after.\n\nThere are no introductory prices that triple at renewal and no features held hostage behind upsells. One membership, one vote, and books any member can read."},
+      {"excerpt": "Before your site can load, DNS has to find it — anycast makes that first step fast everywhere.", "body": "Every visit to your site starts with a DNS lookup: turning your domain name into an address. If that answer is slow, your site feels slow before a single page loads.\n\nAnycast fixes this by announcing the same DNS address from many locations at once. A visitor's lookup automatically goes to the nearest healthy location, so answers come back in milliseconds and a failure in one place routes around itself.\n\nMembers do not need to change anything to benefit — cooperative domains already resolve through our anycast network. It is quiet infrastructure, but your visitors feel it on every first click."},
+      {"excerpt": "TownHall turns member ideas into decisions — here is how to write a petition that gets a fair vote.", "body": "Every change at WebHosting.coop starts the same way: a member writes it down. A good petition says what should change, why it matters, and what success looks like — in language any member can judge.\n\nSubmit your petition in TownHall and it goes to review, then to a member vote. Discussion happens in the open, every member's vote counts the same, and petitions that pass go to the board for implementation with progress reported back.\n\nStart small if you like — backups, workshops, and two-factor authentication all began as member petitions. Your idea could be the next one the cooperative builds."}
+];
+    var BUILTIN_SLUGS = ["webhosting-coop-added-new-servers", "inside-the-server-hall-faster-cooler-quieter", "how-server-redundancy-keeps-your-site-online", "reading-the-numbers-what-our-uptime-data-tells-us", "why-we-chose-nvidia-for-our-next-servers", "monthly-meeting-coming-soon", "how-ai-is-changing-the-way-we-write-code", "what-members-decided-at-the-last-board-meeting", "voting-system-comes-online", "the-future-of-programming", "what-is-next-js-why-we-re-building-the-coop-townhall-with-next-js", "nvidea-comes-out-with-new-chip", "backups-that-restore-themselves-nightly-snapshots", "free-site-migration-help-step-by-step", "two-factor-authentication-for-every-member-account", "ipv6-on-every-member-site-where-we-stand", "one-click-wordpress-installs-are-here", "green-energy-for-the-server-hall", "member-workshops-learn-hosting-together", "transparent-pricing-where-your-membership-fee-goes", "faster-dns-with-anycast-explained-simply", "your-first-petition-from-idea-to-vote"];
+    var tbody = document.querySelector("#posts-table tbody");
+    var formModal = document.getElementById("post-form-modal");
+    var editingRow = null;
+    /* Posts created here persist in this browser (localStorage via
+     * ../js/blog-store.js) and are read back on the public pages:
+     * published -> blog listing, published + featured -> home hero
+     * and blog featured sliders, slug -> blog-post page. */
+    var store = window.TownHallBlogStore;
+    function updateStats() {
+      var counts = { published: 0, draft: 0, scheduled: 0 };
+      tbody.querySelectorAll("tr").forEach(function (row) {
+        var st = row.getAttribute("data-status");
+        if (counts[st] !== undefined) counts[st]++;
+      });
+      document.querySelectorAll("main section .text-3xl").forEach(function (el) {
+        var label = el.parentElement.querySelector("p").textContent.trim();
+        if (label === "Published") el.textContent = counts.published;
+        else if (label === "Drafts") el.textContent = counts.draft;
+        else if (label === "Scheduled") el.textContent = counts.scheduled;
+      });
+    }
+    function persist(row) {
+      if (!row._post.id || !store) return true;
+      try { store.save(row._post); return true; }
+      catch (e) {
+        window.adminToast("Could not save in this browser (storage full). Try a smaller featured image.");
+        return false;
+      }
+    }
+
+    function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function openModal(m) { m.classList.remove("hidden"); m.classList.add("flex"); var f = m.querySelector("input, select, textarea, button"); if (f) f.focus(); }
+    function closeModal(m) { m.classList.add("hidden"); m.classList.remove("flex"); }
+    formModal.querySelectorAll("[data-close-modal]").forEach(function (el) {
+      el.addEventListener("click", function () { closeModal(formModal); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !formModal.classList.contains("hidden")) closeModal(formModal);
+    });
+
+    var toggle = document.getElementById("post-featured-toggle");
+    function setToggle(on) {
+      /* aria-checked alone drives the visual state (admin.css). */
+      toggle.setAttribute("aria-checked", on ? "true" : "false");
+    }
+    function toggleOn() { return toggle.getAttribute("aria-checked") === "true"; }
+
+    function setPill(row, status) {
+      var pill = row.querySelector(".status-pill");
+      pill.className = "status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold " + (PILL[status] || PILL.draft);
+      pill.textContent = LABEL[status] || status;
+      row.setAttribute("data-status", status);
+    }
+    /* admin.js binds data-action at load; replicate it for rows added later. */
+    function refreshActions(row) {
+      var cell = row.querySelectorAll("td")[6];
+      cell.innerHTML = '<div class="flex flex-wrap gap-2">' + actionsHtml(row._post) + "</div>";
+      bindRowActions(row);
+    }
+    function bindRowActions(row) {
+      row.querySelectorAll("[data-action]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var action = btn.getAttribute("data-action");
+          var target = btn.getAttribute("data-target-status");
+          if (action === "delete") {
+            if (!window.confirm("Delete this post permanently?")) return;
+            if (store && row._post.id) store.remove(row._post.id);
+            row.remove();
+            updateStats();
+            window.adminToast("Post deleted");
+            return;
+          }
+          if (action === "feature") {
+            row._post.featured = !row._post.featured;
+            if (!persist(row)) { row._post.featured = !row._post.featured; return; }
+            renderTitleCell(row);
+            refreshActions(row);
+            window.adminToast(row._post.featured
+              ? "Post featured in the blog hero"
+              : "Post removed from featured");
+            return;
+          }
+          if (target) {
+            var previous = row._post.status;
+            row._post.status = target;
+            if (!persist(row)) { row._post.status = previous; return; }
+            setPill(row, target);
+            refreshActions(row);
+            updateStats();
+            window.adminToast(row._post.title + " — status set to " + (LABEL[target] || target) + "");
+          }
+        });
+      });
+    }
+    function featuredBadge(on) {
+      return on ? ' <span class="ml-1 inline-flex items-center rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700">Featured</span>' : "";
+    }
+    function renderTitleCell(row) {
+      var d = row._post;
+      var ps = row.querySelectorAll("td")[0].querySelectorAll("p");
+      ps[0].innerHTML = (d.status === "published" && d.slug ? '<a href="../blog-post.html?slug=' + encodeURIComponent(d.slug) + '" class="text-brand hover:underline">' + esc(d.title) + "</a>" : esc(d.title)) + featuredBadge(d.featured);
+      ps[1].textContent = d.category;
+      row.setAttribute("data-label", d.title);
+    }
+
+    tbody.querySelectorAll("tr").forEach(function (row, i) {
+      var cells = row.querySelectorAll("td");
+      var titleP = cells[0].querySelectorAll("p")[0];
+      var c = CONTENT[i] || { excerpt: "", body: "" };
+      row._post = {
+        slug: BUILTIN_SLUGS[i] || "",
+        title: titleP.childNodes[0].textContent.trim(),
+        category: cells[0].querySelectorAll("p")[1].textContent.trim(),
+        author: cells[1].textContent.trim(),
+        status: row.getAttribute("data-status"),
+        featured: !!titleP.querySelector("span"),
+        excerpt: c.excerpt,
+        body: c.body
+      };
+    });
+
+    var titleInput = document.getElementById("post-title-input");
+    var categoryInput = document.getElementById("post-category-input");
+    var statusInput = document.getElementById("post-status-input");
+    var excerptInput = document.getElementById("post-excerpt-input");
+    var bodyInput = document.getElementById("post-body-input");
+    /* TinyMCE editor: syncs sanitized HTML (rich-text.js sanitizer)
+     * into the hidden #post-body-input textarea on every change.
+     * Initialized lazily on first modal open (hidden containers
+     * size TinyMCE to zero). */
+    var richText = window.TownHallRichText;
+    var bodyEditor = window.TownHallTinyMceBlogEditor ? window.TownHallTinyMceBlogEditor.create({
+      target: document.getElementById("post-body-editor"),
+      field: bodyInput,
+      baseUrl: "../js/vendor/tinymce",
+      sanitize: function (h) { return richText ? richText.sanitize(h) : h; },
+      toHtml: function (body, fmt) { return richText ? richText.renderBody(body, fmt) : (body || ""); },
+      textOf: function (h) { return richText ? richText.bodyText(h, "html") : h; },
+      onInput: function () {
+        if (bodyInput.value.trim())
+          document.getElementById("post-body-error").classList.add("hidden");
+      }
+    }) : null;
+    window.__thBlogEditor = bodyEditor; /* full-screen toggle hook */
+    function setBody(body, bodyFormat) {
+      if (bodyEditor) bodyEditor.setValue(body || "", bodyFormat);
+      else bodyInput.value = body || "";
+    }
+    var imageInput = document.getElementById("post-image-input");
+    var imagePreview = document.getElementById("post-image-preview");
+    var imageError = document.getElementById("post-image-error");
+    var pendingImage = null;
+    function showImageError(message) {
+      if (!imageError) return;
+      imageError.textContent = message || "";
+      imageError.classList.toggle("hidden", !message);
+    }
+    function validateImageFile(file) {
+      if (!file) return "";
+      if (!/^image\/(jpeg|png|gif|webp|avif)$/.test(file.type)) {
+        return "Featured image must be a JPG, PNG, GIF, WebP or AVIF image.";
+      }
+      if (file.size > 5 * 1024 * 1024) return "Featured image must be 5 MB or smaller.";
+      return "";
+    }
+    if (imageInput) {
+      imageInput.addEventListener("change", function () {
+        var file = imageInput.files && imageInput.files[0];
+        var problem = validateImageFile(file);
+        showImageError(problem);
+        if (!file || problem) {
+          if (problem) imageInput.value = "";
+          return;
+        }
+        store.fileToDataUrl(file).then(function (dataUrl) {
+          pendingImage = dataUrl;
+          imagePreview.src = dataUrl;
+          imagePreview.classList.remove("hidden");
+        }).catch(function (err) { showImageError(err.message); });
+      });
+    }
+    /* Previously created posts, newest first above the built-ins. */
+    if (store) {
+      store.all().slice().reverse().forEach(function (post) {
+        tbody.insertBefore(makeRow(post), tbody.firstChild);
+      });
+    }
+    updateStats();
+
+    function openForm(row) {
+      editingRow = row || null;
+      document.getElementById("post-form-title").textContent = row ? "Edit Post" : "New Post";
+      document.getElementById("post-save-btn").textContent = row ? "Save Changes" : "Create Post";
+      document.getElementById("post-title-error").classList.add("hidden");
+      document.getElementById("post-body-error").classList.add("hidden");
+      showImageError("");
+      if (imageInput) imageInput.value = "";
+      if (row) {
+        var d = row._post;
+        /* Status may have changed via row actions; trust the row attribute. */
+        d.status = row.getAttribute("data-status");
+        titleInput.value = d.title;
+        categoryInput.value = d.category;
+        statusInput.value = d.status;
+        excerptInput.value = d.excerpt || "";
+        setBody(d.body, d.bodyFormat);
+        setToggle(d.featured);
+        pendingImage = d.image || null;
+        if (pendingImage) {
+          imagePreview.src = pendingImage;
+          imagePreview.classList.remove("hidden");
+        } else {
+          imagePreview.classList.add("hidden");
+          imagePreview.removeAttribute("src");
+        }
+      } else {
+        titleInput.value = ""; categoryInput.value = "Web Hosting";
+        statusInput.value = "published"; excerptInput.value = ""; setBody("", null);
+        setToggle(false);
+        pendingImage = null;
+        imagePreview.classList.add("hidden");
+        imagePreview.removeAttribute("src");
+      }
+      openModal(formModal);
+      if (bodyEditor) bodyEditor.ensure();
+    }
+    document.getElementById("new-post-btn").addEventListener("click", function () { openForm(null); });
+    tbody.addEventListener("click", function (e) {
+      var edit = e.target.closest("[data-edit]");
+      if (edit) openForm(edit.closest("tr"));
+    });
+
+    function actionsHtml(post) {
+      var status = post.status;
+      var html = '<button type="button" data-edit class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Edit</button>';
+      if (status === "published" && post.slug) {
+        html += '<a href="../blog-post.html?slug=' + encodeURIComponent(post.slug) + '" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 inline-block">View</a>';
+      }
+      if (status === "published") {
+        html += '<button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button>'
+          + '<button type="button" data-action="feature" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">' + (post.featured ? "Unfeature" : "Feature") + '</button>';
+      } else {
+        html += '<button type="button" data-action="publish" data-target-status="published" class="rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-dark">Publish</button>';
+        if (status === "scheduled") {
+          html += '<button type="button" data-action="unpublish" data-target-status="draft" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Unpublish</button>';
+        }
+      }
+      if (post.id) {
+        html += '<button type="button" data-action="delete" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Delete</button>';
+      }
+      return html;
+    }
+    function makeRow(post) {
+      var row = document.createElement("tr");
+      row.className = "hover:bg-slate-50";
+      var when = post.publishedAt || post.createdAt ? new Date(post.publishedAt || post.createdAt) : new Date();
+      var dateLabel = isNaN(when) ? "" : when.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      row.innerHTML =
+        '<td class="min-w-[260px] px-4 py-3"><p class="font-medium text-slate-900"></p><p class="mt-0.5 text-xs font-medium text-brand"></p></td>'
+        + '<td class="whitespace-nowrap px-4 py-3 text-slate-600">' + esc(post.author || "Brian Modansky") + '</td>'
+        + '<td class="whitespace-nowrap px-4 py-3"><span class="status-pill inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ' + (PILL[post.status] || PILL.draft) + '">' + (LABEL[post.status] || post.status) + '</span></td>'
+        + '<td class="whitespace-nowrap px-4 py-3 text-slate-600">' + esc(post.views || 0) + '</td>'
+        + '<td class="whitespace-nowrap px-4 py-3 text-slate-600">' + esc(post.comments || post.commentCount || 0) + '</td>'
+        + '<td class="whitespace-nowrap px-4 py-3 text-slate-600">' + dateLabel + '</td>'
+        + '<td class="px-4 py-3"><div class="flex flex-wrap gap-2">' + actionsHtml(post) + '</div></td>';
+      row._post = post;
+      renderTitleCell(row);
+      setPill(row, post.status);
+      bindRowActions(row);
+      return row;
+    }
+
+    document.getElementById("post-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var title = titleInput.value.trim();
+      /* Sanitized HTML from the editor; required-check on its text
+       * so an empty "<p><br></p>" does not count as a body. */
+      var body = bodyEditor ? bodyEditor.sync() : bodyInput.value.trim();
+      var bodyText = richText ? richText.bodyText(body, "html").trim() : body;
+      document.getElementById("post-title-error").classList.toggle("hidden", !!title);
+      document.getElementById("post-body-error").classList.toggle("hidden", !!bodyText);
+      var file = imageInput && imageInput.files && imageInput.files[0];
+      var problem = validateImageFile(file);
+      showImageError(problem);
+      if (!title || !bodyText) { window.adminToast("Please complete the required fields"); return; }
+      if (problem) { window.adminToast(problem); return; }
+      var status = statusInput.value;
+      var saveBtn = document.getElementById("post-save-btn");
+      saveBtn.disabled = true;
+      var imageReady = file && store
+        ? store.fileToDataUrl(file)
+        : Promise.resolve(pendingImage);
+      imageReady.then(function (image) {
+        if (editingRow && editingRow._post.id) {
+          var d = editingRow._post;
+          var previous = Object.assign({}, d);
+          d.title = title; d.category = categoryInput.value; d.status = status;
+          d.excerpt = excerptInput.value.trim(); d.body = body; d.bodyFormat = "html";
+          d.featured = toggleOn(); d.image = image || null;
+          d.slug = store.uniqueSlug(title, d.slug);
+          d.updatedAt = new Date().toISOString();
+          if (!persist(editingRow)) { editingRow._post = previous; return; }
+          renderTitleCell(editingRow);
+          setPill(editingRow, status);
+          refreshActions(editingRow);
+          updateStats();
+          closeModal(formModal);
+          window.adminToast("Post updated");
+        } else if (editingRow) {
+          /* Built-in template post: edited for this page view only —
+           * it is part of the static files, not the browser store. */
+          var b = editingRow._post;
+          b.title = title; b.category = categoryInput.value; b.status = status;
+          b.excerpt = excerptInput.value.trim(); b.body = body; b.bodyFormat = "html"; b.featured = toggleOn();
+          renderTitleCell(editingRow);
+          setPill(editingRow, status);
+          updateStats();
+          closeModal(formModal);
+          window.adminToast("Post updated");
+        } else {
+          var now = new Date();
+          var post = {
+            id: "post-" + now.getTime().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
+            slug: store ? store.uniqueSlug(title) : title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+            title: title, category: categoryInput.value, author: "Brian Modansky",
+            status: status, featured: toggleOn(),
+            excerpt: excerptInput.value.trim(), body: body, bodyFormat: "html",
+            image: image || null,
+            createdAt: now.toISOString(), updatedAt: now.toISOString()
+          };
+          if (store) {
+            try { store.save(post); }
+            catch (err) {
+              window.adminToast("Could not save in this browser (storage full). Try a smaller featured image.");
+              return;
+            }
+          }
+          tbody.insertBefore(makeRow(post), tbody.firstChild);
+          updateStats();
+          closeModal(formModal);
+          window.adminToast(status === "published"
+            ? (post.featured
+                ? "Post published and featured in the blog hero"
+                : "Post published on the blog")
+            : "Post created as " + (LABEL[status] || status));
+        }
+      }).catch(function (err) {
+        showImageError(err.message || "Could not read the featured image.");
+      }).then(function () { saveBtn.disabled = false; });
+    });
+  })();
+  </script>
+
+  <script>
+  /* Blog post modal expand-to-full-screen toggle (icon beside Close).
+     Toggling back, closing the modal, or pressing Escape while expanded
+     restores the normal size. TinyMCE itself is drag-resizable via
+     its status-bar handle and grows with the full-screen panel. */
+  (function () {
+    "use strict";
+    var modal = document.getElementById("post-form-modal");
+    var btn = document.getElementById("post-modal-expand");
+    if (!modal || !btn) return;
+    var icon = btn.querySelector("[data-expand-icon]");
+    var EXPAND = "M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3";
+    var COMPRESS = "M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3";
+    function setExpanded(on) {
+      modal.classList.toggle("is-fullscreen", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? "Exit full screen post editor" : "Expand post editor to full screen");
+      btn.title = on ? "Exit full screen" : "Expand to full screen";
+      if (icon) icon.setAttribute("d", on ? COMPRESS : EXPAND);
+      if (window.__thBlogEditor) window.__thBlogEditor.setFullscreen(on);
+    }
+    btn.addEventListener("click", function () {
+      setExpanded(!modal.classList.contains("is-fullscreen"));
+    });
+    modal.querySelectorAll("[data-close-modal]").forEach(function (el) {
+      el.addEventListener("click", function () { setExpanded(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("is-fullscreen")) {
+        e.stopPropagation();
+        setExpanded(false);
+      }
+    }, true);
+  })();
+  </script>
+</body>
+</html>
