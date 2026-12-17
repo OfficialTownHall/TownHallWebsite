@@ -108,7 +108,12 @@ JSON-LD `url`/`image` use absolute URLs on the primary domain
 `sitemap.xml` (2026-12-17) lists
 all 13 promo pages on https://townhall.software with lastmod, changefreq
 and priority; the embedded demo packages are not listed. `robots.txt`
-allows all crawlers and points to https://townhall.software/sitemap.xml.
+allows all crawlers (including `/demo/`, so crawlers can see the
+noindex header below) and points to
+https://townhall.software/sitemap.xml. `.htaccess` sends
+`X-Robots-Tag: noindex, nofollow` for `^/demo/` (Apache mod_headers),
+keeping the embedded demo packages out of search results while the
+`/demo` page itself stays indexable.
 URLs are extensionless (2026-12-17): `.htaccess` (Apache mod_rewrite)
 serves `/features` from `features.html` and 301-redirects direct
 `.html` requests to the extensionless URL; all internal links,

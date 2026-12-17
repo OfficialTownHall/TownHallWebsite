@@ -2,9 +2,18 @@
 # Serves /features from features.html, and 301-redirects any
 # direct .html request to the extensionless URL.
 # Requires Apache mod_rewrite and AllowOverride FileInfo (or All).
+# The /demo/ header below also requires mod_headers.
 
 DirectoryIndex index.html
 Options -MultiViews
+
+# Keep the embedded demo packages (/demo/...) out of search results.
+# robots.txt deliberately allows crawling /demo/ so crawlers can see
+# this header; the /demo page itself stays indexable.
+<IfModule mod_headers.c>
+SetEnvIf Request_URI "^/demo/" DEMO_NOINDEX=1
+Header set X-Robots-Tag "noindex, nofollow" env=DEMO_NOINDEX
+</IfModule>
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
