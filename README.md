@@ -102,9 +102,13 @@ own 1200×630 featured share image in `assets/og/` (og-home, og-features,
 og-how-it-works, og-about, og-support, og-docs, og-knowledgebase,
 og-partners, og-demo, og-ticket), composed from page-relevant photos with
 real Poppins type in the TownHall navy/blue/amber palette. Canonical,
-`og:url` and `og:image` currently use site-relative paths because the promo
-domain is not set yet — when the site goes live, replace them with absolute
-URLs on the final domain so social scrapers resolve the share images.
+`og:url`, `og:image`/`og:image:secure_url`, `twitter:image` and the
+JSON-LD `url`/`image` use absolute URLs on the primary domain
+(https://townhall.software) so social scrapers resolve the share images.
+`sitemap.xml` (2026-12-17) lists
+all 13 promo pages on https://townhall.software with lastmod, changefreq
+and priority; the embedded demo packages are not listed. `robots.txt`
+allows all crawlers and points to https://townhall.software/sitemap.xml.
 
 ## Features FAQ accordion (2026-12-16)
 The Features page ends with an accordion FAQ (8 questions, jQuery slide
