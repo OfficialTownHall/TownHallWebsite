@@ -1,0 +1,77 @@
+name: Extract TownHall Website
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "chunks/**"
+      - ".github/workflows/extract-website.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extract-townhall-website
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Reassemble, verify, and extract website
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected_parts=7
+          expected_files=520
+          expected_sha256="abb08f165a179e0d0fe06f5b3886f88caf98dcbafcf5bd604e198a16eaa41577"
+
+          shopt -s nullglob
+          parts=(chunks/townhall-website.zip.part-*)
+          if [ "${#parts[@]}" -eq 0 ]; then
+            echo "No chunks found; nothing to extract (already published?)."
+            exit 0
+          fi
+          if [ "${#parts[@]}" -ne "$expected_parts" ]; then
+            echo "Found ${#parts[@]} of $expected_parts chunks; waiting for the remaining uploads."
+            exit 0
+          fi
+
+          # Glob order is part-001, part-002, ... (zero-padded).
+          cat "${parts[@]}" > /tmp/townhall-website.zip
+          echo "$expected_sha256  /tmp/townhall-website.zip" | sha256sum -c -
+          unzip -t -q /tmp/townhall-website.zip
+
+          actual_files="$(python3 -c 'import zipfile; print(sum(1 for i in zipfile.ZipFile("/tmp/townhall-website.zip").infolist() if not i.is_dir()))')"
+          echo "Archive file count: $actual_files (expected $expected_files)"
+          test "$actual_files" = "$expected_files"
+
+          unzip -o -q /tmp/townhall-website.zip -d .
+          test -f index.html
+          test -f townhall-nextjs.zip
+
+          # Remove the upload chunks and this one-time workflow before committing.
+          rm -rf chunks
+          rm -f .github/workflows/extract-website.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+
+      - name: Commit extracted website
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d chunks ]; then
+            echo "Chunks still present; extraction did not complete, not committing."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Publish TownHall promotional website"
+          git push
