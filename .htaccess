@@ -7,16 +7,59 @@
 DirectoryIndex index.html
 Options -MultiViews
 
+# Social sharing crawlers (Open Graph / Twitter Card previews):
+# Facebook (facebookexternalhit/Facebot), X (Twitterbot), LinkedIn
+# (LinkedInBot), Pinterest, Slack, Discord, Telegram, WhatsApp, Skype,
+# Reddit, Embedly, VK and Apple. SetEnvIf flags them, and the Require
+# block explicitly grants them (and everyone else -- this is a public
+# site) at the Apache authorization layer, so nothing in this file
+# blocks a link-preview fetch of the pages or featured images.
+# NOTE: an earlier version used ModSecurity rule directives here;
+# the host forbids ModSecurity rules in .htaccess and the live site returned 500,
+# so they were removed (2026-12-18). No .htaccess code can bypass
+# ModSecurity or a WAF in front of Apache (Cloudflare, Imunify,
+# LiteSpeed rules): if a crawler still gets 403 after deploying this
+# file, the hosting provider must whitelist the crawler user-agents
+# (facebookexternalhit, Facebot, Twitterbot, etc.) for this domain --
+# on a reseller WHM account that is a host support request.
+<IfModule mod_setenvif.c>
+SetEnvIfNoCase User-Agent "facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Pinterest|Slackbot|Discordbot|TelegramBot|WhatsApp|SkypeUriPreview|redditbot|Embedly|vkShare|Applebot" SOCIAL_CRAWLER=1
+</IfModule>
+<IfModule mod_authz_core.c>
+<RequireAny>
+Require env SOCIAL_CRAWLER
+Require all granted
+</RequireAny>
+</IfModule>
+<IfModule mod_access_compat.c>
+Order Allow,Deny
+Allow from all
+</IfModule>
+
 # Keep the embedded demo packages (/demo/...) out of search results.
-# robots.txt deliberately allows crawling /demo/ so crawlers can see
-# this header; the /demo page itself stays indexable.
+# There is no robots.txt (removed 2026-12-18), so crawlers can reach
+# /demo/ and see this header; the /demo page itself stays indexable.
 <IfModule mod_headers.c>
 SetEnvIf Request_URI "^/demo/" DEMO_NOINDEX=1
 Header set X-Robots-Tag "noindex, nofollow" env=DEMO_NOINDEX
 </IfModule>
 
+# Social sharing: featured Open Graph images must be fetchable by any
+# social platform crawler (Facebook, X, LinkedIn, etc.) with no hotlink,
+# referrer, or cross-origin restriction, and cacheable for previews.
+<IfModule mod_headers.c>
+SetEnvIf Request_URI "^/assets/og/[^/]+\.(jpe?g|png|webp)$" OG_IMAGE=1
+Header set Access-Control-Allow-Origin "*" env=OG_IMAGE
+Header set Cross-Origin-Resource-Policy "cross-origin" env=OG_IMAGE
+Header set Cache-Control "public, max-age=604800" env=OG_IMAGE
+Header set X-Robots-Tag "all" env=OG_IMAGE
+</IfModule>
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
+
+# Featured share images: serve the file directly, never redirect/rewrite
+RewriteRule ^assets/og/ - [L]
 
 # /index.html (and any */index.html) -> its directory
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$

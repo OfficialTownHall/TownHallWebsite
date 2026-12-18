@@ -98,19 +98,44 @@ OfficialTownHall/TownHall. Newsletter and most social icons are placeholders; th
 ## Social sharing & SEO metadata (2026-12-16)
 Every page has a unique SEO title and meta description, keywords, canonical,
 Open Graph and Twitter Card tags, and JSON-LD WebPage data. Each page has its
-own 1200×630 featured share image in `assets/og/` (og-home, og-features,
-og-how-it-works, og-about, og-support, og-docs, og-knowledgebase,
-og-partners, og-demo, og-ticket), composed from page-relevant photos with
-real Poppins type in the TownHall navy/blue/amber palette. Canonical,
+own new 1200×630 featured share image in `assets/og/`
+(featured-index, featured-features, featured-how-it-works, featured-install,
+featured-demo, featured-docs, featured-support, featured-tutorials,
+featured-about, featured-partners, featured-knowledgebase, featured-contact,
+featured-ticket; 2026-12-18), composed from page-relevant photos with
+real Poppins type in the TownHall navy/blue/amber palette.
+`og:title`/`og:description` and `twitter:title`/`twitter:description` copy
+each page's `<title>` and meta description exactly (2026-12-18). Canonical,
 `og:url`, `og:image`/`og:image:secure_url`, `twitter:image` and the
 JSON-LD `url`/`image` use absolute URLs on the primary domain
 (https://townhall.software) so social scrapers resolve the share images.
+Open Graph is declared on every page (`prefix="og: https://ogp.me/ns#"`
+on `<html>`, with `og:type`/`site_name`/`locale`/`title`/`description`/
+`url`/`image` + `og:image:url`/`secure_url`/`type`/`width`/`height`/`alt`),
+and nothing blocks sharing: no `robots.txt`, no CSP/X-Frame-Options/
+hotlink/referrer restriction on pages or images, robots meta is
+`index,follow,max-image-preview:large`, and `.htaccess` serves
+`/assets/og/*` directly (no redirect/rewrite) with public cache,
+`Access-Control-Allow-Origin: *`, `Cross-Origin-Resource-Policy:
+cross-origin` and `X-Robots-Tag: all` headers for social crawlers
+(2026-12-18). `.htaccess` flags the social sharing crawlers — Facebook
+(`facebookexternalhit`/`Facebot`), X (`Twitterbot`), LinkedIn
+(`LinkedInBot`), Pinterest, Slack, Discord, Telegram, WhatsApp,
+Skype, Reddit, Embedly, VK and Apple — with `SetEnvIf` and explicitly
+grants them (and everyone else) via `Require env SOCIAL_CRAWLER` /
+`Require all granted`, so nothing in `.htaccess` blocks a link-preview
+fetch. An earlier ModSecurity rule bypass was removed
+(2026-12-18) because the host forbids ModSecurity rules in `.htaccess` and the
+live site returned 500. No `.htaccess` code can bypass ModSecurity or
+a WAF in front of Apache: if a crawler still gets 403, the hosting
+provider must whitelist the crawler user-agents for the domain (on a
+reseller WHM account, a host support request).
 `sitemap.xml` (2026-12-17) lists
 all 13 promo pages on https://townhall.software with lastmod, changefreq
-and priority; the embedded demo packages are not listed. `robots.txt`
-allows all crawlers (including `/demo/`, so crawlers can see the
-noindex header below) and points to
-https://townhall.software/sitemap.xml. `.htaccess` sends
+and priority; the embedded demo packages are not listed. There is no
+`robots.txt` (removed 2026-12-18), so crawlers are not restricted by
+one and the sitemap is at https://townhall.software/sitemap.xml.
+`.htaccess` sends
 `X-Robots-Tag: noindex, nofollow` for `^/demo/` (Apache mod_headers),
 keeping the embedded demo packages out of search results while the
 `/demo` page itself stays indexable.
