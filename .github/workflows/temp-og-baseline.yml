@@ -1,0 +1,46 @@
+name: temp-og-baseline
+on:
+  push:
+    branches: [main]
+    paths: [".temp-og-baseline/**", ".github/workflows/temp-og-baseline.yml"]
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode baseline OG images, remove temp
+        run: |
+          for f in .temp-og-baseline/*.jpg.b64; do base64 -d "$f" > "assets/og/$(basename "$f" .b64)"; done
+          echo "03364292ae5db774bb13050adc7b6c1812beffdb50dc7f8fa268c0cd1f142f9c  assets/og/featured-about.jpg" | sha256sum -c -
+          echo "1ddfa6d4eb4ff2df6154f5ecf151d42f93b49a6fa08fb2471b12096be0b189d8  assets/og/featured-contact.jpg" | sha256sum -c -
+          echo "96283cbbb225eea7ce27310ffab0301a527f696fbb1f012da432d77e46c5f126  assets/og/featured-demo.jpg" | sha256sum -c -
+          echo "14cc37920bb74c1479cf9bb816951464db3cc3a13175fbf18fe41f1f441e2a66  assets/og/featured-docs.jpg" | sha256sum -c -
+          echo "ffeee7558f3d16f4ddd663d6b2f899ad1126c1be4a24dbccf9b7ac7d533a0572  assets/og/featured-features.jpg" | sha256sum -c -
+          echo "1936e73f4428b2662422e29bd3040a8390a245f6b081eefe8564033d7a89fab6  assets/og/featured-how-it-works.jpg" | sha256sum -c -
+          echo "94864aaa1436c66df4d6cdc2f921f8f8ed96004d05c6e39b45a82806dfc7828c  assets/og/featured-index.jpg" | sha256sum -c -
+          echo "42ea8e6a5688e9bcb696add6c0a0001843c2ef526508a4512d24e78a9f187601  assets/og/featured-install.jpg" | sha256sum -c -
+          echo "1833195d24511a2ae5dd1046f14eb53d88fa5cd7ad229595f3531761331e8bfa  assets/og/featured-knowledgebase.jpg" | sha256sum -c -
+          echo "a68c56abfd999de120d9c2b7522b8fa1b4579c3ea1e089636fdbaa741926d006  assets/og/featured-partners.jpg" | sha256sum -c -
+          echo "8535daebd9d51d4057755c21c45e6c378713b98271a39341c2860d6f37c50e83  assets/og/featured-support.jpg" | sha256sum -c -
+          echo "817212e67598e60cf416a60f27e8b50015de1eb76107318f4e1ea464e58ad9ca  assets/og/featured-ticket.jpg" | sha256sum -c -
+          echo "4ccf822518e94b1072db0618567bafca7d5af7261a69134ecc573ed41d32c729  assets/og/featured-tutorials.jpg" | sha256sum -c -
+          echo "4ea7fb06ff13ff859bddb080c96d4410c648f59fa05cb65c4baeab01b9346df1  assets/og/og-about.jpg" | sha256sum -c -
+          echo "b3d44e104495ba964521f9d872c12de33bea893f2c98f361bef26f893597e630  assets/og/og-contact.jpg" | sha256sum -c -
+          echo "9a8b2064489a5f949ca18fdd983a36cd4669ac25f2684afac36ab3563e64913c  assets/og/og-demo.jpg" | sha256sum -c -
+          echo "f39b36e43b3239f509671e4615783622b7b1470d5ebfada108b2b3c1757cd7dd  assets/og/og-docs.jpg" | sha256sum -c -
+          echo "5fe5ffee6e59c2dd77a05ef49b149beb59648ff954d989e707860705df7bed1a  assets/og/og-features.jpg" | sha256sum -c -
+          echo "b73a479fbc06456ff5078ed1e10ca6b6bfbf52f4331a4842ea068e58eafc6340  assets/og/og-home.jpg" | sha256sum -c -
+          echo "ffe2fa395d7690d8b8ac5e9ca4b3294158ad0aae0f5de65d615dfa483e6caab4  assets/og/og-how-it-works.jpg" | sha256sum -c -
+          echo "ec5c4729a1a8cd9d26b299f362f30bce94ccd7f8b9307f9ea4b3c69e3e99032a  assets/og/og-install.jpg" | sha256sum -c -
+          echo "c87f36ceeafa01edcee26dd579017a59915619c809e90ff4ad1992dd21fd50e8  assets/og/og-knowledgebase.jpg" | sha256sum -c -
+          echo "959aca9ac253665904bb3b15139a819b3748e7f9d4f09e4b0680b0bb0af356fe  assets/og/og-partners.jpg" | sha256sum -c -
+          echo "eed54afabbe44d323110d739a6537f2cead97835ba310e622aa6ac405b15098f  assets/og/og-support.jpg" | sha256sum -c -
+          echo "dca2c4463c844c0bd33c3ce06b06fda17d9a769bfdc617a962534a3742e561a4  assets/og/og-ticket.jpg" | sha256sum -c -
+          rm -rf .temp-og-baseline .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update OG images to baseline JPEG for X sharing"
+          git push
