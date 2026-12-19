@@ -26,6 +26,8 @@ administrators and the person installing TownHall.
 11. [Account settings](#11-account-settings)
 12. [Roles and permissions](#12-roles-and-permissions)
 13. [Admin dashboard](#13-admin-dashboard)
+    - [Support tickets](#support-tickets)
+    - [Newsletter & Mailchimp](#newsletter)
 14. [Template: Styles, Navigation, Header & Footer, Theme](#14-template-styles-navigation-header--footer-theme)
 15. [The blog editor (TinyMCE)](#15-the-blog-editor-tinymce)
 16. [Troubleshooting](#16-troubleshooting)
@@ -46,6 +48,8 @@ Short narrated tutorials with captions and transcripts are embedded in the Suppo
 - **The Admin Panel** (0:48) — `videos/08-admin-panel.mp4` (captions `videos/08-admin-panel.vtt`, transcript `videos/08-admin-panel.txt`)
 - **Template, Styles, and Branding** (0:40) — `videos/09-template-styles.mp4` (captions `videos/09-template-styles.vtt`, transcript `videos/09-template-styles.txt`)
 - **Installing TownHall with the Wizard** (0:55) — `videos/10-installation-wizard.mp4` (captions `videos/10-installation-wizard.vtt`, transcript `videos/10-installation-wizard.txt`)
+- **Support Tickets** (0:58) — `../assets/videos/guide-17-support-tickets.mp4` (captions `../assets/videos/guide-17-support-tickets.vtt`, transcript `../assets/videos/guide-17-support-tickets.txt`)
+- **Newsletter and Mailchimp** (0:52) — `../assets/videos/guide-18-newsletter.mp4` (captions `../assets/videos/guide-18-newsletter.vtt`, transcript `../assets/videos/guide-18-newsletter.txt`)
 
 ## 1. What TownHall is
 
@@ -71,6 +75,16 @@ TownHall is for:
 
 ## 2. Installing and running TownHall
 
+<figure class="tutorial-video" data-guide-section="2" style="margin:1rem 0 1.4rem">
+<video controls preload="none" playsinline poster="../assets/videos/10-installation-wizard.jpg" style="width:100%;max-width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:.9rem" aria-label="Video tutorial: Installing TownHall with the Wizard">
+<source src="../assets/videos/10-installation-wizard.mp4" type="video/mp4">
+<track kind="captions" src="../assets/videos/10-installation-wizard.vtt" srclang="en" label="English captions" default>
+Your browser does not support embedded video. <a href="../assets/videos/10-installation-wizard.mp4">Download the Installing TownHall with the Wizard tutorial (MP4)</a>.
+</video>
+<figcaption style="font-size:.9rem;color:#475569;margin-top:.45rem"><strong>Watch:</strong> Installing TownHall with the Wizard (0:54). Captions are burned in and available as a caption track. <a href="../assets/videos/10-installation-wizard.txt">Read the transcript</a>.</figcaption>
+</figure>
+
+
 This section is for the person installing TownHall on their own
 domain. TownHall is the **Next.js + MySQL app**
 (`townhall-nextjs`), the real shared application. Start with the
@@ -83,7 +97,7 @@ instructions follow after it.
 | --- | --- |
 | Web browser | Yes |
 | Node.js + npm | Yes — Node.js 18.18 or newer (20 LTS recommended; Next.js 15 requires 18.18+) |
-| MySQL 8 | Yes — your own MySQL 8 server with a database/user that can create and alter tables (the installers have no Docker option) |
+| MySQL 8 / MariaDB 10.4+ | Yes — your own MySQL 8 or MariaDB 10.4-or-newer server with a database/user that can create and alter tables (the installers have no Docker option) |
 | Disk / internet | Writable app folder, 2 GB+ free recommended; outbound internet for npm downloads |
 | Free ports | 3000 (app); MySQL reachable from the app server only |
 | HTTPS | Required for a public site (hosting panel SSL / reverse proxy) |
@@ -248,51 +262,63 @@ TownHall ships a **graphical website installer** — use this first:
 The wizard steps are:
 
 1. **Welcome** — lists the **server requirements** first (Node.js
-   18.18+ with npm; a MySQL 8 database server with a database/user
+   18.18+ with npm; a MySQL 8 / MariaDB 10.4+ database server with a database/user
    that can create and alter tables; a writable app folder with
    2 GB+ free disk recommended; outbound internet for npm downloads;
    a free app port, plus a domain and HTTPS reverse proxy for a
    public site), then checks this server against them.
-2. **Database** — enter **your own MySQL 8** host, port, database
+2. **Database** — enter **your own MySQL 8 / MariaDB 10.4+** host, port, database
    name, username and password (there is no Docker install option).
    **Test connection** verifies the login and creates the database
    if your user is allowed to.
 3. **Your site** — site name, company/copyright name, domain,
    **application path** (blank for a domain-root install, or your
    subpath such as `/townhall/demo`), app port, and the
-   administrator's name, email and password (plus an optional
-   member/demo password). Passwords must be at least 8 characters;
-   use 12+ mixed characters for the administrator.
+   administrator's name, email and password, an optional
+   member/demo password, and an optional notification From address
+   (blank = `notifications@<your domain>`; use an address on the
+   same domain as the site). Passwords must be at least 8
+   characters; use 12+ mixed characters for the administrator. If
+   you leave the member password blank, a generated one is used but
+   never shown and cannot be recovered (see below).
 4. **Logo** — upload your logo (PNG/JPG/SVG/WebP/GIF, up to 5 MB, with
-   preview) or use the **temporary TownHall logo** and change it later
-   in Admin → Template → Styles.
+   preview) or keep the **default TownHall logo** and change it later
+   in Admin → Template → **Logo** (Styles is Colour Scheme + Site
+   Font only; the admin panel logo is permanent).
 5. **Header and footer layout** — choose with previews from the same
    layouts as Admin → Template → Header & Footer: header **Logo Left
    + Nav Right** (default), **Centered Logo**, **Stacked** or **Logo
    Right + Nav Left**; footer **Standard** (default), **Columns**,
    **Centered** or **Minimal**. The choices are saved on install.
 6. **Options** — the wizard explicitly asks **“Install demo data?”**
-   (yes: 10 members with filled profiles and profile pictures,
-   petitions, 23 blog posts with featured images and full content,
-   meetings, 6 forum categories with 48 relevant threads, projects,
-   13 sprints, backlog, releases and roadmap; no: start empty with
-   only your administrator account), plus production build and
-   optional Zoom keys.
+   (yes: 10 users with filled profiles and profile pictures, 15
+   petitions with 0 votes, 23 blog posts with featured images and
+   full content, 6 meetings, 6 forum categories with 48 relevant
+   threads, 16 projects, 13 sprints, backlog, releases and roadmap;
+   no: start empty with only your administrator account — the admin
+   is always created), plus optional Zoom keys. The production
+   build always runs in the graphical installer.
 7. **Review and install** — passwords are never shown. The installer
    then writes `.env` (mode `600`), saves the logo, connects to the
    database, installs the software and database, the demo-data seed if
    you said yes, applies the site/company/logo/layout choices and
-   administrator account, runs the production build, writes
-   `deploy/` systemd/nginx/Caddy files (subpath-aware when an
-   application path was entered), generates the Zoom/TOTP encryption
-   key, removes the seed passwords from `.env` after seeding, and
-   opens your TownHall site on your own domain. Restart the Node.js
+   administrator account, writes `APP_URL` from your domain, runs
+   the production build (mandatory), writes `deploy/nginx.conf` and
+   `deploy/Caddyfile` (subpath-aware when an application path was
+   entered; the command-line installers instead write
+   `deploy/townhall.service`, `deploy/nginx-townhall.conf` and
+   `deploy/Caddyfile.example`), generates separate Zoom and TOTP
+   encryption keys, scrubs the seed passwords from `.env` after
+   install, writes both `install.lock` and `.townhall-installed`,
+   and opens your TownHall site on your own domain. Restart the Node.js
    app in your hosting panel once after the wizard finishes.
 
 Safety: the wizard only works with your private one-time installation link and is reached on your own domain, never writes
-passwords to its log, and after a successful install writes
-`install.lock` and refuses to run again until you delete that file on
-the server.
+passwords to its log, and after a successful install writes both
+`install.lock` and `.townhall-installed` and refuses to run again
+while either file exists. Keep both (with `.env` and
+`public/uploads/`) when updating — losing them lets the installer
+run again, and re-seeding wipes existing data.
 
 ### Administrator and member usernames and passwords
 
@@ -308,22 +334,28 @@ does not print an actual password for any account.
 | Administrator | `DavinciEffect` | The **Administrator email** you entered in the graphical installer; for a manual/CLI seed, `SEED_ADMIN_EMAIL` (or `admin@townhall.local` if that setting was left unset) | The **Administrator password** you entered during installation (manual/CLI: `SEED_ADMIN_PASSWORD`) | `https://yourdomain.com/admin` |
 | Member (Emily Chen) | `emily.chen` | `emily@townhall.local` | The **Member / demo password** you entered during installation (manual/CLI: `SEED_MEMBER_PASSWORD`) | `https://yourdomain.com/login.html` |
 
-Replace `yourdomain.com` with your own domain. Sign-in accepts the username
-or email, case-insensitively. The other seeded board, moderator and member
+Replace `yourdomain.com` with your own domain; on a subpath install
+prefix both sign-in paths with the subpath (for example
+`https://yourdomain.com/townhall/demo/admin` and
+`https://yourdomain.com/townhall/demo/login.html`). Sign-in accepts
+the username or email, case-insensitively. The other seeded board, moderator and member
 accounts also use the member/demo password; the seeded board member and
 moderator can use `/admin`, while ordinary members use `login.html`.
 
-In the graphical installer, the Member / demo password is optional. If you
-leave it blank and install demo data, the installer generates a random member
-password and stores it as `SEED_MEMBER_PASSWORD` in the server's `.env` file;
-it is not shown on the finish screen or in the install log. Enter a member
-password during installation if you want to sign in as Emily Chen right away.
-The command-line installers show a generated password once at the end if you
-leave a password prompt blank.
+In both the graphical and command-line installers, the Member / demo
+password is optional. If you leave it blank and install demo data, a
+random member password is generated but **not shown anywhere** — not
+on the finish screen, not in the install log — and the seed passwords
+are scrubbed from `.env` after install, so **it cannot be
+recovered**. Enter a member password during installation if you want
+to sign in as Emily Chen (`emily.chen`) right away; otherwise sign in
+as the administrator and reset her password in Admin → Members →
+Change Password.
 
 #### If you did not install demo data
 
-The graphical installer creates only your administrator account. Its email is
+Both installers create your administrator account even with no demo
+data (and no other account). Its email is
 the **Administrator email** you entered, its starting username is the part of
 that email before `@` (with unsupported characters removed), and its password
 is the **Administrator password** you entered. Sign in at
@@ -331,98 +363,89 @@ is the **Administrator password** you entered. Sign in at
 in an empty installation; members can register, or an administrator can add
 them in the dashboard.
 
-After first sign-in, change any password you shared during setup and remove
-the `SEED_ADMIN_PASSWORD` and `SEED_MEMBER_PASSWORD` lines from `.env` if
-they are no longer needed. Never publish or share `.env`.
+After first sign-in, change any password you shared during setup. The
+installers already scrub the seed passwords from `.env` after
+install. Never publish or share `.env`.
+
+### After installing — first-run checklist
+
+1. **Sign in** at `https://yourdomain.com/admin` with the administrator
+   email and password you chose during installation (on a subpath
+   install, prefix the path: `https://yourdomain.com/townhall/demo/admin`).
+   If you installed demo data and entered a member password, you can also
+   sign in as the demo member `emily.chen` at
+   `https://yourdomain.com/login.html`; if you left the member password
+   blank, the generated one is not shown and cannot be recovered — reset
+   it in Admin → Members → Change Password.
+2. **Template → Logo:** upload your primary and footer logos (or keep
+   the default TownHall logo). Logos live on the Logo page, not in
+   Styles; the admin panel logo is permanent and always stays the
+   TownHall logo.
+3. **Template → Theme:** choose **Current / Default** (default colour
+   scheme TownHall Blue, Primary `#2e7cc0`, Accent `#f59e0b`) or
+   **Civil & Local Government** (City of Riverton; default scheme
+   Primary `#1b5e43`, Accent `#b9975b`). Switching theme applies that
+   theme's default colour scheme.
+4. **Template → Styles:** Colour Scheme and Site Font only — adjust
+   colours/font here if you want something other than the theme default.
+5. **Template → Header & Footer:** pick layouts and set the
+   **Copyright Name** shown in the footer.
+6. **Content → About Us:** replace the sample About page content,
+   images and video with your own.
+7. **Admin → Notifications:** confirm the notification **From** name
+   and address (the installer pre-fills `notifications@yourdomain.com`
+   unless you entered another address — use an address on the same
+   domain as the site), save, then **Send test email**. If the From
+   address is blank, no notification, broadcast or password-reset email
+   is sent.
+8. **Overview:** check the dashboard — use the **Statistic** and
+   **Timeframe** dropdowns above the graph, and **Download XLS** /
+   **Print** to export the selected statistic.
+9. **Hamburger:** on desktop, the hamburger at the top of the admin
+   sidebar collapses it to an icon rail (hover for labels); click again
+   to expand. On phones it opens the sidebar as a slide-in menu.
+10. **Help:** the public footer **Support** page is the novice feature
+    guide, and Admin → **Documentation** holds the full guide; both
+    include the 16 narrated, captioned video tutorials.
+11. **Replace the demo data:** edit or delete the sample petitions,
+    blog posts, meetings, forums and projects, or use Admin →
+    Settings → Danger Zone → **Delete All Demo Data** (type DELETE;
+    deletes all content and all users except the signed-in
+    administrator, keeps settings, policies, categories, roles and the
+    audit log; uploaded files are not deleted).
+12. **Back up:** database + `public/uploads/` + `.env` + `install.lock`
+    (and `.townhall-installed` if present). Keep all of them when you
+    update — losing the marker files lets the installer run again and
+    re-seeding wipes existing data.
 
 ### Manual installation
 
-Use these steps only if you prefer to install by hand instead of
-using the website installer above.
+The website installer above is the recommended route. Installing by
+hand — command-line installers (`install.sh` / `install.ps1`),
+manual database creation, environment-file setup, production
+process management and reverse proxies — is advanced/developer
+material and is documented in **INSTALL.md** (the "Quick install —
+command line (advanced / developer)", "Your own MySQL / MariaDB"
+and "Running it for real" sections). Nothing in this guide requires
+a command window.
 
 #### Option A: the static site
 
-The static site is plain HTML/CSS/JS. There is nothing to install and no
-database; all data is stored in each visitor's browser (`localStorage`),
-so it is a front end/demo, not a shared deployment.
-
-1. Unzip `townhall-default.zip` and open the `townhall-default` folder.
-2. Upload the **contents** of the folder via FTP to your own domain's
-   web folder (or any static host), then open `https://yourdomain.com`
-   — replacing `yourdomain.com` with your own domain. No build step,
-   environment variables or server configuration are needed.
-3. Only if you edit the Tailwind source (`css/input.css`) do you need
-   Node: run `npm install` once, then `npm run build:css` to regenerate
-   `css/tailwind.css`.
-
-Remember: accounts, votes, comments and settings created on the static
-site exist only in that one browser. Clearing site data deletes them,
-and other visitors never see them.
+The static site is plain HTML/CSS/JS with no database; all data is
+stored in each visitor's browser (`localStorage`), so it is a front
+end/demo, not a shared deployment. Unzip it and upload the contents
+via FTP to your domain's web folder, then open
+`https://yourdomain.com`. Accounts, votes, comments and settings
+created there exist only in that one browser.
 
 #### Option B: the Next.js + MySQL app (your own MySQL)
 
-1. Unzip `townhall-nextjs.zip` and open the
-   `townhall-nextjs` folder on your domain's server, then create your environment file:
-
-   ```
-   cp .env.example .env   # then edit .env
-   ```
-
-2. Create an empty database and a dedicated user in your MySQL 8
-   server for your domain, for example in the `mysql`
-   client as an administrator:
-
-   ```sql
-   CREATE DATABASE townhall CHARACTER SET utf8mb4;
-   CREATE USER 'townhall'@'localhost' IDENTIFIED BY 'choose-a-strong-password';
-   GRANT ALL PRIVILEGES ON townhall.* TO 'townhall'@'localhost';
-   FLUSH PRIVILEGES;
-   ```
-
-   Adjust the host part (`'localhost'`, `'%'`, or a specific app-server
-   address) to where the app connects from. Do not use the MySQL root
-   account for the app.
-3. Set `DATABASE_URL` and the `SEED_*_PASSWORD` values in `.env`
-   to match (there are no default passwords). `DATABASE_URL`
-   format:
-
-   ```
-   DATABASE_URL="mysql://townhall:choose-a-strong-password@localhost:3306/townhall"
-   ```
-
-   If the password contains special characters (`@`, `:`, `/`, `#`,
-   etc.), URL-encode them or choose a password without them.
-4. Install dependencies (this also generates the Prisma client):
-
-   ```
-   npm install
-   ```
-
-5. Create the database schema by applying all migrations:
-
-   ```
-   npx prisma migrate deploy
-   ```
-
-6. Optionally load the sample dataset (skip this for an empty
-   production database):
-
-   ```
-   npm run db:seed
-   ```
-
-7. Start the app (see
-   [Running in production](#running-in-production)), then open
-   `https://yourdomain.com` — replacing `yourdomain.com` with your
-   own domain — and check that the home page loads,
-   `/login.html` accepts a seeded login (the passwords you set in
-   `SEED_ADMIN_PASSWORD` / `SEED_MEMBER_PASSWORD`), and `/admin`
-   accepts a seeded ADMIN/BOARD/MODERATOR login.
-
-For a remote/managed MySQL (for example on another host or a cloud
-database), use the host, port and credentials your provider gives you in
-`DATABASE_URL`, and make sure the database firewall allows connections
-from the app server — and only from the app server.
+Use the graphical installer above, or follow the advanced
+command-line/manual steps in **INSTALL.md**. Either way you need
+your own MySQL 8 / MariaDB 10.4+ database, the 20 migrations
+applied, and — only if you want sample content — the demo-data
+seed (which wipes and recreates the sample dataset; never run it
+against a production database with real member data).
 
 ### Environment variables
 
@@ -433,47 +456,51 @@ or share it — it contains your database password.
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | MySQL connection string: `mysql://USER:PASSWORD@HOST:3306/DATABASE` |
-| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_MEMBER_PASSWORD` | Install/seed time | Seeded account credentials set by the installer. No defaults exist; removable from `.env` after first login. |
+| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_MEMBER_PASSWORD` | Install/seed time | Seeded account credentials set by the installer. No defaults exist; the installers scrub the passwords from `.env` after install. |
 | `PORT`, `TOWNHALL_DOMAIN` | No | App port / public domain used by the deploy snippets. |
+| `APP_URL`, `SITE_URL` | No | Public site URL; the installers write `APP_URL` from your domain (used in email links). `SITE_URL` is a fallback. |
+| `NODE_ENV` | Production | Set to `production` on a deployed site (hosting-panel Production mode). |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | No | Optional SMTP server for outgoing email; when unset, sending falls back to the host's sendmail, then a local mail server. |
+| `MAIL_FROM`, `MAIL_FROM_NAME` | No | Optional server-level notification From address/name. Day to day the From is set in Admin → Notifications; if no From address is set, no email is sent. |
+| `TOWNHALL_SENDMAIL_PATH` | No | Path to the host's `sendmail` binary if it is not on the default path. |
 | `TOWNHALL_BASE_PATH` | Subpath installs | The subpath TownHall is mounted under, e.g. `/townhall/demo`. Blank/unset = domain root. Must match the hosting-panel Application URL path; restart after changing. |
-| `TOTP_ENCRYPTION_KEY` | Production | Encrypts two-factor (authenticator) secrets at rest. The installers generate it (same value as the Zoom key by default); falls back to `ZOOM_CONFIG_ENCRYPTION_KEY`. Changing it means members must re-enroll two-factor. |
+| `TOTP_ENCRYPTION_KEY` | Production | Encrypts two-factor (authenticator) secrets at rest. The installers generate it as its own key, separate from the Zoom key; falls back to `ZOOM_CONFIG_ENCRYPTION_KEY` only if unset. Changing it means members must re-enroll two-factor. |
 | `ZOOM_CONFIG_ENCRYPTION_KEY` | Before saving Zoom credentials | Encrypts the stored Zoom client secret (AES-256-GCM). Set a long random value in production. |
-| `PASSWORD_RESET_DEV_TOKEN` | No — development only | Shows a labelled dev password-reset URL in development because email is not wired. **Never enable on a deployed site.** |
+| `PASSWORD_RESET_DEV_TOKEN` | No — development only | Shows a labelled dev password-reset URL in development (for local testing without mail). **Never enable on a deployed site.** |
 | `ZOOM_OAUTH_BASE_URL`, `ZOOM_API_BASE_URL` | No — tests only | Point Zoom calls at the mock Zoom server. Leave unset in production. |
 
-Generate a Zoom encryption key with:
-
-```
-openssl rand -base64 32
-```
+Advanced/manual installs: see INSTALL.md for generating keys by hand.
 
 Set `ZOOM_CONFIG_ENCRYPTION_KEY` **before** entering the Zoom client
 secret in Admin → Settings. If you change the key later, the stored
 secret can no longer be decrypted and must be re-entered. In
 production the app fails closed: Zoom and two-factor secrets are not
 stored without a configured encryption key. The installers generate
-one key and write it as both `ZOOM_CONFIG_ENCRYPTION_KEY` and
+separate keys for `ZOOM_CONFIG_ENCRYPTION_KEY` and
 `TOTP_ENCRYPTION_KEY`.
 
 ### Database: migrations and seeding
 
-- **Migrations** are the versioned schema changes in
-  `prisma/migrations/` (`0_init` through `16_security_hardening`).
-  The newest are `15_forum_moderation` (admin forum management:
-  pin/lock/hide/reply moderation) and `16_security_hardening`
-  (encrypted two-factor secrets and related security fields) —
-  existing databases must run `npx prisma migrate deploy` to get
-  them, then restart.
-  `npx prisma migrate deploy` applies any that have not run yet, in
-  order, and is safe to re-run: already-applied migrations are skipped.
-  Run it on first install and after every code update.
-- `npm run db:push` (`prisma db push`) pushes the schema directly
-  without migration history. It is a development shortcut only; prefer
-  `migrate deploy` anywhere data matters.
-- **Seeding** (`npm run db:seed`) wipes and recreates the sample
-  dataset: 10 users with filled profiles/profile pictures, 8 voting
-  categories, petitions, 23 blog posts with featured images, meetings,
-  16 projects with tasks/milestones, 13 sprints, backlog items,
+- **Migrations** are the 20 versioned schema changes in
+  `prisma/migrations/` (`00_init` through `19_company_name_townhall`).
+  The newest are `17_employment_history` (Complete Profile
+  employment history), `18_promo_logo_default` (default TownHall
+  logo) and `19_company_name_townhall` (company name TownHall) —
+  existing databases must apply them (the installers do this; see
+  INSTALL.md for the advanced command), then restart. Before
+  migrating, the installers run the one-time rename shim
+  (`scripts/rename-legacy-migrations.mjs`), which renames any legacy
+  unpadded migration records to the current zero-padded names so
+  they are not re-applied; it is a no-op on a fresh database.
+  Applying migrations is safe to re-run: already-applied ones are
+  skipped. They run on first install and after every code update.
+- Pushing the schema directly without migration history is a
+  development shortcut only; prefer the installers / `migrate
+  deploy` anywhere data matters (INSTALL.md, advanced).
+- **Seeding** wipes and recreates the sample dataset: 10 users with
+  filled profiles/profile pictures, 8 voting categories, 15
+  petitions with 0 votes, 23 blog posts with featured images, 6
+  meetings, 16 projects with tasks/milestones, 13 sprints, backlog items,
   releases, roadmap, comments, 6 forum categories with 48 threads and
   replies, policies, role permissions and site settings. Statistics
   throughout the site and admin panel are computed from these live
@@ -490,36 +517,22 @@ one key and write it as both `ZOOM_CONFIG_ENCRYPTION_KEY` and
 
 ### Running in production
 
-For your own domain, use the production build:
-
-```
-npm install
-npx prisma migrate deploy
-npm run build
-npm start            # serves on port 3000
-```
-
-- Set `NODE_ENV=production` in the environment, and use
-  your host's `PORT` setting if port 3000
-  is not where your server should listen.
-- Put the app behind HTTPS — a reverse proxy such as nginx, Caddy or
-  your hosting platform's load balancer terminating TLS and forwarding
-  to the Node process. Keep the Node process running with your
-  platform's process manager (systemd, PM2, etc.) so it
-  restarts on failure and on reboot.
-- Use production database credentials in `DATABASE_URL`, a real
-  `ZOOM_CONFIG_ENCRYPTION_KEY`, and make sure
-  `PASSWORD_RESET_DEV_TOKEN` is **not** set.
-- Do not expose MySQL (port 3306) to the public internet. Only the app
-  server needs to reach it.
-- Back up the database regularly (for example `mysqldump`) **together
-  with** the uploads folder below, and test restoring the backup.
+On a hosting panel, the Node.js app (`server.js`, Production mode)
+runs TownHall for you — after installing, restart it once in the
+panel and open your domain. `NODE_ENV=production` must be set (the
+panel's Production mode does this), HTTPS must be in front of the
+app (hosting-panel SSL / reverse proxy), MySQL must not be exposed
+to the public internet, and `PASSWORD_RESET_DEV_TOKEN` must not be
+set. Standalone-server process management (systemd, reverse
+proxies, manual builds) is advanced material in **INSTALL.md**
+("Running it for real"). Back up the database regularly together
+with the uploads folder below, and test restoring the backup.
 
 ### Uploads: making them persist
 
 Uploaded files — profile/cover/gallery photos, blog featured images,
 logos, theme backgrounds and About videos — are written under
-`public/uploads/` (`avatar/`, `blog/`, `logo/`, `profile/`, `theme/`).
+`public/uploads/` (`about/`, `avatar/`, `blog/`, `login/`, `logo/`, `profile/`, `theme/`).
 The app server process must be able to write there.
 
 - On a normal server/VM the folder persists as-is; include it in
@@ -549,32 +562,35 @@ account yet, so test with your own Zoom app before relying on it.
 
 ### Updating an existing installation
 
-1. **Back up first:** dump the database and copy `public/uploads/` and
-   your `.env`.
-2. Replace the code with the new version (keep your `.env` and
-   `public/uploads/`).
-3. Reinstall and migrate:
+> **Keep these files from the old install:** `.env`,
+> `public/uploads/`, `install.lock` and `.townhall-installed`. If
+> the marker files are lost, the installer will offer to run again
+> — and re-running it / re-seeding **wipes existing data**. Never
+> delete them during an update.
 
-   ```
-   npm install
-   npx prisma migrate deploy
-   ```
-4. Rebuild and restart: `npm run build`, then restart the production
-   process, then check `https://yourdomain.com`.
-5. Spot-check the home page, login, `/admin`, and one page that uses
-   the new feature.
+1. **Back up first:** the database, `public/uploads/`, `.env`,
+   `install.lock` and `.townhall-installed`.
+2. Replace the code with the new version, keeping `.env`,
+   `public/uploads/`, `install.lock` and `.townhall-installed`.
+3. Apply any new migrations and rebuild (the command-line installer
+   does this without re-seeding — see INSTALL.md, advanced), then
+   restart the Node.js app in your hosting panel.
+4. Spot-check the home page, login, `/admin`, and one page that
+   uses the new feature.
 
 Notes:
 
-- New features add migrations; the code expects the matching schema, so
-  skipping `migrate deploy` after an update causes page/API errors.
+- New features add migrations (20 so far, `00_init` through
+  `19_company_name_townhall`); the code expects the matching
+  schema, so skipping the migration step after an update causes
+  page/API errors.
 - One existing migration, `10_reset_petition_votes`, intentionally
-  deletes existing petition votes and reactivates petitions. Read new
-  migration names before applying them to a live database.
-- Never edit a migration that has already been applied; Prisma records
-  checksums and will complain.
-- To roll back, restore the database backup and uploads, and put back
-  the previous code version. There is no automatic down-migration.
+  deletes existing petition votes and reactivates petitions. Read
+  new migration names before applying them to a live database.
+- Never edit a migration that has already been applied.
+- To roll back, restore the database backup and uploads, and put
+  back the previous code version. There is no automatic
+  down-migration.
 
 ### Before going live
 
@@ -591,8 +607,11 @@ Notes:
 - Enroll administrators in two-factor authentication
   (Account Settings → Security) before turning on "Require
   two-factor authentication for admins".
-- Still to wire before relying on it: email delivery (password
-  reset, notifications). Two-factor (TOTP) verification at sign-in
+- Email delivery (password reset, notifications, broadcasts) **is**
+  wired: HTML logo emails via SMTP env settings, else sendmail,
+  else a local mail server. Confirm the same-domain From address
+  in Admin → Notifications and send a test email — a blank From
+  address means nothing is sent. Two-factor (TOTP) verification at sign-in
   **is** wired: enrolled members/admins are challenged for their
   authenticator code, and one-time backup recovery codes are
   accepted once and consumed.
@@ -715,6 +734,14 @@ The steps are:
 11. **Add Portfolio Link** — the portfolio link shown on your profile;
     hidden until a URL is saved. It can also be set from the Occupation
     modal.
+12. **Add Employment History** — company/organisation, job title,
+    location, start and end dates (or tick "I currently work here"), and
+    responsibilities (one per line). Employment History starts empty
+    ("No employment history added yet.") and each saved position appears
+    in the Experience tab; repeat the step to add more positions. The
+    **Download Resume** button only appears once you have work history.
+    Until you upload your own, a generic TownHall cover photo is shown,
+    and members without a profile photo show a default avatar.
 
 Changing Complete Profile information also updates the text underneath
 your name (username, occupation headline and profile URL). The About
@@ -758,7 +785,7 @@ feature, close out or delete petitions from the dashboard (see
 
 ## 6. Blog and comments
 
-- The **WebHosting.coop Blog** listing shows **5 posts at a time** by
+- The **TownHall Blog** listing shows **5 posts at a time** by
   default, with numbered pagination (there is no "Show more" button).
   Administrators can change the count in Admin → Blog Posts
   ("Blog listings shown"); the public listing follows immediately.
@@ -770,7 +797,9 @@ feature, close out or delete petitions from the dashboard (see
 - The home hero slider shows featured posts only (maximum 14 slides, at
   most 7 thumbnails visible, newest first). Each featured post uses one
   distinct, title-relevant image, identical in the hero, thumbnail, blog
-  slider, listing, post page and sidebar tabs.
+  slider, listing, post page and sidebar tabs. On the Blog page, the
+  featured slider uses small circle indicators under the slider;
+  clicking a circle jumps to that post.
 - A blog post page shows the featured image, the post body, a
   **Blog Post Author** section above the comments, and the comment
   list. The author's picture, About text and social icons come from
@@ -820,7 +849,7 @@ account; there is no update/delete sync, recording or webhook support.
 
 ## 8. Forums
 
-The Forums page lists categories in two sections (WebHosting.coop
+The Forums page lists categories in two sections (TownHall
 Announcements and WebHosting Services) with collapsible section bars.
 Clicking a category expands its thread list underneath it; thread
 titles are plain (not bold, no hover background) and open their own
@@ -1310,7 +1339,7 @@ in Settings; in the static site only manual/default links work.
 Stat cards: Published, Drafts, Scheduled, Total Views. Search and
 status filter (All / Published / Draft / Scheduled). The
 **Blog listings shown** setting controls how many posts the public
-WebHosting.coop Blog listing shows per page (default 5, paginated);
+TownHall Blog listing shows per page (default 5, paginated);
 saving it updates the public listing.
 
 - **Table:** Post (title — linked to the post's public page —
@@ -1470,7 +1499,10 @@ Planning).
 ### PMS: Sprints & Releases
 
 Stat cards: Active Sprint, Backlog Issues, In Progress, Done This
-Sprint.
+Sprint. Sprints, Backlogs, and Releases are separate sections under
+Projects: a sprint can only be created in the Sprints section, a
+backlog item only in the Backlogs section, and a release only in the
+Releases section.
 
 - **Current Sprint Board:** four columns (To Do / In Progress /
   In Review / Done) with issue cards (code, title, points, assignee).
@@ -1582,6 +1614,237 @@ section).
   every TownHall record saved in that browser (sample content built
   into the template files remains).
 
+### Support tickets (SUPPORT: Create Ticket, List Tickets, Ticket System Settings)
+
+**Watch:** [Support Tickets tutorial (0:58)](../assets/videos/guide-17-support-tickets.mp4) — captions `../assets/videos/guide-17-support-tickets.vtt`, [transcript](../assets/videos/guide-17-support-tickets.txt).
+
+The admin sidebar **SUPPORT** section (between Projects and Template)
+runs the built-in support ticket system. Access is the **Manage
+tickets** permission in Roles & Permissions (Admin, Board and
+Moderator by default; Members never).
+
+- **Create Ticket** — open a ticket for someone: member name,
+  email and phone, subject, department, category, priority, status,
+  assignee, description and an optional internal note (staff only,
+  never emailed). The member and the admin notification email
+  both receive the ticket details by email.
+- **List Tickets** — live search above the table (reference,
+  subject, member, email, message; Clear resets it) combined
+  with filters (status, priority, department, source, assignee)
+  and sorting, counts at the top, and pagination below the table
+  (5/10/20/50 per page, 10 by default, remembered; Previous/Next
+  and page numbers). Searching or filtering returns to page 1.
+  Each row's Assignee cell has an **Assign** button (or **Change
+  Assignment** when someone is already assigned): pick an admin,
+  board member or moderator — or **Unassigned** — and **Save
+  Assignment**; the list and the open ticket update straight away
+  and the new assignee is emailed at their own account address
+  (the **Admin — Ticket Assigned to You** template in Ticket
+  System Settings; unassigning sends no email). Open a ticket to
+  read the original form submission, use the prominent amber
+  **Internal Notes**
+  panel (staff only — existing notes show in that panel; click
+  **Add Internal Ticket Note** to reveal the note textarea, then
+  **Add Internal Note** to save it or **Cancel** to hide it again;
+  notes are never emailed to the member), post a separate **public reply** (emailed to the
+  member), close/reopen
+  or delete it. Tickets past their first-response or resolution
+  target show an **Overdue** badge. The list refreshes itself every
+  30 seconds without disturbing a reply you are typing.
+- **Ticket System Settings** — everything that drives the system:
+  - **Admin Notification Email** — where new-ticket and
+    member-reply emails go. Until you save one, the earliest
+    admin account's email is used and the page says so.
+  - **Email From Address / Name** — what address ticket and form
+    emails go out *from*. Leave blank to use the shared From in
+    Admin → Notifications; an address saved here overrides it for
+    ticket mail only. Use an address on your own domain, or SPF,
+    DKIM and DMARC may cause rejection/spam filing. **Send Test
+    Email** saves the page and sends a sample to the admin address.
+  - **Email Logo** — use the default logo (Admin → Template → Logo,
+    else the shipped TownHall logo) or upload a custom logo used
+    only in ticket emails, centred at the top. PNG/JPG/WebP/GIF/SVG
+    up to 2 MB, about 440 × 120 pixels recommended; PNG or JPG work
+    best because many email programs block SVG. Removing the custom
+    logo returns to the default.
+  - **Email Signature** — rich-text signature appended to every
+    ticket/form email, formatted and plain-text alike. Variables
+    such as `{site_name}` work in it; leave empty for none.
+  - **Email Templates** — form the content of each type of email:
+    Admin New Ticket/Form Notification, Member Auto-Reply/
+    Confirmation, Staff Reply/Update to Member, Status Change,
+    Admin Member-Reply Notification, and Admin Ticket Assigned
+    to You (sent to the admin a ticket is assigned to). Each has its own
+    on/off switch, subject and rich-text body (a reduced,
+    email-focused toolbar), a **Preview** with sample data
+    (including the plain-text version sent alongside), and
+    **Reset This Template**; **Reset All Email Templates** resets
+    them all. Variables: `{ticket_reference}`, `{requester_name}`,
+    `{requester_email}`, `{subject}`, `{form_name}`, `{form_data}`,
+    `{status}`, `{priority}`, `{ticket_url}`, `{site_name}` (plus
+    `{department}`, `{category}`, `{message}`, `{previous_status}`,
+    `{assignee}`, `{assigned_by}`).
+    Submitted form values are always escaped, so a form entry can
+    never inject markup into an email. Unsaved template/signature
+    edits are kept as a draft in your browser and restored if you
+    leave and come back; saving clears the draft.
+  - Departments, default department/priority/status, reference
+    prefix (for example `TH-0001`), first-response and resolution
+    SLA targets, the **Ticket System Enabled**, **Client Form Integration**,
+    **Email the member**, **Email the admin address**,
+    **Email on Reply** and **Email on Status Change** switches —
+    **all on by default** on a fresh install and after Reset
+    to Defaults — and whether visitors who are not signed in may
+    use the website support form. Ticket System Enabled off
+    refuses every new ticket (existing tickets stay readable);
+    Client Form Integration off stops client-side website forms
+    creating tickets or ticket emails while the forms still do
+    their own job and Admin → Create Ticket still works; the four
+    email switches are the same switches as each matching email
+    template's on/off switch, so the two always agree.
+  - **Reset to Defaults** restores every ticket setting, including
+    templates, signature and logo choice.
+
+**My Tickets (client side).** Signed-in members open **My Tickets**
+from their name menu in the top bar (also in the phone menu). It lists
+only that member's own tickets — tickets linked to their account or
+submitted with their account email — with counts, search, a status
+filter, sorting and pagination (5/10/20/50 per page). Clicking a
+ticket title opens the ticket page: status, priority, department,
+category, member and assignee details, dates, and the conversation
+(the member's messages and staff public replies, each with the
+author's profile picture left of their name and an **Employee** label
+under staff names; internal notes are staff-only and never shown).
+The member can reply (the reply is added to the ticket, reopens a
+waiting/resolved/closed ticket, and emails the admin address with
+the Admin Member-Reply template), **Close Ticket**, **Reopen Ticket**
+a resolved/closed ticket, and **Create New Ticket** from the list
+(confirmation to the member and notification to the admin address,
+per Ticket System Settings). Nobody else can open, reply to, close
+or reopen another member's ticket.
+
+**Website forms.** The Support page (and Documentation page)
+**Contact Support** form opens a ticket and emails the confirmation
+(with reference number and a copy of the form data) to the person
+who submitted it and the full form data to the admin notification
+email; replying to either email replies to the other party. The
+**Reply to a Ticket** form on the same pages adds a reply to an
+existing ticket (reference number + the email address used) and
+emails the team. **Report Abuse** and account
+deactivation/deletion requests also create tickets in addition to
+their existing moderation/deactivation records. Sign-in,
+registration, password, profile, voting, petition, forum and other
+transactional forms work as before and do not create tickets.
+Public submissions are rate-limited and protected by a hidden
+honeypot field. A ticket is always saved even if email cannot be
+sent; the failure is shown on screen and logged, so set a From
+address (here or in Notifications) before relying on email.
+
+Updating an existing installation: re-run the graphical installer
+at **https://yourdomain.com/install** (or ask your host to apply
+the update), then restart the app from your hosting panel — no
+re-seed is needed; the 10 demo tickets only come with the
+demo-data seed. No command line is needed.
+
+### Newsletter (NEWSLETTER: View Email List, Newsletter Settings)
+
+**Watch:** [Newsletter and Mailchimp tutorial (0:52)](../assets/videos/guide-18-newsletter.mp4) — captions `../assets/videos/guide-18-newsletter.vtt`, [transcript](../assets/videos/guide-18-newsletter.txt).
+
+The admin sidebar **NEWSLETTER** section (between Support and
+Template) runs the website newsletter. Access is the **Manage
+newsletter** permission in Roles & Permissions (Admin and Board by
+default; Moderators and Members do not get the email list unless an
+admin grants it). The **Subscribe to Our Newsletter** form sits in
+the footer of the client pages.
+
+- **View Email List** — every email entered in the footer form,
+  with counts (total / subscribed / unsubscribed / showing), live
+  search, a status filter, and pagination (5/10/20/50/100 per page,
+  remembered). Each row shows the status, source page, its support
+  ticket, its Mailchimp sync state, and when it subscribed; rows
+  can be deleted. **Export CSV** downloads the filtered list
+  (spreadsheet-formula-safe), **Print List** opens the print
+  dialog with the full email list — every subscriber, not just
+  the current page and regardless of the current search or
+  status filter — in a clean print-friendly table (name, email,
+  date subscribed, source and status, with the title, print date
+  and subscriber count at the top; the admin navigation,
+  buttons, search and pagination do not print), and **Export to
+  Mailchimp** (below) syncs the filtered list to
+  Mailchimp when connected — otherwise it is disabled with a note
+  explaining how to connect. The list refreshes itself every
+  30 seconds.
+- **Add Email Contact** — the blue button at the top right of View
+  Email List adds someone by hand: name (optional), email
+  (required), status (Subscribed/Unsubscribed), source (prefilled
+  "Added by admin") and optional comma-separated tags. The contact
+  appears in the list, counts, Overview card/graph, CSV and Print
+  exports (including name and tags) and Mailchimp export straight
+  away; a Subscribed contact also syncs to Mailchimp with their
+  tags merged into the global tags. An address already on the list
+  is refused with a message — no duplicate is created and an
+  unsubscribed address is never reactivated silently (delete that
+  row first if they asked to rejoin, then add them again). Unlike
+  footer signups, hand-added contacts get **no reply email and no
+  support ticket by default**; tick **Send the newsletter reply
+  email** and/or **Create a support ticket** in the form if you
+  want those (the reply only goes to Subscribed contacts and
+  follows the Newsletter Settings on/off switch).
+- **Newsletter Settings** — the reply email sent when someone fills
+  out the newsletter form: on/off switches for signups and for the
+  reply, an editable subject and rich-text body (reduced,
+  email-focused toolbar; prefilled with a welcome message),
+  **Preview** with sample data (including the plain-text version),
+  **Reset Reply Email**, and **Send Test Email**. Variables:
+  `{email}`, `{name}`, `{site_name}`, `{unsubscribe_url}`. If you remove
+  `{unsubscribe_url}`, an unsubscribe link is added automatically.
+  Unsaved edits are kept as a browser draft. The From address, email
+  logo and signature follow Ticket System Settings (override) then
+  Admin → Notifications / Template → Logo — the page shows what will
+  actually be used. **Reset to Defaults** restores the toggles and
+  reply wording; it keeps your Mailchimp connection.
+- **How a signup flows.** The email is stored first, then a support
+  ticket is opened (source "Newsletter signup", visible in List
+  Tickets) and the admin notification email from Ticket System
+  Settings is sent the form data, and the subscriber is emailed the
+  Newsletter Settings reply with their personal unsubscribe link
+  (only its hash is stored; the link asks for one confirming click,
+  so mail scanners cannot unsubscribe anyone). Signing up again with
+  an already-subscribed address creates no duplicate row, ticket or
+  email; an unsubscribed address that signs up again is
+  re-subscribed. Signups are rate-limited and honeypot-protected,
+  and the signup is always saved even if email or Mailchimp fails —
+  the failure is shown/logged and recorded on the row.
+
+**Mailchimp (optional).** In Newsletter Settings, follow the
+step-by-step instructions on the page: copy your **Audience ID**
+(Mailchimp Audience → Settings → Audience name and defaults),
+create an **API key** (profile → Account & billing → Extras → API
+keys) and paste it in, optionally set **Tags** and **Double
+Opt-In** (Mailchimp emails a confirmation link; the member is
+"pending" until clicked — your TownHall reply is sent either way),
+switch on **Sync Signups to Mailchimp**, save, then **Test
+Connection** and **Sync Existing Subscribers**. The server prefix
+(for example `us21`) is taken from the end of your API key; the
+override field is only for unusual accounts. The API key is stored encrypted and is **never
+shown again** — the page only shows that a key is saved; paste a
+new one to replace it or use **Remove API Key**. Sync uses
+Mailchimp's official member upsert: new signups are subscribed (or
+pending with double opt-in), **Export to Mailchimp** / **Sync
+Existing Subscribers** send everyone currently subscribed in
+batches with progress and a result summary, duplicates are updated
+in place, unsubscribed addresses are not exported and people who
+unsubscribed inside Mailchimp are not re-subscribed by a sync, and
+unsubscribing here unsubscribes in Mailchimp too. Mailchimp errors
+are recorded per subscriber and in the settings status — they never
+lose the local signup, ticket or reply.
+
+Updating an existing installation: re-run the graphical installer
+at **https://yourdomain.com/install** (or ask your host to apply
+the update), then restart the app from your hosting panel — no
+re-seed is needed; demo subscribers only come with the demo-data
+seed. No command line is needed.
+
 ## 14. Template: Styles, Navigation, Header & Footer, Theme
 
 The **TEMPLATE** section sits in the admin sidebar under PROJECTS
@@ -1644,7 +1907,7 @@ card is badged, and a preview line plus View Site link show the result.
   or Spread.
 - **Footer:** Standard (default), Columns, Centered, or Minimal
   (no logo).
-- **Company Name:** an input pre-filled with **WebHosting.coop**
+- **Company Name:** an input pre-filled with **TownHall**
   (maximum 80 characters). **Save Company Name** replaces only the
   name in the footer copyright line ("Copyright © 2026 <name>") on
   every public page, including the signed-out login/legal footers;
