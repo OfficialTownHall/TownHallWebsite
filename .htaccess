@@ -72,6 +72,21 @@ Deny from all
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# Canonical host/scheme: one shareable URL (https, no www) so Facebook/X
+# never cache a duplicate http:// or www. version of a page or image.
+RewriteCond %{HTTP_HOST} ^www\.townhall\.software$ [NC,OR]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^(www\.)?townhall\.software$ [NC]
+RewriteRule ^ https://townhall.software%{REQUEST_URI} [R=301,L]
+
+# /demo and /docs are also real directories (embedded demo packages and
+# user-guide files), so mod_dir would 301 /demo -> /demo/ (a directory
+# listing/noindex page with NO Open Graph tags) before the extensionless
+# rule below could serve demo.html. Serve the promo pages explicitly;
+# subpaths (/demo/..., /docs/USER-GUIDE.html) are untouched.
+RewriteRule ^demo/?$ demo.html [L]
+RewriteRule ^docs/?$ docs.html [L]
+
 # Newsletter and ticket data directories: no web access at all
 RewriteRule ^(newsletter|ticket)-data(/|$) - [F,L]
 
