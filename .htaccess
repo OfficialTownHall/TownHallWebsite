@@ -55,8 +55,25 @@ Header set Cache-Control "public, max-age=604800" env=OG_IMAGE
 Header set X-Robots-Tag "all" env=OG_IMAGE
 </IfModule>
 
+# Newsletter subscriber and support ticket storage/configuration are
+# never public: records are stored server-side for the administrative
+# panel and only leave through the token-protected newsletter-admin.php
+# / ticket-admin.php exports.
+<FilesMatch "^((newsletter|ticket)-config\.php|(newsletter|ticket)-store\.php)$">
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+<IfModule mod_access_compat.c>
+Order Allow,Deny
+Deny from all
+</IfModule>
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
+
+# Newsletter and ticket data directories: no web access at all
+RewriteRule ^(newsletter|ticket)-data(/|$) - [F,L]
 
 # Featured share images: serve the file directly, never redirect/rewrite
 RewriteRule ^assets/og/ - [L]

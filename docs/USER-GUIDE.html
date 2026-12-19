@@ -193,11 +193,11 @@ footer{
 <li><a href="#11-account-settings">11. Account settings</a></li>
 <li><a href="#12-roles-and-permissions">12. Roles and permissions</a></li>
 <li><a href="#13-admin-dashboard">13. Admin dashboard</a></li>
-<li><a class="toc-sub" href="#support-tickets">Support tickets</a></li>
-<li><a class="toc-sub" href="#newsletter">Newsletter &amp; Mailchimp</a></li>
-<li><a href="#14-template-styles-navigation-header--footer-theme">14. Template: Styles, Navigation, Header &amp; Footer, Theme</a></li>
-<li><a href="#15-the-blog-editor-tinymce">15. The blog editor (TinyMCE)</a></li>
-<li><a href="#16-troubleshooting">16. Troubleshooting</a></li>
+<li><a class="toc-sub" href="#14-support-tickets">Support tickets</a></li>
+<li><a class="toc-sub" href="#15-newsletter">Newsletter &amp; Mailchimp</a></li>
+<li><a href="#16-template-styles-navigation-header--footer-theme">16. Template: Styles, Navigation, Header &amp; Footer, Theme</a></li>
+<li><a href="#17-the-blog-editor-tinymce">17. The blog editor (TinyMCE)</a></li>
+<li><a href="#18-troubleshooting">18. Troubleshooting</a></li>
   </ol>
 </nav>
 </div>
@@ -506,7 +506,7 @@ Your browser does not support embedded video. <a href="../assets/videos/10-insta
 <li><strong>Comments per page:</strong> the dropdown (5/10/20/50, default 5) is remembered in your browser.</li>
 <li>Share buttons (Facebook, X, Reddit, LinkedIn) appear on posts.</li>
 </ul>
-<p>Writing and editing posts is an admin task — see <a href="#15-the-blog-editor-tinymce">The blog editor (TinyMCE)</a>.</p>
+<p>Writing and editing posts is an admin task — see <a href="#17-the-blog-editor-tinymce">The blog editor (TinyMCE)</a>.</p>
 <h2 id="7-meetings-and-zoom">7. Meetings and Zoom</h2>
 <p>The Meetings page lists board meetings with agenda, date/time and join information. There is no RSVP button; use <strong>Join Meeting</strong> when a join link exists. Published minutes open in a &quot;Minutes Published&quot; modal with Download and Print. Online meetings are labelled &quot;Online (Video Call)&quot;.</p>
 <h3 id="zoom-administrators">Zoom (administrators)</h3>
@@ -683,7 +683,7 @@ Your browser does not support embedded video. <a href="../assets/videos/10-insta
 <p>Stat cards: Published, Drafts, Scheduled, Total Views. Search and status filter (All / Published / Draft / Scheduled). The <strong>Blog listings shown</strong> setting controls how many posts the public TownHall Blog listing shows per page (default 5, paginated); saving it updates the public listing.</p>
 <ul>
 <li><strong>Table:</strong> Post (title — linked to the post&#x27;s public page — Featured badge, category), Author, Status, Views, Comments count, Date, Actions: <strong>View</strong>, <strong>Edit</strong>, <strong>Publish</strong> (draft/scheduled → live), <strong>Unpublish</strong> (back to draft), <strong>Feature/Unfeature</strong> (pins the post to the home hero and blog hero), <strong>Delete</strong> (confirmed).</li>
-<li><strong>New Post / Edit modal</strong> (expand-to-fullscreen button beside Close; Escape exits fullscreen and keeps the modal open): Title (required; renaming changes the post&#x27;s link), Category, Status (Published / Draft / Scheduled), Excerpt (blank = start of the body), <strong>Body</strong> in the TinyMCE editor (see <a href="#15-the-blog-editor-tinymce">The blog editor</a>), and a <strong>Featured</strong> toggle (featuring a draft has no public effect until published).</li>
+<li><strong>New Post / Edit modal</strong> (expand-to-fullscreen button beside Close; Escape exits fullscreen and keeps the modal open): Title (required; renaming changes the post&#x27;s link), Category, Status (Published / Draft / Scheduled), Excerpt (blank = start of the body), <strong>Body</strong> in the TinyMCE editor (see <a href="#17-the-blog-editor-tinymce">The blog editor</a>), and a <strong>Featured</strong> toggle (featuring a draft has no public effect until published).</li>
 </ul>
 <p>&quot;Scheduled&quot; does not publish automatically at the date — an admin must click Publish.</p>
 <h3 id="policy-pages">Policy Pages</h3>
@@ -773,7 +773,7 @@ Your browser does not support embedded video. <a href="../assets/videos/10-insta
 <li><strong>Zoom Meetings:</strong> <strong>Enable Zoom</strong> toggle; Zoom Account ID, Client ID, Client Secret (password field — leave blank to keep the stored secret; only &quot;secret saved / not saved&quot; is ever shown, and in the app it is encrypted at rest), Host email / Zoom user ID (blank = the Zoom account owner), Default duration in minutes, Default timezone; <strong>Test Connection</strong> (checks the Server-to-Server OAuth credentials) and <strong>Save Zoom Settings</strong>. Set <code>ZOOM_CONFIG_ENCRYPTION_KEY</code> first — see <a href="#2-installing-and-running-townhall">Installing and running TownHall</a>. In the static site, Zoom settings are browser-local only, with an extra Default Meeting Link fallback field and a Clear button; do not enter a real secret there.</li>
 <li><strong>Danger Zone — Delete All Demo Data:</strong> permanently deletes demo content — petitions, votes, blog posts, comments, meetings, forum threads/replies, projects, sprints, backlog, roadmap, notifications and demo member accounts — after you type <strong>DELETE</strong> to confirm. ADMIN role only. Your administrator account, site settings, policy pages, voting/forum categories, role permissions and the audit log are kept; uploaded files are not removed. Back up first: this cannot be undone from the dashboard. In the static site it clears every TownHall record saved in that browser (sample content built into the template files remains).</li>
 </ul>
-<h3 id="support-tickets">Support tickets (SUPPORT: Create Ticket, List Tickets, Ticket System Settings)</h3>
+<h2 id="14-support-tickets">14. Support tickets (SUPPORT: Create Ticket, List Tickets, Ticket System Settings)</h3>
 <figure class="tutorial-video" style="margin:1rem 0 1.4rem">
 <video controls preload="none" playsinline poster="../assets/videos/guide-17-support-tickets.jpg" style="width:100%;max-width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:.9rem" aria-label="Video tutorial: Support Tickets">
 <source src="../assets/videos/guide-17-support-tickets.mp4" type="video/mp4">
@@ -801,7 +801,7 @@ Your browser does not support embedded video. <a style="color:#ffffff" href="../
 <p><strong>My Tickets (client side).</strong> Signed-in members open <strong>My Tickets</strong> from their name menu in the top bar (also in the phone menu). It lists only that member&rsquo;s own tickets &mdash; tickets linked to their account or submitted with their account email &mdash; with counts, search, a status filter, sorting and pagination (5/10/20/50 per page). Clicking a ticket title opens the ticket page: status, priority, department, category, member and assignee details, dates, and the conversation (the member&rsquo;s messages and staff public replies, each with the author&rsquo;s profile picture left of their name and an <strong>Employee</strong> label under staff names; internal notes are staff-only and never shown). The member can reply (the reply is added to the ticket, reopens a waiting/resolved/closed ticket, and emails the admin address with the Admin Member-Reply template), <strong>Close Ticket</strong>, <strong>Reopen Ticket</strong> a resolved/closed ticket, and <strong>Create New Ticket</strong> from the list (confirmation to the member and notification to the admin address, per Ticket System Settings). Nobody else can open, reply to, close or reopen another member&rsquo;s ticket.</p>
 <p><strong>Website forms.</strong> The Support page (and Documentation page) <strong>Contact Support</strong> form opens a ticket and emails the confirmation (with reference number and a copy of the form data) to the person who submitted it and the full form data to the admin notification email; replying to either email replies to the other party. The <strong>Reply to a Ticket</strong> form on the same pages adds a reply to an existing ticket (reference number + the email address used) and emails the team. <strong>Report Abuse</strong> and account deactivation/deletion requests also create tickets in addition to their existing moderation/deactivation records. Sign-in, registration, password, profile, voting, petition, forum and other transactional forms work as before and do not create tickets. Public submissions are rate-limited and protected by a hidden honeypot field. A ticket is always saved even if email cannot be sent; the failure is shown on screen and logged, so set a From address (here or in Notifications) before relying on email.</p>
 <p>Updating an existing installation: re-run the graphical installer at <strong>https://yourdomain.com/install</strong> (or ask your host to apply the update), then restart the app from your hosting panel — no re-seed is needed; the 10 demo tickets only come with the demo-data seed. No command line is needed.</p>
-<h3 id="newsletter">Newsletter (NEWSLETTER: View Email List, Newsletter Settings)</h3>
+<h2 id="15-newsletter">15. Newsletter (NEWSLETTER: View Email List, Newsletter Settings)</h3>
 <figure class="tutorial-video" style="margin:1rem 0 1.4rem">
 <video controls preload="none" playsinline poster="../assets/videos/guide-18-newsletter.jpg" style="width:100%;max-width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:.9rem" aria-label="Video tutorial: Newsletter and Mailchimp">
 <source src="../assets/videos/guide-18-newsletter.mp4" type="video/mp4">
@@ -820,7 +820,7 @@ Your browser does not support embedded video. <a style="color:#ffffff" href="../
 </ul>
 <p><strong>Mailchimp (optional).</strong> In Newsletter Settings, follow the step-by-step instructions on the page: copy your <strong>Audience ID</strong> (Mailchimp Audience → Settings → Audience name and defaults), create an <strong>API key</strong> (profile → Account &amp; billing → Extras → API keys) and paste it in, optionally set <strong>Tags</strong> and <strong>Double Opt-In</strong> (Mailchimp emails a confirmation link; the member is “pending” until clicked — your TownHall reply is sent either way), switch on <strong>Sync Signups to Mailchimp</strong>, save, then <strong>Test Connection</strong> and <strong>Sync Existing Subscribers</strong>. The server prefix (for example <code>us21</code>) is taken from the end of your API key; the override field is only for unusual accounts. The API key is stored encrypted and is <strong>never shown again</strong> — the page only shows that a key is saved; paste a new one to replace it or use <strong>Remove API Key</strong>. Sync uses Mailchimp's official member upsert: new signups are subscribed (or pending with double opt-in), <strong>Export to Mailchimp</strong> / <strong>Sync Existing Subscribers</strong> send everyone currently subscribed in batches with progress and a result summary, duplicates are updated in place, unsubscribed addresses are not exported and people who unsubscribed inside Mailchimp are not re-subscribed by a sync, and unsubscribing here unsubscribes in Mailchimp too. Mailchimp errors are recorded per subscriber and in the settings status — they never lose the local signup, ticket or reply.</p>
 <p>Updating an existing installation: re-run the graphical installer at <strong>https://yourdomain.com/install</strong> (or ask your host to apply the update), then restart the app from your hosting panel — no re-seed is needed; demo subscribers only come with the demo-data seed. No command line is needed.</p>
-<h2 id="14-template-styles-navigation-header--footer-theme">14. Template: Styles, Navigation, Header &amp; Footer, Theme</h2>
+<h2 id="16-template-styles-navigation-header--footer-theme">16. Template: Styles, Navigation, Header &amp; Footer, Theme</h2>
 <p>The <strong>TEMPLATE</strong> section sits in the admin sidebar under PROJECTS (scroll down — it is below the fold). Each link has an icon to the left of its title. In the app these choices are stored in the database and apply to every visitor; in the static site they are browser-local. The four pages compose: logos/colours/font from Styles, links from Navigation, layout from Header &amp; Footer, backgrounds from Theme.</p>
 <h3 id="styles">Styles</h3>
 <p>In the app, Styles is a section of the Settings page (the sidebar link jumps to it); in the static site it is its own page. Changes apply immediately.</p>
@@ -858,7 +858,7 @@ Your browser does not support embedded video. <a style="color:#ffffff" href="../
 <li><strong>No Background</strong> — transparent; the panel warns that the area&#x27;s white text may become unreadable.</li>
 </ul>
 <p><strong>Save &amp; Apply</strong> publishes that area; <strong>Reset This Area</strong> returns just that area to its default. The global <strong>Reset to Default</strong> returns all four areas to the template images without touching Styles, Navigation or Header &amp; Footer. In the app, uploaded theme images live under <code>public/uploads/theme/</code> — on container hosting that folder needs a persistent volume, backed up with the database.</p>
-<h2 id="15-the-blog-editor-tinymce">15. The blog editor (TinyMCE)</h2>
+<h2 id="17-the-blog-editor-tinymce">17. The blog editor (TinyMCE)</h2>
 <p>Admin → Blog Posts → New Post (or Edit) opens the post modal. The <strong>Body</strong> field is the TinyMCE rich-text editor, self-hosted (no API key or CDN) in the static/app builds.</p>
 <ul>
 <li><strong>Menubar:</strong> File, Edit, View, Insert, Format, Tools, Table, Help.</li>
@@ -868,7 +868,7 @@ Your browser does not support embedded video. <a style="color:#ffffff" href="../
 <li>Premium TinyMCE plugins (export, powerpaste, spellchecker, mentions, AI, etc.) are not part of the open-source package and are not included.</li>
 <li>If the editor ever fails to load, a plain-text fallback is provided so the post can still be written and saved.</li>
 </ul>
-<h2 id="16-troubleshooting">16. Troubleshooting</h2>
+<h2 id="18-troubleshooting">18. Troubleshooting</h2>
 <ul>
 <li><strong>&quot;I can&#x27;t vote/comment.&quot;</strong> You are probably signed out, or your account is suspended. Sign in and try again; voting and commenting require a session.</li>
 <li><strong>&quot;My vote is locked.&quot;</strong> Your personal voting window expired after you voted. That is by design; other members can still vote.</li>

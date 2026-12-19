@@ -208,3 +208,98 @@ never submitted, emailed, or stored. **Requires a PHP host with a
 working mail server/sendmail for townhall.software** (SPF/DKIM/DMARC
 recommended so mail is not flagged as spam); on a static-only host the
 forms cannot send.
+
+## 2026-12-19 newsletter signups stored for the administrative panel
+The footer newsletter form on all 13 pages now works as a real signup:
+submitting a valid email (math captcha + honeypot still required) stores
+the subscriber server-side for the administrative panel, immediately
+sends a confirmation email to the address entered (with a personal
+unsubscribe link, `newsletter-unsubscribe.php`), and emails an admin
+notification to **brian@townhall.software**. Duplicate signups are
+stored once and the confirmation is resent. The page shows a
+newsletter-specific success message naming the address.
+
+Storage: `newsletter-store.php` keeps subscribers in
+`newsletter-data/subscribers.json.php` (created on first signup;
+PHP-guarded first line, `.htaccess` denies web access, root `.htaccess`
+blocks the folder). **The `newsletter-data/` folder must be writable by
+PHP on the host**, and `subscribers.json.php` must not be deleted or
+overwritten when redeploying (it is not in the zip). For stronger
+isolation, point `data_dir` at a folder outside the public web root.
+
+Administrative panel access: `newsletter-admin.php` returns the stored
+list as JSON or CSV for Admin > NEWSLETTER > View Email List / import
+tools, but only with the admin token configured on the server:
+
+1. Copy `newsletter-config.example.php` to `newsletter-config.php` on
+   the server (never commit the copy).
+2. Generate a long random token, store only its SHA-256 hash as
+   `admin_token_hash` in that file (or set the
+   `TOWNHALL_NEWSLETTER_ADMIN_TOKEN_HASH` environment variable).
+3. Fetch the list with the token:
+   `curl -H "Authorization: Bearer YOUR-TOKEN" "https://townhall.software/newsletter-admin.php?format=csv"`
+   (`format=json` also works). With no token configured the endpoint
+   returns 503 and subscriber emails stay private.
+
+Note: the promotional website and an installed TownHall app are
+separate deployments with no shared database, so promo signups are
+stored on the promotional host and reach the app's View Email List
+through this protected export/import — they do not appear inside a
+separately installed app automatically. Confirmation/admin email still
+requires the host's PHP `mail()`/sendmail to work for
+townhall.software (SPF/DKIM/DMARC recommended); if mail fails the
+signup is still stored and the visitor is told the confirmation could
+not be sent.
+
+## 2026-12-19 support tickets created for the administrative panel
+Every submit-a-ticket form on the promotional website — `ticket.html`
+(Submit Ticket), `support.html` (support form), `contact.html`
+(Contact Us), and `install.html` (Professional Installation — $99) —
+now creates a ticket for the administrative panel: submitting a valid
+form (math captcha + honeypot still required) stores the ticket
+server-side first with a unique `TH-WEB-XXXXXXXX` reference, then
+immediately sends a confirmation email with that reference to the
+submitter and an admin notification to **brian@townhall.software**.
+The success message on the page includes the ticket reference. The
+installation form's secured hosting username/password fields have no
+`name` attributes, are cleared by the page script before submit, and
+are never read, stored, or emailed; the ticket records only name,
+email, phone, website, control panel, demo-data and video-conference
+choices, with a note that secured access is arranged after contact.
+
+Storage: `ticket-store.php` keeps tickets in
+`ticket-data/tickets.json.php` (created on first submission;
+PHP-guarded first line, `.htaccess` denies web access, root
+`.htaccess` blocks the folder) in the administrative panel's ticket
+shape (reference, subject, description, status OPEN, priority,
+department, category, source, requester name/email, form data, source
+page) for Admin > SUPPORT > List Tickets. **The `ticket-data/`
+folder must be writable by PHP on the host**, and `tickets.json.php`
+must not be deleted or overwritten when redeploying (it is not in
+the zip). For stronger isolation, point `data_dir` at a folder
+outside the public web root.
+
+Administrative panel access: `ticket-admin.php` returns the stored
+tickets as JSON or CSV for Admin > SUPPORT > List Tickets / import
+tools, but only with the admin token configured on the server:
+
+1. Copy `ticket-config.example.php` to `ticket-config.php` on the
+   server (never commit the copy) and store only the token's SHA-256
+   hash as `admin_token_hash` (or set the
+   `TOWNHALL_TICKET_ADMIN_TOKEN_HASH` environment variable). When no
+   ticket token is set, the newsletter admin token hash is reused, so
+   one token can protect both exports.
+2. Fetch the tickets with the token:
+   `curl -H "Authorization: Bearer <redacted>" "https://townhall.software/ticket-admin.php?format=json"`
+   (`format=csv` also works). With no token configured the endpoint
+   returns 503 and ticket contents stay private.
+
+Note: the promotional website and an installed TownHall app are
+separate deployments with no shared database, so promo tickets are
+stored on the promotional host and reach the app's List Tickets
+through this protected export/import — they do not appear inside a
+separately installed app automatically. Confirmation/admin email
+still requires the host's PHP `mail()`/sendmail to work for
+townhall.software (SPF/DKIM/DMARC recommended); if mail fails the
+ticket is still stored and the visitor is told the confirmation
+could not be sent.

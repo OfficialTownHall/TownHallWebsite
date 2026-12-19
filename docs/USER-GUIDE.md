@@ -26,11 +26,11 @@ administrators and the person installing TownHall.
 11. [Account settings](#11-account-settings)
 12. [Roles and permissions](#12-roles-and-permissions)
 13. [Admin dashboard](#13-admin-dashboard)
-    - [Support tickets](#support-tickets)
-    - [Newsletter & Mailchimp](#newsletter)
-14. [Template: Styles, Navigation, Header & Footer, Theme](#14-template-styles-navigation-header--footer-theme)
-15. [The blog editor (TinyMCE)](#15-the-blog-editor-tinymce)
-16. [Troubleshooting](#16-troubleshooting)
+14. [Support tickets](#14-support-tickets)
+15. [Newsletter & Mailchimp](#15-newsletter)
+16. [Template: Styles, Navigation, Header & Footer, Theme](#16-template-styles-navigation-header--footer-theme)
+17. [The blog editor (TinyMCE)](#17-the-blog-editor-tinymce)
+18. [Troubleshooting](#18-troubleshooting)
 
 ---
 
@@ -821,7 +821,7 @@ feature, close out or delete petitions from the dashboard (see
 - Share buttons (Facebook, X, Reddit, LinkedIn) appear on posts.
 
 Writing and editing posts is an admin task — see
-[The blog editor (TinyMCE)](#15-the-blog-editor-tinymce).
+[The blog editor (TinyMCE)](#17-the-blog-editor-tinymce).
 
 ## 7. Meetings and Zoom
 
@@ -1353,7 +1353,7 @@ saving it updates the public listing.
   renaming changes the post's link), Category, Status (Published /
   Draft / Scheduled), Excerpt (blank = start of the body), **Body**
   in the TinyMCE editor (see
-  [The blog editor](#15-the-blog-editor-tinymce)), and a **Featured**
+  [The blog editor](#17-the-blog-editor-tinymce)), and a **Featured**
   toggle (featuring a draft has no public effect until published).
 
 "Scheduled" does not publish automatically at the date — an admin must
@@ -1614,7 +1614,7 @@ section).
   every TownHall record saved in that browser (sample content built
   into the template files remains).
 
-### Support tickets (SUPPORT: Create Ticket, List Tickets, Ticket System Settings)
+## 14. Support tickets (SUPPORT: Create Ticket, List Tickets, Ticket System Settings)
 
 **Watch:** [Support Tickets tutorial (0:58)](../assets/videos/guide-17-support-tickets.mp4) — captions `../assets/videos/guide-17-support-tickets.vtt`, [transcript](../assets/videos/guide-17-support-tickets.txt).
 
@@ -1746,7 +1746,7 @@ the update), then restart the app from your hosting panel — no
 re-seed is needed; the 10 demo tickets only come with the
 demo-data seed. No command line is needed.
 
-### Newsletter (NEWSLETTER: View Email List, Newsletter Settings)
+## 15. Newsletter (NEWSLETTER: View Email List, Newsletter Settings)
 
 **Watch:** [Newsletter and Mailchimp tutorial (0:52)](../assets/videos/guide-18-newsletter.mp4) — captions `../assets/videos/guide-18-newsletter.vtt`, [transcript](../assets/videos/guide-18-newsletter.txt).
 
@@ -1845,7 +1845,7 @@ the update), then restart the app from your hosting panel — no
 re-seed is needed; demo subscribers only come with the demo-data
 seed. No command line is needed.
 
-## 14. Template: Styles, Navigation, Header & Footer, Theme
+## 16. Template: Styles, Navigation, Header & Footer, Theme
 
 The **TEMPLATE** section sits in the admin sidebar under PROJECTS
 (scroll down — it is below the fold). Each link has an icon to the left
@@ -1943,7 +1943,7 @@ or Header & Footer. In the app, uploaded theme images live under
 `public/uploads/theme/` — on container hosting that folder needs a
 persistent volume, backed up with the database.
 
-## 15. The blog editor (TinyMCE)
+## 17. The blog editor (TinyMCE)
 
 Admin → Blog Posts → New Post (or Edit) opens the post modal. The
 **Body** field is the TinyMCE rich-text editor, self-hosted (no API key
@@ -1970,7 +1970,7 @@ or CDN) in the static/app builds.
 - If the editor ever fails to load, a plain-text fallback is provided so
   the post can still be written and saved.
 
-## 16. Troubleshooting
+## 18. Troubleshooting
 
 - **"I can't vote/comment."** You are probably signed out, or your
   account is suspended. Sign in and try again; voting and commenting

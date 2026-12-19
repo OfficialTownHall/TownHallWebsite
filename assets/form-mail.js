@@ -29,6 +29,13 @@
     hp.setAttribute('aria-hidden','true');
     hp.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
     form.appendChild(hp);
+    // Newsletter signups and support tickets record which page they came
+    // from (shown in the administrative panel export).
+    if(['newsletter','ticket','support','contact','install'].indexOf(form.getAttribute('data-form-type'))!==-1){
+      var src=document.createElement('input');
+      src.type='hidden'; src.name='source_page'; src.value=window.location.pathname||'/';
+      form.appendChild(src);
+    }
     var row=document.createElement('div'); row.className='captcha-row';
     var id='captcha-'+idx+'-'+Math.random().toString(36).slice(2,7);
     row.innerHTML='<label for="'+id+'">Security check: <span class="captcha-question">Loading…</span></label>'+
@@ -53,7 +60,7 @@
           .then(function(d){ return {status:r.status,data:d}; }); })
         .then(function(res){
           if(res.data && res.data.ok){
-            show(form,THANK_YOU,false);
+            show(form,res.data.message||THANK_YOU,false);
             form.reset();
           } else {
             show(form,(res.data && res.data.error)||'Your request could not be sent. Please try again.',true);
