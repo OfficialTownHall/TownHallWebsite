@@ -12,10 +12,35 @@ jobs:
       - uses: actions/checkout@v4
       - name: Rebuild inner app zip from TownHall repo, remove workflow
         run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg zip; }
           git clone --depth 1 https://github.com/OfficialTownHall/TownHall.git /tmp/townhall-app
           cd /tmp/townhall-app
-          git archive --format=zip -o "$GITHUB_WORKSPACE/townhall-nextjs.zip" HEAD
+          rm -rf .git
+          # Videos are 92.8MB of the 115MiB zip and already compressed, so
+          # stronger zip/xz cannot fix GitHub's 100MiB file limit. Re-encode
+          # only high-bitrate MP4s (>400kbps: explainer + tutorials, 74.5MB)
+          # at CRF30/720p kept, same filenames; low-bitrate About videos and
+          # all other files untouched. Local test: ~30% smaller on those files.
+          recompress() {
+            f="$1"
+            br=$(ffprobe -v error -show_entries format=bit_rate -of csv=p=0 "$f")
+            [ "${br%.*}" -gt 400000 ] || return 0
+            tmp="${f%.mp4}.recompressed.mp4"
+            ffmpeg -v error -y -i "$f" -c:v libx264 -preset medium -crf 30 \
+              -pix_fmt yuv420p -c:a aac -b:a 64k -movflags +faststart "$tmp"
+            if [ "$(stat -c%s "$tmp")" -lt "$(stat -c%s "$f")" ]; then mv "$tmp" "$f"; else rm "$tmp"; fi
+          }
+          export -f recompress
+          find public/videos -name '*.mp4' -print0 | xargs -0 -P 4 -I{} bash -c 'recompress "$@"' _ {}
+          rm -f "$GITHUB_WORKSPACE/townhall-nextjs.zip"
+          zip -r -9 -q "$GITHUB_WORKSPACE/townhall-nextjs.zip" . -x '.git/*'
           cd "$GITHUB_WORKSPACE"
+          size=$(stat -c%s townhall-nextjs.zip)
+          echo "townhall-nextjs.zip: $size bytes"
+          # GitHub hard limit is 100MiB; fail rather than push a rejected file.
+          [ "$size" -lt 103809024 ] || { echo "::error::zip still >=99MiB"; exit 1; }
+          unzip -t -q townhall-nextjs.zip
           rm -rf .github
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
