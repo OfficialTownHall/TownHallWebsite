@@ -1,0 +1,24 @@
+name: temp-inner-app-zip
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/temp-inner-app-zip.yml"]
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild inner app zip from TownHall repo, remove workflow
+        run: |
+          git clone --depth 1 https://github.com/OfficialTownHall/TownHall.git /tmp/townhall-app
+          cd /tmp/townhall-app
+          git archive --format=zip -o "$GITHUB_WORKSPACE/townhall-nextjs.zip" HEAD
+          cd "$GITHUB_WORKSPACE"
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update bundled TownHall app zip"
+          git push
