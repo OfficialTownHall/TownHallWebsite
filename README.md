@@ -303,3 +303,49 @@ still requires the host's PHP `mail()`/sendmail to work for
 townhall.software (SPF/DKIM/DMARC recommended); if mail fails the
 ticket is still stored and the visitor is told the confirmation
 could not be sent.
+
+## 2026-12-21 every form: ticket number + confirmation email
+Every form on the promotional website — footer newsletter (all 13
+pages), partner, ticket, support, contact, and $99 professional
+installation — now creates a ticket record server-side
+(`ticket-store.php`, unique `TH-WEB-XXXXXXXX` ticket number) and
+immediately emails the person who filled out the form a confirmation
+that their ticket has been put in, with the ticket number in the
+subject and body and a request to quote it in any reply so the
+correspondence can be tracked. Every confirmation email — including
+the newsletter signup confirmation — also says: "We will get back in
+touch with you within 24-48 hours." The on-page success message also shows
+the ticket number. Partner submissions are stored as Partnership
+tickets (organization + partnership type kept in form data); newsletter
+signups are stored as Newsletter tickets in addition to the subscriber
+record (duplicate signups get a fresh ticket number with the resent
+confirmation). Admin notifications to **brian@townhall.software**
+include the same ticket number. Requires PHP `mail()`/sendmail and a
+PHP-writable `ticket-data/` folder on the host, as above.
+
+The thank-you after a successful submission is shown in a centered
+modal dialog (not under the form) with the ticket number in its own
+highlighted block; it closes with the Close button, the Escape key, or
+clicking outside it. Form errors still appear under the form.
+
+Confirmation-email deliverability (2026-12-21b fix): admin mail to
+brian@townhall.software is local delivery and arrives even when outbound
+mail is broken, so "admin got it, submitter didn't" points at outbound
+sender checks. The confirmation now sends From the real, existing
+brian@townhall.software mailbox (From header and envelope sender the
+same) instead of no-reply@townhall.software, which may not exist as a
+mailbox — cPanel/Exim sender-verify and receiving servers reject or
+spam-filter external mail from a non-existent local sender. `sendMail()`
+retries once without `-f` if the host refuses it and logs failures.
+Most reliable option: copy `form-mail-config.example.php` to
+`form-mail-config.php` ON THE SERVER with the brian@ mailbox password —
+the handler then sends through authenticated SMTP (signed/queued like
+webmail) and falls back to `mail()` if SMTP fails. The real config is
+never in the zip, so redeploys cannot overwrite it. Also confirm
+cPanel > Email Deliverability shows valid SPF/DKIM/DMARC. The admin
+notification now includes "Confirmation email: sent immediately/FAILED"
+and "Form handler version: 2026-12-21b" — if the admin email lacks the
+version line, the live server is still running an older handler and
+the new zip has not been deployed.
+The thank-you modal only says a confirmation email was sent when the
+server reports `confirmation_sent` true.
