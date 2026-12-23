@@ -1,16 +1,16 @@
 WEBVTT
 
-00:02.200 --> 00:13.956
-Start at marketplace.townhall.software and purchase your plugin. At the end of checkout, download the plugin and API key together in one ZIP file, or download the key on its own.
+00:02.200 --> 00:13.003
+Start at marketplace.townhall.software and purchase your plugin. At the end of checkout, copy the API key shown on screen, then download the plugin package ZIP on its own.
 
-00:13.956 --> 00:23.401
+00:13.003 --> 00:22.038
 Now sign in to the admin panel of the TownHall installed on your own domain. In the sidebar, open the Plugins section and choose Upload Plugin.
 
-00:23.401 --> 00:34.167
-Upload the ZIP file you downloaded from the Marketplace. Then either type in your API key, or upload the API key file. The combined download can be uploaded as-is.
+00:22.038 --> 00:28.735
+Upload the ZIP file you downloaded from the Marketplace, then paste in the API key you copied at checkout.
 
-00:34.167 --> 00:44.272
+00:28.735 --> 00:38.401
 TownHall checks the key against the central Marketplace to verify the plugin was officially purchased. A key only activates the plugin it was issued for.
 
-00:44.272 --> 00:53.320
-Once verified, turn the plugin on. Lost your download? Marketplace User Settings lets you re-download the plugin and API key at any time.
+00:38.401 --> 00:48.320
+Once verified, choose Activate to turn the plugin on. Lost your download? My Downloads in the Marketplace lets you copy your key and re-download the package.

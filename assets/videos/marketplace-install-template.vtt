@@ -1,16 +1,16 @@
 WEBVTT
 
-00:02.200 --> 00:14.385
-Start at marketplace.townhall.software and purchase your template. At the end of checkout, download the template and API key together in one ZIP file, or download the key on its own.
+00:02.200 --> 00:12.883
+Start at marketplace.townhall.software and purchase your template. At the end of checkout, copy the API key shown on screen, then download the template package ZIP on its own.
 
-00:14.385 --> 00:24.228
+00:12.883 --> 00:21.857
 Now sign in to the admin panel of the TownHall installed on your own domain. In the sidebar, open the Templates section and choose Upload Template.
 
-00:24.228 --> 00:35.141
-Upload the ZIP file you downloaded from the Marketplace. Then either type in your API key, or upload the API key file. The combined download can be uploaded as-is.
+00:21.857 --> 00:28.328
+Upload the ZIP file you downloaded from the Marketplace, then paste in the API key you copied at checkout.
 
-00:35.141 --> 00:45.653
+00:28.328 --> 00:37.912
 TownHall checks the key against the central Marketplace to verify the template was officially purchased. A key only activates the template it was issued for.
 
-00:45.653 --> 00:55.160
-Once verified, turn the template on. Need another template later? Purchase Template in your admin panel opens the Marketplace in a new window.
+00:37.912 --> 00:47.680
+Once verified, choose Activate to turn the template on. Need it again later? My Downloads in the Marketplace lets you copy your key and re-download the package.
