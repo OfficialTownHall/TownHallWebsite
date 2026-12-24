@@ -213,7 +213,7 @@ $_SESSION['form_submissions'] = array_values(array_filter(
 if (count($_SESSION['form_submissions']) >= 5) respond(429, ['ok'=>false,'error'=>'Too many submissions. Please wait a few minutes and try again.']);
 
 $type = field('form_type', 40);
-$allowed = ['newsletter','contact','install','partner','support','ticket'];
+$allowed = ['newsletter','contact','install','partner','support','ticket','careers'];
 if (!in_array($type, $allowed, true)) respond(422, ['ok'=>false,'error'=>'Unknown form.']);
 
 $email = field('email', 254);
@@ -342,7 +342,7 @@ if ($type === 'newsletter') {
     ]);
 }
 
-if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner'], true)) {
+if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner', 'careers'], true)) {
     // Every submit-a-ticket form creates a ticket in the administrative
     // panel: the record is stored on the server first, then the
     // confirmation email to the submitter and the admin notification
@@ -354,7 +354,7 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner'], true
     $formData = ['Form' => [
         'ticket' => 'Submit a Ticket', 'support' => 'Support',
         'contact' => 'Contact Us', 'install' => 'Professional Installation ($99)',
-        'partner' => 'Partnership',
+        'partner' => 'Partnership', 'careers' => 'Careers Application',
     ][$type]];
     if ($type === 'install') {
         $phone = field('phone', 60); $website = field('website', 300); $panel = field('panel', 80);
@@ -379,6 +379,66 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner'], true
             . '30-Minute Video Conference: ' . $formData['30-Minute Video Conference'] . "\n\n"
             . 'Secured hosting access: to be arranged securely after contact. '
             . '(Username and password intentionally not collected, stored, or emailed by this form.)';
+    } elseif ($type === 'careers') {
+        if ($name === '' || $message === '') {
+            respond(422, ['ok'=>false,'error'=>'Please complete all required fields.']);
+        }
+        if (field('consent', 10) !== 'yes') {
+            respond(422, ['ok'=>false,'error'=>'Please confirm TownHall may contact you about this opportunity.']);
+        }
+        $subjectInput = 'Career Application - Technical Founder / Director of Development';
+        $category = 'Careers';
+        $department = 'Careers';
+        foreach (['Phone'=>'phone','Location'=>'location','Current Role'=>'current_role','Years of Experience'=>'years_experience','Portfolio'=>'portfolio','GitHub'=>'github','LinkedIn'=>'linkedin'] as $label=>$key) {
+            $val = field($key, 300);
+            if ($val !== '') $formData[$label] = $val;
+        }
+        foreach (['portfolio','github','linkedin'] as $key) {
+            $val = field($key, 300);
+            if ($val !== '' && !filter_var($val, FILTER_VALIDATE_URL)) {
+                respond(422, ['ok'=>false,'error'=>'Please enter valid portfolio, GitHub and LinkedIn URLs.']);
+            }
+        }
+        // Resume upload: validated, stored under the protected ticket data
+        // directory (web access denied), never executed or served directly.
+        if (!isset($_FILES['resume']) || !is_array($_FILES['resume']) || ($_FILES['resume']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+            respond(422, ['ok'=>false,'error'=>'Please upload your resume (PDF, DOC, DOCX or TXT, max 5 MB).']);
+        }
+        $resume = $_FILES['resume'];
+        if ((int)($resume['size'] ?? 0) <= 0 || (int)$resume['size'] > 5 * 1024 * 1024) {
+            respond(422, ['ok'=>false,'error'=>'Your resume must be no larger than 5 MB.']);
+        }
+        $origName = basename((string)($resume['name'] ?? 'resume'));
+        $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
+        $allowedExt = ['pdf','doc','docx','txt'];
+        if (!in_array($ext, $allowedExt, true) || !is_uploaded_file((string)($resume['tmp_name'] ?? ''))) {
+            respond(422, ['ok'=>false,'error'=>'Please upload your resume as a PDF, DOC, DOCX or TXT file.']);
+        }
+        $mime = '';
+        if (function_exists('finfo_open')) {
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            if ($finfo) { $mime = (string)finfo_file($finfo, (string)$resume['tmp_name']); finfo_close($finfo); }
+        }
+        $allowedMime = ['pdf'=>['application/pdf'],'doc'=>['application/msword','application/octet-stream'],'docx'=>['application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/zip','application/octet-stream'],'txt'=>['text/plain']];
+        if ($mime !== '' && !in_array($mime, $allowedMime[$ext], true)) {
+            respond(422, ['ok'=>false,'error'=>'That resume file type could not be verified. Please upload a PDF, DOC, DOCX or TXT file.']);
+        }
+        require_once __DIR__ . '/ticket-store.php';
+        if (!ticket_ensure_data_dir()) {
+            respond(502, ['ok'=>false,'error'=>'Your application could not be saved right now. Please try again later.']);
+        }
+        $resumeDir = ticket_data_dir() . '/resumes';
+        if (!is_dir($resumeDir)) { @mkdir($resumeDir, 0700, true); @chmod($resumeDir, 0700); }
+        $storedName = date('Ymd-His') . '-' . bin2hex(random_bytes(8)) . '.' . $ext;
+        if (!@move_uploaded_file((string)$resume['tmp_name'], $resumeDir . '/' . $storedName)) {
+            respond(502, ['ok'=>false,'error'=>'Your resume could not be saved right now. Please try again later.']);
+        }
+        @chmod($resumeDir . '/' . $storedName, 0600);
+        $formData['Resume File'] = $origName;
+        $formData['Resume Stored As'] = 'resumes/' . $storedName;
+        $details = '';
+        foreach ($formData as $label=>$val) { if ($label !== 'Form') $details .= $label . ': ' . $val . "\n"; }
+        $message = "TownHall Career Application - Technical Founder / Director of Development\n\n" . $details . "\nCover letter / message:\n" . $message;
     } elseif ($type === 'partner') {
         if ($name === '' || $subjectInput === '' || $message === '') {
             respond(422, ['ok'=>false,'error'=>'Please complete all required fields.']);
@@ -403,7 +463,7 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner'], true
         $sourcePage = (string)(parse_url((string)$_SERVER['HTTP_REFERER'], PHP_URL_PATH) ?? '');
     }
     if ($sourcePage === '' || $sourcePage[0] !== '/' || strpos($sourcePage, '..') !== false) {
-        $sourcePage = ['ticket' => '/ticket', 'support' => '/support', 'contact' => '/contact', 'install' => '/install', 'partner' => '/partners'][$type];
+        $sourcePage = ['ticket' => '/ticket', 'support' => '/support', 'contact' => '/contact', 'install' => '/install', 'partner' => '/partners', 'careers' => '/careers-technical-founder'][$type];
     }
 
     require __DIR__ . '/ticket-store.php';
