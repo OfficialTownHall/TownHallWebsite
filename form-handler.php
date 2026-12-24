@@ -381,7 +381,7 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner', 'care
             . '(Username and password intentionally not collected, stored, or emailed by this form.)';
     } elseif ($type === 'careers') {
         $accomplishments = field('accomplishments', 5000);
-        if ($name === '' || $message === '' || $accomplishments === '') {
+        if ($name === '' || $accomplishments === '') {
             respond(422, ['ok'=>false,'error'=>'Please complete all required fields.']);
         }
         if (field('consent', 10) !== 'yes') {
@@ -440,7 +440,7 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner', 'care
         $formData['Resume Stored As'] = 'resumes/' . $storedName;
         $details = '';
         foreach ($formData as $label=>$val) { if ($label !== 'Form') $details .= $label . ': ' . $val . "\n"; }
-        $message = "TownHall " . $subjectInput . "\n\n" . $details . "\nTell Us About Yourself and Your Accomplishments:\n" . $accomplishments . "\n\nCover letter / message:\n" . $message;
+        $message = "TownHall " . $subjectInput . "\n\n" . $details . "\nTell Us About Yourself and Your Accomplishments:\n" . $accomplishments;
     } elseif ($type === 'partner') {
         if ($name === '' || $subjectInput === '' || $message === '') {
             respond(422, ['ok'=>false,'error'=>'Please complete all required fields.']);
