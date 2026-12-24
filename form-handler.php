@@ -386,7 +386,8 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner', 'care
         if (field('consent', 10) !== 'yes') {
             respond(422, ['ok'=>false,'error'=>'Please confirm TownHall may contact you about this opportunity.']);
         }
-        $subjectInput = 'Career Application - Technical Founder / Director of Development';
+        $allowedSubjects = ['Career Application - Technical Founder / Director of Development','Career Application - Website Template Designer / Full Stack Developer'];
+        $subjectInput = in_array($subjectInput, $allowedSubjects, true) ? $subjectInput : $allowedSubjects[0];
         $category = 'Careers';
         $department = 'Careers';
         foreach (['Phone'=>'phone','Location'=>'location','Current Role'=>'current_role','Years of Experience'=>'years_experience','Portfolio'=>'portfolio','GitHub'=>'github','LinkedIn'=>'linkedin'] as $label=>$key) {
@@ -438,7 +439,7 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner', 'care
         $formData['Resume Stored As'] = 'resumes/' . $storedName;
         $details = '';
         foreach ($formData as $label=>$val) { if ($label !== 'Form') $details .= $label . ': ' . $val . "\n"; }
-        $message = "TownHall Career Application - Technical Founder / Director of Development\n\n" . $details . "\nCover letter / message:\n" . $message;
+        $message = "TownHall " . $subjectInput . "\n\n" . $details . "\nCover letter / message:\n" . $message;
     } elseif ($type === 'partner') {
         if ($name === '' || $subjectInput === '' || $message === '') {
             respond(422, ['ok'=>false,'error'=>'Please complete all required fields.']);
