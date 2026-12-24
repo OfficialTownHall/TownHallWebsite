@@ -79,7 +79,7 @@
         ans=form.querySelector('[name="captcha_answer"]');
     if(!q||!token) return Promise.resolve();
     q.textContent='Loading security check…'; if(ans) ans.value='';
-    return fetch('/form-captcha.php',{credentials:'same-origin',headers:{'Accept':'application/json'}})
+    return fetch('form-captcha.php',{credentials:'same-origin',headers:{'Accept':'application/json'}})
       .then(function(r){ if(!r.ok) throw new Error('captcha'); return r.json(); })
       .then(function(d){ token.value=d.token; q.textContent=d.question; })
       .catch(function(){ q.textContent='Security check unavailable. Please reload the page.'; token.value=''; });
@@ -93,7 +93,7 @@
     form.appendChild(hp);
     // Newsletter signups and support tickets record which page they came
     // from (shown in the administrative panel export).
-    if(['newsletter','ticket','support','contact','install','partner'].indexOf(form.getAttribute('data-form-type'))!==-1){
+    if(['newsletter','ticket','support','contact','install','partner','careers'].indexOf(form.getAttribute('data-form-type'))!==-1){
       var src=document.createElement('input');
       src.type='hidden'; src.name='source_page'; src.value=window.location.pathname||'/';
       form.appendChild(src);
