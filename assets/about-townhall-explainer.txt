@@ -1,0 +1,13 @@
+Who Is TownHall.Software?
+
+Welcome to TownHall dot software, the home of TownHall, open-source governance software for organizations where members have a voice.
+
+We help cooperatives, nonprofits, credit unions, homeowners associations, local governments, and other member-driven organizations make decisions together.
+
+TownHall brings petitions, discussion, voting, meetings, forums, projects, blogging, newsletters, and member profiles into one connected home.
+
+Your organization installs TownHall on its own domain, under its own brand, with themes designed for its industry. Your home. Your domain. Your voice.
+
+Now we are building what comes next: a Marketplace of premium templates and plugins, practical AI for meetings, search, and documents, and a founding team to grow the ecosystem.
+
+Our goal is simple: make democratic participation easier, more transparent, and available to organizations of every size. Explore the demo, download TownHall, or join us at TownHall dot software.
