@@ -386,7 +386,7 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner', 'care
         if (field('consent', 10) !== 'yes') {
             respond(422, ['ok'=>false,'error'=>'Please confirm TownHall may contact you about this opportunity.']);
         }
-        $allowedSubjects = ['Career Application - Technical Founder / Director of Development','Career Application - Website Template Designer / Full Stack Developer'];
+        $allowedSubjects = ['Career Application - Technical Founder / Director of Development','Career Application - Lead UX / UI Designer','Career Application - Full Stack Developer'];
         $subjectInput = in_array($subjectInput, $allowedSubjects, true) ? $subjectInput : $allowedSubjects[0];
         $category = 'Careers';
         $department = 'Careers';
