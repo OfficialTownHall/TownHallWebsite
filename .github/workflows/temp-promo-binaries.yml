@@ -1,9 +1,6 @@
 name: Decode temporary promo binaries
 
 on:
-  push:
-    paths:
-      - '.github/workflows/temp-promo-binaries.yml'
   workflow_dispatch:
 
 permissions:
@@ -15,36 +12,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Decode promo binaries into assets
+      - name: Decode explainer video parts and poster into assets
         shell: bash
         run: |
           set -euo pipefail
-          shopt -s globstar nullglob
-          found=0
-          for src in .temp-promo-binaries/assets/**/*.b64; do
-            [ -f "$src" ] || continue
-            found=1
-            rel="${src#.temp-promo-binaries/}"
-            dest="${rel%.b64}"
-            mkdir -p "$(dirname "$dest")"
-            base64 --decode "$src" > "$dest"
-            echo "Decoded $src -> $dest"
-          done
-          if [ "$found" -eq 0 ]; then
-            echo "No .b64 files found under .temp-promo-binaries/assets" >&2
-            exit 1
-          fi
+          parts=(.temp-promo-binaries/assets/what-is-townhall-v5.mp4.b64.part*)
+          printf 'Part: %s\n' "${parts[@]}"
+          test "${#parts[@]}" -eq 12
+          cat "${parts[@]}" | base64 --decode > assets/what-is-townhall.mp4
+          base64 --decode .temp-promo-binaries/assets/what-is-townhall.jpg.b64 > assets/what-is-townhall.jpg
+          test -s assets/what-is-townhall.mp4
+          test -s assets/what-is-townhall.jpg
+          ls -lh assets/what-is-townhall.mp4 assets/what-is-townhall.jpg
+          file assets/what-is-townhall.mp4 assets/what-is-townhall.jpg
 
-      - name: Commit decoded assets only
+      - name: Commit decoded assets and clean up temp files
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- assets
+          git rm -r --quiet -- .temp-promo-binaries
+          git add -- assets/what-is-townhall.mp4 assets/what-is-townhall.jpg
           if git diff --cached --quiet; then
-            echo "No asset changes to commit."
+            echo "No changes to commit."
             exit 0
           fi
-          git commit -m "Decode promo binaries into assets"
+          git commit -m "Decode new explainer video and clean up temp promo binaries"
           git push
