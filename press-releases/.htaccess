@@ -1,13 +1,8 @@
-# TownHall press releases RSS feed: correct MIME type, short cache, open CORS
-# so feed readers and aggregators can fetch it without restriction.
-# NOTE: ForceType takes exactly one argument; a "; charset=..." suffix
-# makes Apache return 500 for the whole directory (fixed 2026-12-24).
-<Files "feed.xml">
-  <IfModule mod_mime.c>
-    ForceType application/rss+xml
-  </IfModule>
-  <IfModule mod_headers.c>
-    Header set Cache-Control "public, max-age=3600"
-    Header set Access-Control-Allow-Origin "*"
-  </IfModule>
-</Files>
+# TownHall press releases — intentionally minimal.
+# A previous version set the RSS MIME type with ForceType/Header
+# directives; the invalid "; charset=..." suffix made Apache return
+# HTTP 500 for this whole directory (2026-12-24). Those directives
+# were removed entirely: feed.xml is served with the server's default
+# XML type, which feed readers accept. Do not re-add ForceType or
+# Header directives here without testing on the live host first.
+DirectoryIndex index.html
