@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>TownHall Press Releases</title>
+    <link>https://townhall.software/press-releases/</link>
+    <atom:link href="https://townhall.software/press-releases/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Announcements and news from TownHall — open-source democratic governance software for member organizations, and the growing TownHall Marketplace of premium templates and plugins.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 24 Dec 2026 20:46:00 -0500</lastBuildDate>
+    <item>
+      <title>TownHall Introduces a New Era of Open-Source Software for Community Engagement, Business Collaboration, and Democratic Decision-Making</title>
+      <link>https://townhall.software/press-releases/townhall-brings-democratic-governance-online</link>
+      <guid isPermaLink="true">https://townhall.software/press-releases/townhall-brings-democratic-governance-online</guid>
+      <pubDate>Thu, 24 Dec 2026 19:50:00 -0500</pubDate>
+      <dc:creator>Brian Modansky</dc:creator>
+      <description>The new platform empowers businesses, cooperatives, nonprofits, and organizations to bring people together, encourage participation, and make better decisions. A developing marketplace will expand the platform through professionally designed, industry-specific templates and plugins.</description>
+    </item>
+  </channel>
+</rss>
