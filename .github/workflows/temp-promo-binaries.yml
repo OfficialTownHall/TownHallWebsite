@@ -14,12 +14,13 @@ jobs:
       - name: Decode intro/outro videos and clean up temp files
         run: |
           set -euo pipefail
-          cat .temp-promo-binaries/assets/about-townhall-explainer-intro-outro.mp4.b64.part-* | tr -d '\n\r\t ' | base64 -d > assets/about-townhall-explainer.mp4
-          cat .temp-promo-binaries/assets/what-is-townhall-intro-outro.mp4.b64.part-* | tr -d '\n\r\t ' | base64 -d > assets/what-is-townhall.mp4
-          ls -lh assets/about-townhall-explainer.mp4 assets/what-is-townhall.mp4
+          cat .temp-promo-binaries/assets/about-townhall-explainer-intro-outro.mp4.b64.part* | tr -d '\n\r\t ' | base64 -d > assets/about-townhall-explainer.mp4
+          cat .temp-promo-binaries/assets/what-is-townhall-intro-outro.mp4.b64.part* | tr -d '\n\r\t ' | base64 -d > assets/what-is-townhall.mp4
+          cat .temp-promo-binaries/assets/partners-handshake.jpg.b64 | tr -d '\n\r\t ' | base64 -d > assets/partners-handshake.jpg
+          ls -lh assets/about-townhall-explainer.mp4 assets/what-is-townhall.mp4 assets/partners-handshake.jpg
           rm -rf .temp-promo-binaries
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/about-townhall-explainer.mp4 assets/what-is-townhall.mp4 .temp-promo-binaries
+          git add assets/about-townhall-explainer.mp4 assets/what-is-townhall.mp4 assets/partners-handshake.jpg .temp-promo-binaries
           git commit -m "Decode intro/outro video parts and clean up temp promo binaries"
           git push
