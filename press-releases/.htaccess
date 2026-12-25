@@ -1,0 +1,11 @@
+# TownHall press releases RSS feed: correct MIME type, short cache, open CORS
+# so feed readers and aggregators can fetch it without restriction.
+<Files "feed.xml">
+  <IfModule mod_mime.c>
+    ForceType application/rss+xml; charset=utf-8
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=3600"
+    Header set Access-Control-Allow-Origin "*"
+  </IfModule>
+</Files>
