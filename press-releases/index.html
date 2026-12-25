@@ -108,14 +108,14 @@ footer nav ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}footer na
 .endmark{text-align:center;letter-spacing:.5em;color:var(--mut);font-weight:800;margin:36px 0 0}
 .press-figure{margin:30px 0}.press-figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;box-shadow:0 18px 44px rgba(13,27,46,.18)}.press-figure figcaption{color:var(--mut);font-size:14px;margin-top:10px;text-align:center}
 .media-contact{background:#fff;border-radius:22px;box-shadow:0 14px 38px rgba(13,27,46,.1);padding:30px;margin-top:34px}
-@media(max-width:560px){.founder-quote,.market-box{padding:26px}.press-hero{padding:52px 0 60px}}.press-list{max-width:860px;margin:0 auto;padding:8px 0 72px}.press-item{border:1px solid #dbe7f3;border-radius:20px;padding:28px;background:#fff;box-shadow:0 14px 34px rgba(13,27,46,.07)}
+@media(max-width:560px){.founder-quote,.market-box{padding:26px}.press-hero{padding:52px 0 60px}}.press-list{max-width:960px;margin:0 auto;padding:8px 0 72px}.press-item{display:flex;gap:28px;align-items:flex-start;border:1px solid #dbe7f3;border-radius:20px;padding:28px;background:#fff;box-shadow:0 14px 34px rgba(13,27,46,.07)}.press-item-body{flex:1;min-width:0}
 .press-date{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:800}
 .press-item h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:10px 0 12px}.press-item h2 a{color:var(--ink)}.press-item h2 a:hover{color:var(--blue)}
 .press-excerpt{color:var(--mut);line-height:1.7;margin:0 0 20px}
-.press-thumb{display:block;max-width:620px;border-radius:16px;overflow:hidden}.press-thumb img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
-.press-more{display:inline-block;margin-top:20px;font-weight:700;color:var(--deep)}
-.recent-head{max-width:860px;margin:0 auto;padding:48px 0 20px}.recent-head h2{margin:6px 0 0;font-size:clamp(26px,3.4vw,38px)}
-@media(max-width:640px){.press-item{padding:20px}}
+.press-thumb{display:block;flex:0 0 320px;max-width:320px;border-radius:16px;overflow:hidden}.press-thumb img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.press-more{display:inline-block;margin-top:4px;font-weight:700;color:var(--deep)}
+.recent-head{max-width:960px;margin:0 auto;padding:48px 0 20px}.recent-head h2{margin:6px 0 0;font-size:clamp(26px,3.4vw,38px)}
+@media(max-width:720px){.press-item{flex-direction:column;padding:20px}.press-thumb{flex:none;max-width:100%;width:100%}}
 </style></head><body id="top">
 <div class="topbar"><div class="wrap"><span>Democratic governance for member organizations</span><span class="topbar-links"><a href="../contact.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Contact Us</a><span class="topbar-divider" aria-hidden="true"></span><a href="https://github.com/OfficialTownHall/TownHall" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="vertical-align:-3px" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> GitHub</a></span></div></div>
 <header><div class="wrap nav"><a class="logo" href="../index.html"><img src="../assets/app-logo.svg" alt="TownHall" loading="eager" fetchpriority="high" decoding="async"></a><button class="burger" id="burger" aria-label="Menu">☰</button>
@@ -136,11 +136,13 @@ footer nav ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}footer na
 <div class="recent-head"><div class="eyebrow" style="color:var(--blue)">Recent Press Releases</div><h2>Latest announcements</h2></div>
 <div class="press-list">
 <article class="press-item">
+<a class="press-thumb" href="townhall-brings-democratic-governance-online.html" aria-label="Read: TownHall Brings Democratic Governance Online for Member Organizations Everywhere"><img src="../assets/og/featured-press-release-townhall-dusk-20261224.jpg" alt="TownHall Press Release — Democratic governance, owned by your members" width="1200" height="630" loading="lazy" decoding="async"></a>
+<div class="press-item-body">
 <div class="press-date"><time datetime="2026-12-24">December 24, 2026</time></div>
 <h2><a href="townhall-brings-democratic-governance-online.html">TownHall Brings Democratic Governance Online for Member Organizations Everywhere</a></h2>
 <p class="press-excerpt">New open-source software gives cooperatives, nonprofits, credit unions, HOAs, associations and community organizations one online home where members propose ideas, discuss them openly, and vote on the decisions that shape their future — on their own domain, under their own brand. The release also introduces the TownHall Marketplace for premium templates and plugins.</p>
-<a class="press-thumb" href="townhall-brings-democratic-governance-online.html" aria-label="Read: TownHall Brings Democratic Governance Online for Member Organizations Everywhere"><img src="../assets/og/featured-press-release-townhall-dusk-20261224.jpg" alt="TownHall Press Release — Democratic governance, owned by your members" width="1200" height="630" loading="lazy" decoding="async"></a>
 <a class="press-more" href="townhall-brings-democratic-governance-online.html">Read the full press release &rarr;</a>
+</div>
 </article>
 </div>
 </div></section>
