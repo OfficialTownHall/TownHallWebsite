@@ -1,0 +1,27 @@
+name: temp-decode-promo-binaries
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 files
+        run: |
+          set -e
+          find .temp-promo-binaries -type f -name '*.b64' | while read -r f; do
+            rel="${f#.temp-promo-binaries/}"
+            out="${rel%.b64}"
+            mkdir -p "$(dirname "$out")"
+            base64 -d "$f" > "$out"
+            ls -l "$out"
+          done
+          rm -rf .temp-promo-binaries
+          rm -f .github/workflows/temp-decode-promo-binaries.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Decode press OG images and PDF and clean up temp workflow"
+          git push
