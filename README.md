@@ -54,6 +54,12 @@ Download buttons open a modal with two options: download
 in this promotional website folder beside these pages, and the download
 links throughout the site point to it) or visit the GitHub repository
 (https://github.com/OfficialTownHall/TownHall).
+The bundled app is the Dec 25, 2026 build (27 migrations,
+171,794,729 bytes, MD5 `b43855599cc60333e0e7fbf6b233f885`). Because it
+exceeds GitHub's 100 MB per-file limit, it is stored in the
+TownHallWebsite repository with Git LFS — clone with Git LFS installed
+(or run `git lfs pull`) to get the actual ZIP instead of a pointer file.
+The website ZIP/deploy packages contain the actual file as-is.
 
 ## Assets
 - `assets/app-logo.svg` — uploaded TownHall logo `logo3.svg` (header,
