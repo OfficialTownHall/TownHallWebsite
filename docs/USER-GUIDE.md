@@ -2331,6 +2331,43 @@ or Header & Footer. In the app, uploaded theme images live under
 `public/uploads/theme/` — on container hosting that folder needs a
 persistent volume, backed up with the database.
 
+### Marketplace templates and plugins (Templates / Plugins)
+
+Premium templates and plugins are purchased in the TownHall Marketplace
+(marketplace.townhall.software) and installed in the admin panel of the
+TownHall on your own domain. The admin sidebar has **Templates** (All
+Templates, Upload Template, Purchase Templates) and **Plugins** (All
+Plugins, Upload Plugin, Purchase Plugins) sections.
+
+1. Purchase the template or plugin in the Marketplace.
+2. After checkout, copy the **API key** shown on screen. Your purchases
+   are also listed under **My Downloads** in the Marketplace, where you
+   can copy the API key again and re-download the package at any time.
+3. Download the template or plugin **package ZIP on its own**. The API
+   key is not inside the package ZIP — keep the API key you copied.
+4. In your TownHall admin, open **Templates → Upload Template** or
+   **Plugins → Upload Plugin**, upload the package ZIP, paste in the API
+   key, and submit.
+5. Choose **Activate** next to the installed template or plugin to turn
+   it on. TownHall verifies the API key with the Marketplace as official
+   proof of purchase. **Deactivate** turns it off without removing it;
+   **Remove** uninstalls it.
+
+Packages are uploaded only in your TownHall admin — never in the
+Marketplace. In the static site, installed templates/plugins and
+activation status are browser-local demo data and the API key cannot be
+verified against the Marketplace; in the live TownHall the API key is
+verified before activation.
+
+
+The Marketplace catalog currently lists **90 products — 45 templates and 45 plugins** — organized by vertical (cooperatives, non-profits, credit unions, HOAs, healthcare, education, technology, trade associations and local governments), each with its own explainer video. Marketplace Documentation is organized by audience — **Buyers**, **Installers & TownHall Admins**, **Sellers, Designers & Developers** and **Marketplace Admin** — with search, featured tutorials, a 17-video tutorial library and an FAQ. The buyer and installer tutorials are also on the promo site's Video Tutorials page.
+
+Watch: [My Downloads: Keys & Packages](../assets/videos/marketplace-my-downloads.mp4?v=intro-v7) (1:09, [transcript](../assets/videos/marketplace-my-downloads.txt)) · [Troubleshooting Activation](../assets/videos/marketplace-troubleshooting-activation.mp4?v=intro-v7) (1:25, [transcript](../assets/videos/marketplace-troubleshooting-activation.txt)) · [Updates, Deactivate & Delete](../assets/videos/marketplace-updates-deactivate-delete.mp4?v=intro-v7) (1:20, [transcript](../assets/videos/marketplace-updates-deactivate-delete.txt)).
+
+More Marketplace tutorials in the Documentation video library: Seller Submission & Payouts; Admin: Orders, Customers & Coupons; Admin: Categories & the Product Editor; Admin: Licenses, Security & Audit Logs; Admin: Settings & Tax Options; Admin: Refunds & Disputes. Building your own template or plugin? The Documentation **Template & Plugin API** section covers the package layout, `product.json` manifest, API-key verification and activation, with sample packages.
+
+Watch: [Marketplace: How It Works](../assets/videos/marketplace-how-it-works.mp4?v=intro-v7) (1:09, [transcript](../assets/videos/marketplace-how-it-works.txt)) · [Install a Marketplace Template](../assets/videos/marketplace-install-template.mp4?v=intro-v7) (0:55, [transcript](../assets/videos/marketplace-install-template.txt)) · [Install a Marketplace Plugin](../assets/videos/marketplace-install-plugin.mp4?v=intro-v7) (0:56, [transcript](../assets/videos/marketplace-install-plugin.txt)) · [Build with the Template & Plugin API](../assets/videos/marketplace-build-template-plugin-api.mp4?v=intro-v7) (1:20, [transcript](../assets/videos/marketplace-build-template-plugin-api.txt)) · [Seller Submission & Payouts](../assets/videos/marketplace-seller-submission-payouts.mp4?v=intro-v7) (1:20, [transcript](../assets/videos/marketplace-seller-submission-payouts.txt)).
+
 ## 17. The blog editor (TinyMCE)
 
 Admin → Blog Posts → New Post (or Edit) opens the post modal. The

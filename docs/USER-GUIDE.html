@@ -858,6 +858,76 @@ Your browser does not support embedded video. <a style="color:#ffffff" href="../
 <li><strong>No Background</strong> — transparent; the panel warns that the area&#x27;s white text may become unreadable.</li>
 </ul>
 <p><strong>Save &amp; Apply</strong> publishes that area; <strong>Reset This Area</strong> returns just that area to its default. The global <strong>Reset to Default</strong> returns all four areas to the template images without touching Styles, Navigation or Header &amp; Footer. In the app, uploaded theme images live under <code>public/uploads/theme/</code> — on container hosting that folder needs a persistent volume, backed up with the database.</p>
+<h3 id="marketplace-templates-and-plugins">Marketplace templates and plugins (Templates / Plugins)</h3>
+<p>Premium templates and plugins are purchased in the TownHall Marketplace (marketplace.townhall.software) and installed in the admin panel of the TownHall on your own domain. The admin sidebar has <strong>Templates</strong> (All Templates, Upload Template, Purchase Templates) and <strong>Plugins</strong> (All Plugins, Upload Plugin, Purchase Plugins) sections.</p>
+<ol><li>Purchase the template or plugin in the Marketplace.</li><li>After checkout, copy the <strong>API key</strong> shown on screen. Your purchases are also listed under <strong>My Downloads</strong> in the Marketplace, where you can copy the API key again and re-download the package at any time.</li><li>Download the template or plugin <strong>package ZIP on its own</strong>. The API key is not inside the package ZIP — keep the API key you copied.</li><li>In your TownHall admin, open <strong>Templates → Upload Template</strong> or <strong>Plugins → Upload Plugin</strong>, upload the package ZIP, paste in the API key, and submit.</li><li>Choose <strong>Activate</strong> next to the installed template or plugin to turn it on. TownHall verifies the API key with the Marketplace as official proof of purchase. <strong>Deactivate</strong> turns it off without removing it; <strong>Remove</strong> uninstalls it.</li></ol>
+<p>Packages are uploaded only in your TownHall admin — never in the Marketplace. In the static site, installed templates/plugins and activation status are browser-local demo data and the API key cannot be verified against the Marketplace; in the live TownHall the API key is verified before activation.</p>
+<p>The Marketplace catalog currently lists <strong>90 products — 45 templates and 45 plugins</strong> — organized by vertical (cooperatives, non-profits, credit unions, HOAs, healthcare, education, technology, trade associations and local governments), each with its own explainer video. Marketplace Documentation is organized by audience — <strong>Buyers</strong>, <strong>Installers &amp; TownHall Admins</strong>, <strong>Sellers, Designers &amp; Developers</strong> and <strong>Marketplace Admin</strong> — with search, featured tutorials, a 17-video tutorial library and an FAQ. The buyer and installer tutorials are also on the <a href="tutorials.html">Video Tutorials</a> page.</p>
+<figure class="tutorial-video" style="margin:1rem 0 1.4rem">
+<video controls preload="none" playsinline poster="../assets/videos/marketplace-my-downloads.jpg?v=intro-v7" style="width:100%;max-width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:.9rem" aria-label="Video tutorial: My Downloads: Keys & Packages">
+<source src="../assets/videos/marketplace-my-downloads.mp4?v=intro-v7" type="video/mp4">
+<track kind="captions" src="../assets/videos/marketplace-my-downloads.vtt?v=intro-v7" srclang="en" label="English captions" default>
+Your browser does not support embedded video. <a style="color:#ffffff" href="../assets/videos/marketplace-my-downloads.mp4?v=intro-v7">Download the My Downloads: Keys & Packages tutorial (MP4)</a>.
+</video>
+<figcaption style="font-size:.9rem;color:#475569;margin-top:.45rem"><strong>Watch:</strong> My Downloads: Keys & Packages (1:09). Captions are available as a caption track. <a href="../assets/videos/marketplace-my-downloads.txt">Read the transcript</a>.</figcaption>
+</figure>
+<figure class="tutorial-video" style="margin:1rem 0 1.4rem">
+<video controls preload="none" playsinline poster="../assets/videos/marketplace-troubleshooting-activation.jpg?v=intro-v7" style="width:100%;max-width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:.9rem" aria-label="Video tutorial: Troubleshooting Activation">
+<source src="../assets/videos/marketplace-troubleshooting-activation.mp4?v=intro-v7" type="video/mp4">
+<track kind="captions" src="../assets/videos/marketplace-troubleshooting-activation.vtt?v=intro-v7" srclang="en" label="English captions" default>
+Your browser does not support embedded video. <a style="color:#ffffff" href="../assets/videos/marketplace-troubleshooting-activation.mp4?v=intro-v7">Download the Troubleshooting Activation tutorial (MP4)</a>.
+</video>
+<figcaption style="font-size:.9rem;color:#475569;margin-top:.45rem"><strong>Watch:</strong> Troubleshooting Activation (1:25). Captions are available as a caption track. <a href="../assets/videos/marketplace-troubleshooting-activation.txt">Read the transcript</a>.</figcaption>
+</figure>
+<figure class="tutorial-video" style="margin:1rem 0 1.4rem">
+<video controls preload="none" playsinline poster="../assets/videos/marketplace-updates-deactivate-delete.jpg?v=intro-v7" style="width:100%;max-width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:.9rem" aria-label="Video tutorial: Updates, Deactivate & Delete">
+<source src="../assets/videos/marketplace-updates-deactivate-delete.mp4?v=intro-v7" type="video/mp4">
+<track kind="captions" src="../assets/videos/marketplace-updates-deactivate-delete.vtt?v=intro-v7" srclang="en" label="English captions" default>
+Your browser does not support embedded video. <a style="color:#ffffff" href="../assets/videos/marketplace-updates-deactivate-delete.mp4?v=intro-v7">Download the Updates, Deactivate & Delete tutorial (MP4)</a>.
+</video>
+<figcaption style="font-size:.9rem;color:#475569;margin-top:.45rem"><strong>Watch:</strong> Updates, Deactivate & Delete (1:20). Captions are available as a caption track. <a href="../assets/videos/marketplace-updates-deactivate-delete.txt">Read the transcript</a>.</figcaption>
+</figure>
+<p>More Marketplace tutorials in the Documentation video library: Seller Submission & Payouts; Admin: Orders, Customers & Coupons; Admin: Categories & the Product Editor; Admin: Licenses, Security & Audit Logs; Admin: Settings & Tax Options; Admin: Refunds & Disputes. Building your own template or plugin? The Documentation <strong>Template &amp; Plugin API</strong> section covers the package layout, <code>product.json</code> manifest, API-key verification and activation, with sample packages.</p>
+<figure class="tutorial-video" style="margin:1rem 0 1.4rem">
+<video controls preload="none" playsinline poster="../assets/videos/marketplace-how-it-works.jpg?v=intro-v7" style="width:100%;max-width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:.9rem" aria-label="Video tutorial: Marketplace: How It Works">
+<source src="../assets/videos/marketplace-how-it-works.mp4?v=intro-v7" type="video/mp4">
+<track kind="captions" src="../assets/videos/marketplace-how-it-works.vtt?v=intro-v7" srclang="en" label="English captions" default>
+Your browser does not support embedded video. <a style="color:#ffffff" href="../assets/videos/marketplace-how-it-works.mp4?v=intro-v7">Download the Marketplace: How It Works tutorial (MP4)</a>.
+</video>
+<figcaption style="font-size:.9rem;color:#475569;margin-top:.45rem"><strong>Watch:</strong> Marketplace: How It Works (1:09). Captions are available as a caption track. <a href="../assets/videos/marketplace-how-it-works.txt">Read the transcript</a>.</figcaption>
+</figure>
+<figure class="tutorial-video" style="margin:1rem 0 1.4rem">
+<video controls preload="none" playsinline poster="../assets/videos/marketplace-install-template.jpg?v=intro-v7" style="width:100%;max-width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:.9rem" aria-label="Video tutorial: Install a Marketplace Template">
+<source src="../assets/videos/marketplace-install-template.mp4?v=intro-v7" type="video/mp4">
+<track kind="captions" src="../assets/videos/marketplace-install-template.vtt?v=intro-v7" srclang="en" label="English captions" default>
+Your browser does not support embedded video. <a style="color:#ffffff" href="../assets/videos/marketplace-install-template.mp4?v=intro-v7">Download the Install a Marketplace Template tutorial (MP4)</a>.
+</video>
+<figcaption style="font-size:.9rem;color:#475569;margin-top:.45rem"><strong>Watch:</strong> Install a Marketplace Template (0:55). Captions are available as a caption track. <a href="../assets/videos/marketplace-install-template.txt">Read the transcript</a>.</figcaption>
+</figure>
+<figure class="tutorial-video" style="margin:1rem 0 1.4rem">
+<video controls preload="none" playsinline poster="../assets/videos/marketplace-install-plugin.jpg?v=intro-v7" style="width:100%;max-width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:.9rem" aria-label="Video tutorial: Install a Marketplace Plugin">
+<source src="../assets/videos/marketplace-install-plugin.mp4?v=intro-v7" type="video/mp4">
+<track kind="captions" src="../assets/videos/marketplace-install-plugin.vtt?v=intro-v7" srclang="en" label="English captions" default>
+Your browser does not support embedded video. <a style="color:#ffffff" href="../assets/videos/marketplace-install-plugin.mp4?v=intro-v7">Download the Install a Marketplace Plugin tutorial (MP4)</a>.
+</video>
+<figcaption style="font-size:.9rem;color:#475569;margin-top:.45rem"><strong>Watch:</strong> Install a Marketplace Plugin (0:56). Captions are available as a caption track. <a href="../assets/videos/marketplace-install-plugin.txt">Read the transcript</a>.</figcaption>
+</figure>
+<figure class="tutorial-video" style="margin:1rem 0 1.4rem">
+<video controls preload="none" playsinline poster="../assets/videos/marketplace-build-template-plugin-api.jpg?v=intro-v7" style="width:100%;max-width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:.9rem" aria-label="Video tutorial: Build with the Template &amp; Plugin API">
+<source src="../assets/videos/marketplace-build-template-plugin-api.mp4?v=intro-v7" type="video/mp4">
+<track kind="captions" src="../assets/videos/marketplace-build-template-plugin-api.vtt?v=intro-v7" srclang="en" label="English captions" default>
+Your browser does not support embedded video. <a style="color:#ffffff" href="../assets/videos/marketplace-build-template-plugin-api.mp4?v=intro-v7">Download the Build with the Template &amp; Plugin API tutorial (MP4)</a>.
+</video>
+<figcaption style="font-size:.9rem;color:#475569;margin-top:.45rem"><strong>Watch:</strong> Build with the Template &amp; Plugin API (1:20). Captions are available as a caption track. <a href="../assets/videos/marketplace-build-template-plugin-api.txt">Read the transcript</a>.</figcaption>
+</figure>
+<figure class="tutorial-video" style="margin:1rem 0 1.4rem">
+<video controls preload="none" playsinline poster="../assets/videos/marketplace-seller-submission-payouts.jpg?v=intro-v7" style="width:100%;max-width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:.9rem" aria-label="Video tutorial: Seller Submission &amp; Payouts">
+<source src="../assets/videos/marketplace-seller-submission-payouts.mp4?v=intro-v7" type="video/mp4">
+<track kind="captions" src="../assets/videos/marketplace-seller-submission-payouts.vtt?v=intro-v7" srclang="en" label="English captions" default>
+Your browser does not support embedded video. <a style="color:#ffffff" href="../assets/videos/marketplace-seller-submission-payouts.mp4?v=intro-v7">Download the Seller Submission &amp; Payouts tutorial (MP4)</a>.
+</video>
+<figcaption style="font-size:.9rem;color:#475569;margin-top:.45rem"><strong>Watch:</strong> Seller Submission &amp; Payouts (1:20). Captions are available as a caption track. <a href="../assets/videos/marketplace-seller-submission-payouts.txt">Read the transcript</a>.</figcaption>
+</figure>
 <h2 id="17-the-blog-editor-tinymce">17. The blog editor (TinyMCE)</h2>
 <p>Admin → Blog Posts → New Post (or Edit) opens the post modal. The <strong>Body</strong> field is the TinyMCE rich-text editor, self-hosted (no API key or CDN) in the static/app builds.</p>
 <ul>
