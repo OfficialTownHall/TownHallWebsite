@@ -25,11 +25,7 @@ header/footer/hero background images are retained from the app.
   organization-type icon cards, and a rotating logo marquee under the hero
 - `features.html` — all TownHall functionality
 - `how-it-works.html` (large explainer video player), `about.html`,
-  `docs.html` (the full updated user guide inlined directly on the page —
-  no iframe and no site/guide header: only the guide content and Contents
-  side navigation show above the site footer; the page scrolls through all
-  16 sections, the Contents card pins/follows with scrollspy, and the
-  standalone guide remains at `docs/USER-GUIDE.html` / `docs/USER-GUIDE.md`)
+  `docs.html` (redirect stub to `support.html#full-user-guide`; the Full User Guide lives in Support + `docs/USER-GUIDE.html`)
 - `support.html` (full user guide + video tutorials), `knowledgebase.html`,
   `partners.html`, `demo.html`, `ticket.html` (support-ticket page; the form
   is front-end only and prepares a pre-filled email), `contact.html`
