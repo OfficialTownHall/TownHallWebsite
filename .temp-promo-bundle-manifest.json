@@ -1,0 +1,9 @@
+{
+  "file": "townhall-nextjs.zip",
+  "bytes": 171794729,
+  "md5": "b43855599cc60333e0e7fbf6b233f885",
+  "sha256": "cd75286a5407cf8291ee972be00f3ed429f6a7db7d338841900e88edbec2ad01",
+  "chunks": 58,
+  "chunk_raw_bytes": 3000000,
+  "note": "Dec 25 2026 TownHall app, 27 migrations; >100MB so materialize via Git LFS"
+}
