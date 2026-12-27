@@ -10,9 +10,10 @@
  * /admin (admin/login.html); registered members and the demo member are
  * denied there.
  *
- * Demo member: member@townhall.local / member1234
- * (unless its password was reset in this browser — see
- * forgot-password.html; clearing site data restores it.)
+ * Demo member: member@townhall.local — no preset password is
+ * shipped; any non-empty password works (unless a password was
+ * reset in this browser — see forgot-password.html; clearing
+ * site data restores the any-password demo behaviour).
  */
 (function () {
   "use strict";
@@ -108,7 +109,7 @@
     document.querySelectorAll("[data-demo-fill]").forEach(function (button) {
       button.addEventListener("click", function () {
         identityInput.value = accounts.DEMO_MEMBER.email;
-        passwordInput.value = accounts.DEMO_MEMBER.password;
+        passwordInput.value = accounts.DEMO_FILL || "demo";
         hideError();
         setFieldError(identityInput, "");
         setFieldError(passwordInput, "");

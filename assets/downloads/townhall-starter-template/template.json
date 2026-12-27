@@ -1,0 +1,61 @@
+{
+  "slug": "townhall-starter",
+  "name": "TownHall Starter Template",
+  "version": "1.0.0",
+  "category": "Starter",
+  "palette": {
+    "primary": "#155282",
+    "accent": "#f59e0b",
+    "background": "#f6f9fc",
+    "ink": "#14212f",
+    "surface": "#ffffff"
+  },
+  "layout": {
+    "archetype": "topbar",
+    "description": "Clean top navigation, gradient hero, three-card grid; responsive single column on phones",
+    "radius": "18px"
+  },
+  "typography": {
+    "headings": "'Segoe UI',system-ui,sans-serif",
+    "body": "'Segoe UI',system-ui,sans-serif"
+  },
+  "sections": [
+    "hero",
+    "cards",
+    "footer"
+  ],
+  "settings": {
+    "siteName": "Your TownHall",
+    "tagline": "Your Community, Your Voice",
+    "primaryColor": "#155282",
+    "accentColor": "#f59e0b",
+    "showStats": true,
+    "allowGuestBrowsing": true
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "index.html"
+    },
+    {
+      "label": "TownHall",
+      "href": "townhall.html"
+    },
+    {
+      "label": "Blog",
+      "href": "blog.html"
+    },
+    {
+      "label": "Meetings",
+      "href": "meetings.html"
+    },
+    {
+      "label": "Forums",
+      "href": "forums.html"
+    },
+    {
+      "label": "Projects",
+      "href": "projects.html"
+    }
+  ]
+}

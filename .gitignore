@@ -1,0 +1,24 @@
+# Binary staging for the GitHub connector's text-only snapshot pushes.
+# These are transport files, never site content: the decoded asset is
+# committed at its real path and the staging copy must not be kept.
+.temp-*/
+**/*.b64
+**/*.b64.part*
+
+# Muse GitHub snapshot sync records (kept beside the source tree,
+# never inside it; listed here in case one is copied in).
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
+
+# Server-only mail configuration with real credentials. Only
+# form-mail-config.example.php belongs in the repository.
+form-mail-config.php
+
+# The bundled TownHall app ZIP is a deploy artifact built from the
+# TownHall app repository, not promo source. It is already tracked in
+# this repository through Git LFS (see .gitattributes), so this entry
+# does not untrack or delete that copy — removing it would break the
+# Download modal for anyone cloning the promo site. It only stops a
+# fresh local copy being added again by accident; refresh the bundled
+# app deliberately (deploy ZIP first, then the LFS copy) instead.
+townhall-nextjs.zip

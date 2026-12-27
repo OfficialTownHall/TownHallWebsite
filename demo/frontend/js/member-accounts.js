@@ -22,9 +22,12 @@
  *     e-mail can be sent. A real reset must e-mail a token and answer
  *     identically whether or not the address has an account.
  *
- * Demo accounts (also shown on the login pages):
- *   member@townhall.local / member1234  -> member login (login.html)
- *   admin@townhall.local  / admin1234   -> admin login only
+ * Demo accounts (also shown on the login pages; no preset password
+ * is shipped — any non-empty password is accepted for these two
+ * front-end-demo identities, because there is no server account to
+ * protect and the public pages are not protected by the session flag):
+ *   member@townhall.local  -> member login (login.html)
+ *   admin@townhall.local   -> admin login only
  *                                          (admin/login.html); it is
  *                                          recognised here only so the
  *                                          member login can point
@@ -33,8 +36,9 @@
  *                                          the demo member are denied
  *                                          on the admin login.
  * Resetting the demo member's password stores a browser-local override
- * ("townhall.demoMemberPassword.v1"); clearing site data restores
- * member1234. The demo admin password cannot be reset here.
+ * ("townhall.demoMemberPassword.v1") which must then match; clearing
+ * site data restores the any-password demo behaviour. The demo admin
+ * identity cannot be reset here. Never deploy this demo as a real site.
  */
 (function () {
   "use strict";
@@ -48,16 +52,19 @@
   var RESET_TTL_MS = 15 * 60 * 1000;
   var RESET_MAX_ATTEMPTS = 5;
 
+  /* No preset demo passwords: the fill value below is only what the
+     demo buttons type into the form; any non-empty password works
+     for the demo identities (unless a browser-local reset override
+     was set for the demo member). */
+  var DEMO_FILL = "demo";
   var DEMO_MEMBER = {
     name: "Demo Member",
     email: "member@townhall.local",
-    password: "member1234",
     role: "member"
   };
   var DEMO_ADMIN = {
     name: "Demo Admin",
     email: "admin@townhall.local",
-    password: "admin1234",
     role: "admin"
   };
 
@@ -271,7 +278,7 @@
     if (override && override.salt && override.passwordHash) {
       return hashWithSalt(override.salt, password) === override.passwordHash;
     }
-    return String(password) === DEMO_MEMBER.password;
+    return String(password || "").length > 0;
   }
 
   /**
@@ -284,7 +291,7 @@
    */
   function verifyMemberCredentials(email, password) {
     var wanted = normalizeEmail(email);
-    if (wanted === DEMO_ADMIN.email && String(password) === DEMO_ADMIN.password) {
+    if (wanted === DEMO_ADMIN.email && String(password || "").length > 0) {
       return { ok: false, reason: "admin" };
     }
     if (wanted === demoMemberEmail()) {
@@ -558,7 +565,8 @@
     ACCOUNTS_KEY: ACCOUNTS_KEY,
     SESSION_KEY: SESSION_KEY,
     RESETS_KEY: RESETS_KEY,
-    DEMO_MEMBER: { name: DEMO_MEMBER.name, email: DEMO_MEMBER.email, password: DEMO_MEMBER.password },
+    DEMO_MEMBER: { name: DEMO_MEMBER.name, email: DEMO_MEMBER.email },
+    DEMO_FILL: DEMO_FILL,
     DEMO_ADMIN_EMAIL: DEMO_ADMIN.email,
     normalizeEmail: normalizeEmail,
     isValidEmail: isValidEmail,

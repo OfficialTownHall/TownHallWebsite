@@ -50,12 +50,24 @@ Download buttons open a modal with two options: download
 in this promotional website folder beside these pages, and the download
 links throughout the site point to it) or visit the GitHub repository
 (https://github.com/OfficialTownHall/TownHall).
-The bundled app is the Dec 25, 2026 build (27 migrations,
-171,794,729 bytes, MD5 `b43855599cc60333e0e7fbf6b233f885`). Because it
-exceeds GitHub's 100 MB per-file limit, it is stored in the
-TownHallWebsite repository with Git LFS — clone with Git LFS installed
-(or run `git lfs pull`) to get the actual ZIP instead of a pointer file.
-The website ZIP/deploy packages contain the actual file as-is.
+The bundled app in the website ZIP/deploy packages is the Dec 27, 2026
+build (208,548,489 bytes, MD5 `d6466ba3e35c7c19ffc9a8066e7bd679`).
+Because it exceeds GitHub's 100 MB per-file limit, the copy in the
+TownHallWebsite repository is stored with Git LFS — clone with Git LFS
+installed (or run `git lfs pull`) to get the actual ZIP instead of a
+pointer file. Note the repository LFS copy is still the older Dec 25,
+2026 build (171,794,729 bytes); it is kept so the Download modal works
+from a clone, and `.gitignore` lists `townhall-nextjs.zip` so a fresh
+local copy is not re-added by accident. Refreshing the LFS copy is a
+deliberate step, not part of a text snapshot push.
+
+Support also offers the free starter template:
+`assets/downloads/townhall-starter-template.zip` (13 files, about
+8 KB, in the deploy packages so the live download works). The ZIP is
+not in the repository — the push connector is text-only and this repo
+has no binary decode workflow — so its exact contents are committed
+as text in `assets/downloads/townhall-starter-template/`; see
+`assets/downloads/README.md` for the one-command rebuild from a clone.
 
 ## Assets
 - `assets/app-logo.svg` — uploaded TownHall logo `logo3.svg` (header,
@@ -166,6 +178,19 @@ The primary navigation **Demo** link opens a chooser modal:
   `js/` and `images/` folders sit directly under `demo/admin-panel/`)
 
 Both demos are static front-end packages; data/settings are browser-local.
+The demo identities (`member@townhall.local`, `admin@townhall.local`)
+ship with **no preset password**: any non-empty password is accepted
+for them (unless a browser-local reset override was set for the demo
+member), because there is no server account to protect. Never deploy
+the demo bundle as a real site. `demo/frontend/` includes
+`login.html`, `register.html` and `forgot-password.html` wired to the
+existing demo account scripts, so the front-end pages' auth links
+resolve in this layout; admin pages still link `../*.html` front-end
+pages, which resolve only when the bundle is flattened (the static
+app layout), so those links are left as they are here. The bundled
+demo predates the Dec 27 app round (template information
+architecture, session header, TownHall News, User Brian dropdown);
+refreshing it is a separate round.
 
 ## 2026-12-17 hero buttons / image performance / download modal
 Index hero buttons (Download, View Demo) are smaller

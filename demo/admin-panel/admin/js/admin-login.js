@@ -15,24 +15,26 @@
  * session/login/auth/token/user key from local + session storage, so
  * this key is removed on logout, and logout now lands back here.
  *
- * Demo accounts:
- *   admin@townhall.local  / admin1234   -> admin dashboard (index.html)
- *   member@townhall.local / member1234  -> denied, pointed at member login
+ * Demo accounts (no preset password is shipped — any non-empty
+ * password is accepted for these front-end-demo identities):
+ *   admin@townhall.local   -> admin dashboard (index.html)
+ *   member@townhall.local  -> denied, pointed at member login
  * Accounts registered on ../register.html (browser-local, via
  * ../js/member-accounts.js) are members too: correct member
  * credentials are denied here with the same message, including the
  * demo member after a browser-local password reset. The demo admin
- * password cannot be reset (../forgot-password.html resets member
- * accounts only).
+ * identity cannot be reset (../forgot-password.html resets member
+ * accounts only). Never deploy this demo as a real site.
  */
 (function () {
   "use strict";
 
   var SESSION_KEY = "townhall.adminSession.v1";
   var AUDIT_KEY = "townhall.adminAuditLog.v1"; /* same log as admin/js/admin.js */
+  var DEMO_FILL = "demo"; /* form fill value only, not a credential */
   var DEMO_ACCOUNTS = [
-    { email: "admin@townhall.local", password: "admin1234", role: "admin" },
-    { email: "member@townhall.local", password: "member1234", role: "member" }
+    { email: "admin@townhall.local", role: "admin" },
+    { email: "member@townhall.local", role: "member" }
   ];
   /* ?next= may only name one of the admin pages, never an outside URL. */
   var ADMIN_PAGES = [
@@ -135,7 +137,7 @@
         })[0];
         if (!account) return;
         emailInput.value = account.email;
-        passwordInput.value = account.password;
+        passwordInput.value = DEMO_FILL;
         hideError();
         setFieldError(emailInput, $("admin-login-email-error"), "");
         setFieldError(passwordInput, $("admin-login-password-error"), "");
@@ -186,7 +188,7 @@
          browser, checked via ../js/member-accounts.js. */
       var memberCheck = window.TownhallMemberAccounts
         ? window.TownhallMemberAccounts.verifyMemberCredentials(email, password)
-        : { ok: !!(account && account.role === "member" && account.password === password) };
+        : { ok: !!(account && account.role === "member" && password.length > 0) };
       var live = {};
       try { live = JSON.parse(window.localStorage.getItem("townhall.adminLive.v1") || "{}"); } catch (e) { live = {}; }
       var promoted = (((live.members || {}).added) || []).filter(function (m) {
@@ -218,9 +220,9 @@
       }
 
       /* One generic message for unknown e-mail and wrong password alike. */
-      if (!account || account.password !== password) {
+      if (!account || account.role !== "admin" || !password) {
         showError("Invalid e-mail or password. Check your details and try again. "
-          + "(Demo admin: admin@townhall.local / admin1234.)");
+          + "(Demo admin: admin@townhall.local — any password works in this front-end demo.)");
         passwordInput.value = "";
         passwordInput.focus();
         return;
