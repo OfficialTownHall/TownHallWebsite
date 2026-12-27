@@ -1,4 +1,4 @@
-TownHall Explainer (v5 preview, with Marketplace, Professional Installation and Careers)
+TownHall Explainer (with Marketplace, Professional Installation and Careers)
 
 Welcome to TownHall, the governance platform that gives every member a voice, installed on your own domain.
 
