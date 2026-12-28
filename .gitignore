@@ -22,3 +22,15 @@ form-mail-config.php
 # fresh local copy being added again by accident; refresh the bundled
 # app deliberately (deploy ZIP first, then the LFS copy) instead.
 townhall-nextjs.zip
+
+# Server-only admin-token configuration and stored subscriber/ticket
+# records (incl. uploaded resumes) contain personal data and must
+# never be committed. Only the *.example.php files belong in the repo;
+# the bundled data folders keep their .htaccess/README/index guards.
+newsletter-config.php
+ticket-config.php
+newsletter-data/*.json.php
+newsletter-data/.store.lock
+ticket-data/*.json.php
+ticket-data/.store.lock
+ticket-data/resumes/

@@ -56,6 +56,11 @@ function clean(string $value, int $max): string {
 function headerSafe(string $value): string {
     return trim(preg_replace('/[\r\n]+/', ' ', $value) ?? '');
 }
+function displayNameSafe(string $value): string {
+    // A display name in a Reply-To header must not be able to break out
+    // into extra addresses: strip angle brackets, quotes and separators.
+    return trim(preg_replace('/[\r\n<>",;\\\\]+/', ' ', $value) ?? '');
+}
 function field(string $name, int $max = 500): string {
     $v = $_POST[$name] ?? '';
     return is_string($v) ? clean($v, $max) : '';
@@ -97,6 +102,7 @@ function smtpSend(array $config, string $to, string $subject, array $headers, st
     $port = (int)($config['smtp_port'] ?? 465);
     $secure = strtolower((string)($config['smtp_secure'] ?? ($port === 465 ? 'ssl' : 'tls')));
     $from = (string)($config['from_email'] ?? FROM_EMAIL);
+    if (!filter_var($from, FILTER_VALIDATE_EMAIL)) $from = FROM_EMAIL;
     $remote = ($secure === 'ssl' ? 'ssl://' : 'tcp://') . $host . ':' . $port;
     $errno = 0; $errstr = '';
     $fp = @stream_socket_client($remote, $errno, $errstr, 15);
@@ -116,7 +122,8 @@ function smtpSend(array $config, string $to, string $subject, array $headers, st
         return strpos($reply, $expect) === 0;
     };
     $ok = strpos($read(), '220') === 0;
-    $ehlo = $_SERVER['HTTP_HOST'] ?? 'townhall.software';
+    $ehlo = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+    if (!preg_match('/^[a-z0-9.-]+(:[0-9]{1,5})?$/', $ehlo)) $ehlo = 'townhall.software';
     if ($ok) $ok = $cmd('EHLO ' . $ehlo, '250');
     if ($ok && $secure === 'tls') {
         $ok = $cmd('STARTTLS', '220')
@@ -233,7 +240,8 @@ if ($type === 'newsletter') {
     if ($sourcePage === '' && !empty($_SERVER['HTTP_REFERER'])) {
         $sourcePage = (string)(parse_url((string)$_SERVER['HTTP_REFERER'], PHP_URL_PATH) ?? '');
     }
-    if ($sourcePage === '' || $sourcePage[0] !== '/' || strpos($sourcePage, '..') !== false) {
+    if ($sourcePage === '' || $sourcePage[0] !== '/' || strpos($sourcePage, '..') !== false
+        || preg_match('#^/[\\\\/]|[\r\n\\\\]#', $sourcePage)) {
         $sourcePage = '/';
     }
     try {
@@ -316,7 +324,7 @@ if ($type === 'newsletter') {
         . "(Admin > NEWSLETTER > View Email List export: newsletter-admin.php, token required).\n";
     $adminHeaders = [
         'From: TownHall Website <' . FROM_EMAIL . '>',
-        'Reply-To: ' . ($name !== '' ? headerSafe($name) . ' <' . $email . '>' : $email),
+        'Reply-To: ' . ($name !== '' && displayNameSafe($name) !== '' ? displayNameSafe($name) . ' <' . $email . '>' : $email),
         'Content-Type: text/plain; charset=UTF-8',
         'X-Mailer: TownHall Website Forms',
     ];
@@ -387,7 +395,7 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner', 'care
         if (field('consent', 10) !== 'yes') {
             respond(422, ['ok'=>false,'error'=>'Please confirm TownHall may contact you about this opportunity.']);
         }
-        $allowedSubjects = ['Career Application - Director of Development','Career Application - Lead UX / UI Designer','Career Application - Full Stack Developer'];
+        $allowedSubjects = ['Career Application - Director of Development','Career Application - Lead UX / UI Designer','Career Application - Full Stack Developer','Career Application - Python / AI Developer'];
         $subjectInput = in_array($subjectInput, $allowedSubjects, true) ? $subjectInput : $allowedSubjects[0];
         $category = 'Careers';
         $department = 'Careers';
@@ -410,7 +418,7 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner', 'care
         if ((int)($resume['size'] ?? 0) <= 0 || (int)$resume['size'] > 5 * 1024 * 1024) {
             respond(422, ['ok'=>false,'error'=>'Your resume must be no larger than 5 MB.']);
         }
-        $origName = basename((string)($resume['name'] ?? 'resume'));
+        $origName = headerSafe(basename((string)($resume['name'] ?? 'resume')));
         $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
         $allowedExt = ['pdf','doc','docx','txt'];
         if (!in_array($ext, $allowedExt, true) || !is_uploaded_file((string)($resume['tmp_name'] ?? ''))) {
@@ -431,6 +439,10 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner', 'care
         }
         $resumeDir = ticket_data_dir() . '/resumes';
         if (!is_dir($resumeDir)) { @mkdir($resumeDir, 0700, true); @chmod($resumeDir, 0700); }
+        if (!is_file($resumeDir . '/.htaccess')) {
+            @file_put_contents($resumeDir . '/.htaccess', "Require all denied\n<IfModule mod_access_compat.c>\nOrder Allow,Deny\nDeny from all\n</IfModule>\n");
+        }
+        if (!is_file($resumeDir . '/index.html')) @file_put_contents($resumeDir . '/index.html', '');
         $storedName = date('Ymd-His') . '-' . bin2hex(random_bytes(8)) . '.' . $ext;
         if (!@move_uploaded_file((string)$resume['tmp_name'], $resumeDir . '/' . $storedName)) {
             respond(502, ['ok'=>false,'error'=>'Your resume could not be saved right now. Please try again later.']);
@@ -464,7 +476,8 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner', 'care
     if ($sourcePage === '' && !empty($_SERVER['HTTP_REFERER'])) {
         $sourcePage = (string)(parse_url((string)$_SERVER['HTTP_REFERER'], PHP_URL_PATH) ?? '');
     }
-    if ($sourcePage === '' || $sourcePage[0] !== '/' || strpos($sourcePage, '..') !== false) {
+    if ($sourcePage === '' || $sourcePage[0] !== '/' || strpos($sourcePage, '..') !== false
+        || preg_match('#^/[\\\\/]|[\r\n\\\\]#', $sourcePage)) {
         $sourcePage = ['ticket' => '/ticket', 'support' => '/support', 'contact' => '/contact', 'install' => '/install', 'partner' => '/partners', 'careers' => '/careers-technical-founder'][$type];
     }
 
@@ -524,7 +537,7 @@ if (in_array($type, ['ticket', 'support', 'contact', 'install', 'partner', 'care
         . "(Admin > SUPPORT > List Tickets export: ticket-admin.php, token required).\n";
     $adminHeaders = [
         'From: TownHall Website <' . FROM_EMAIL . '>',
-        'Reply-To: ' . headerSafe($name) . ' <' . $email . '>',
+        'Reply-To: ' . (displayNameSafe($name) !== '' ? displayNameSafe($name) . ' <' . $email . '>' : $email),
         'Content-Type: text/plain; charset=UTF-8',
         'X-Mailer: TownHall Website Forms',
     ];

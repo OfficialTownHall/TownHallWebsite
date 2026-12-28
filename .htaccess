@@ -5,7 +5,7 @@
 # The /demo/ header below also requires mod_headers.
 
 DirectoryIndex index.html
-Options -MultiViews
+Options -MultiViews -Indexes
 
 # Social sharing crawlers (Open Graph / Twitter Card previews):
 # Facebook (facebookexternalhit/Facebot), X (Twitterbot), LinkedIn
@@ -40,6 +40,10 @@ Allow from all
 # There is no robots.txt (removed 2026-12-18), so crawlers can reach
 # /demo/ and see this header; the /demo page itself stays indexable.
 <IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+<IfModule mod_headers.c>
 SetEnvIf Request_URI "^/demo/" DEMO_NOINDEX=1
 Header set X-Robots-Tag "noindex, nofollow" env=DEMO_NOINDEX
 </IfModule>
@@ -59,7 +63,7 @@ Header set X-Robots-Tag "all" env=OG_IMAGE
 # never public: records are stored server-side for the administrative
 # panel and only leave through the token-protected newsletter-admin.php
 # / ticket-admin.php exports.
-<FilesMatch "^((newsletter|ticket)-config\.php|(newsletter|ticket)-store\.php)$">
+<FilesMatch "^((newsletter|ticket|form-mail)-config\.php|(newsletter|ticket)-store\.php)$">
 <IfModule mod_authz_core.c>
 Require all denied
 </IfModule>
@@ -98,11 +102,13 @@ RewriteRule ^assets/og/ - [L]
 
 # /index.html (and any */index.html) -> its directory
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} !^[A-Z]+\s/[\\/]
 RewriteCond %{THE_REQUEST} ^[A-Z]+\s(.*/)?index\.html(?:\?|\s) [NC]
 RewriteRule ^ %1 [R=301,L]
 
 # /page.html -> /page  (query string is preserved automatically)
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} !^[A-Z]+\s/[\\/]
 RewriteCond %{THE_REQUEST} ^[A-Z]+\s([^?\s]+)\.html(?:\?|\s) [NC]
 RewriteRule ^ %1 [R=301,L]
 

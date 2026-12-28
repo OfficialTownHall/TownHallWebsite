@@ -63,7 +63,7 @@ if ($format === 'csv') {
     // as a spreadsheet formula, so prefix those values with a quote.
     $safe = static function ($value): string {
         $value = (string)($value ?? '');
-        return preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
+        return preg_match('/^\s*[=+\-@\t\r|%]/', $value) ? "'" . $value : $value;
     };
     fputcsv($out, ['email', 'name', 'status', 'source', 'source_page', 'subscribed_at', 'updated_at', 'unsubscribed_at']);
     foreach ($subscribers as $s) {
